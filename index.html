@@ -1,0 +1,4410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B1464">
+
+<title>AREAONE | Your Area. Your Offers.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--ink:#1B1464;
+--paper:#EEEBF7;
+--pink:#E5195E;
+--sun:#FFB400;
+--leaf:#0E6B4E;
+--white:#FFFFFF;
+--mut:#5D5A82;
+--line:rgba(27,20,100,.14);
+--shadow:0 8px 25px rgba(27,20,100,.10);
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Manrope,system-ui,sans-serif;
+background:var(--paper);
+color:var(--ink);
+padding-bottom:110px;
+-webkit-tap-highlight-color:transparent;
+}
+
+button,
+input,
+select,
+textarea{
+font:inherit;
+color:inherit;
+}
+
+button{
+cursor:pointer;
+border:0;
+}
+
+img{
+max-width:100%;
+}
+
+h1,h2,h3,.disp{
+font-family:'Bricolage Grotesque',Impact,sans-serif;
+font-weight:800;
+letter-spacing:-.03em;
+}
+
+.wrap{
+max-width:1100px;
+margin:auto;
+padding:0 16px;
+}
+
+.hidden{
+display:none!important;
+}
+
+.tagslot{
+display:none;
+position:absolute;
+z-index:10;
+left:10px;
+top:10px;
+background:var(--sun);
+color:var(--ink);
+font-size:10px;
+font-weight:800;
+padding:5px 9px;
+border-radius:6px;
+}
+
+body.admin-slots .tagslot{
+display:block;
+}
+
+header{
+position:absolute;
+top:0;
+left:0;
+right:0;
+z-index:20;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px 17px;
+max-width:1100px;
+margin:auto;
+color:white;
+}
+
+
+.brand{flex:1;text-align:left;font-size:23px;line-height:1.05}
+.header-icon{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;font-size:23px;backdrop-filter:blur(8px);flex:none}
+.menu-icon{background:#fff;color:var(--ink)}
+.search-icon{font-size:29px}
+.hero{
+    padding-top:0 !important;
+    margin-top:-7px !important;
+}
+.hero-slide{padding-bottom:100px}
+.hero-content.wrap{padding-left:20px;padding-right:20px}
+.hero-empty{padding-bottom:90px}
+.hero-empty .hero-content{padding:0 20px}
+.hero-empty:after{content:"";position:absolute;right:7%;top:32%;width:clamp(130px,38vw,230px);height:clamp(130px,38vw,230px);border-radius:50%;background:rgba(111,97,220,.6);display:block}
+.hero-empty .hero-stamp{top:18%;right:8%;z-index:4}
+.hero-empty .hero-title{font-size:clamp(50px,14vw,88px);max-width:5ch;line-height:.98;transform:none}
+.hero-empty .hero-description{color:#dcd9ff;max-width:55%;}
+.hero-empty .hero-content{z-index:5}
+@media(max-width:500px){.hero{height:78vh;min-height:480px}.hero-empty .hero-description{max-width:60%;font-size:13px}.hero-stamp{width:100px;height:100px}}
+
+.brand{
+font-family:'Bricolage Grotesque';
+font-size:23px;
+font-weight:800;
+letter-spacing:-1px;
+cursor:pointer;
+}
+
+.brand b{
+color:var(--sun);
+}
+
+.brand small{
+display:block;
+font-family:Manrope;
+font-size:9px;
+letter-spacing:1.5px;
+font-weight:700;
+opacity:.8;
+}
+
+.head-actions{
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+.pill{
+background:rgba(255,255,255,.17);
+backdrop-filter:blur(10px);
+padding:9px 14px;
+border-radius:30px;
+font-size:12px;
+font-weight:800;
+color:white;
+}
+
+.hero{
+position:relative;
+height:min(78vh,570px);
+min-height:440px;
+background:var(--ink);
+overflow:hidden;
+color:white;
+}
+
+.hero-slide{
+position:absolute;
+inset:0;
+opacity:0;
+transition:opacity .6s ease;
+display:flex;
+align-items:flex-end;
+padding-bottom:105px;
+}
+
+.hero-slide.active{
+opacity:1;
+}
+
+.hero-background{
+position:absolute;
+inset:0;
+overflow:hidden;
+}
+
+.hero-background img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.hero-background video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:transparent;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+width:100%;
+}
+
+.hero-title{
+font-size:clamp(48px,13vw,115px);
+line-height:.88;
+max-width:9ch;
+transform:rotate(-2deg);
+}
+
+.hero-description{
+margin:18px 0;
+max-width:350px;
+font-size:15px;
+line-height:1.6;
+}
+
+/* VIDEO */
+
+.video-section{
+margin-top:-38px;
+position:relative;
+z-index:7;
+}
+
+.video-card{
+background:white;
+border:2px solid var(--ink);
+border-radius:22px;
+overflow:hidden;
+display:grid;
+grid-template-columns:1fr 42%;
+min-height:175px;
+box-shadow:6px 6px 0 var(--ink);
+position:relative;
+}
+
+.video-text{
+padding:22px 17px;
+align-self:center;
+}
+
+.video-text h3{
+font-size:25px;
+line-height:1.05;
+}
+
+.video-text p{
+font-size:12px;
+color:var(--mut);
+margin-top:8px;
+line-height:1.5;
+}
+
+.video-area{
+background:var(--leaf);
+position:relative;
+display:grid;
+place-items:center;
+overflow:hidden;
+min-height:175px;
+}
+
+.video-area video{
+width:100%;
+height:100%;
+position:absolute;
+inset:0;
+object-fit:cover;
+}
+
+.video-placeholder{
+text-align:center;
+padding:15px;
+color:white;
+}
+
+.play-button{
+width:55px;
+height:55px;
+border-radius:50%;
+background:white;
+color:var(--leaf);
+display:grid;
+place-items:center;
+font-size:23px;
+margin:auto;
+}
+
+.live-badge{
+position:absolute;
+top:10px;
+right:10px;
+background:var(--pink);
+color:white;
+font-size:10px;
+font-weight:900;
+padding:5px 8px;
+border-radius:6px;
+z-index:2;
+}
+
+/* SCROLLING TEXT */
+
+.ticker-wrap{
+margin-top:23px;
+margin-left:-10px;
+margin-right:-10px;
+overflow:hidden;
+background:var(--pink);
+color:white;
+padding:12px 0;
+transform:rotate(-1deg);
+position:relative;
+}
+
+.ticker-track{
+display:flex;
+width:max-content;
+animation:tickerMove 25s linear infinite;
+font-family:'Bricolage Grotesque';
+font-weight:800;
+font-size:18px;
+}
+
+.ticker-track span{
+padding-right:45px;
+}
+
+@keyframes tickerMove{
+to{transform:translateX(-50%)}
+}
+
+/* FULL WIDTH BANNER FIX */
+
+.banner{
+    position:relative;
+
+    flex:0 0 100% !important;
+    width:100% !important;
+    max-width:100% !important;
+
+    height:220px !important;
+    min-height:220px !important;
+    max-height:220px !important;
+
+    margin-top:12px;
+
+    border-radius:22px;
+    overflow:hidden;
+
+    background:var(--sun);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-family:'Bricolage Grotesque';
+    font-size:22px;
+    font-weight:900;
+}
+
+/* ONE FIXED BANNER VIEWPORT — every uploaded banner uses this same space */
+.banner-track{
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    height:232px !important;
+    max-height:232px !important;
+    overflow:hidden !important;
+    position:relative !important;
+    touch-action:pan-y;
+    margin:0 !important;
+}
+.banner-carousel-track{
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    width:100% !important;
+    height:232px !important;
+    transition:transform .55s ease;
+    will-change:transform;
+}
+.banner-track .banner{
+    display:flex !important;
+    flex:0 0 100% !important;
+    width:100% !important;
+    min-width:100% !important;
+    max-width:100% !important;
+    height:220px !important;
+    min-height:220px !important;
+    max-height:220px !important;
+    margin:12px 0 0 !important;
+}
+.banner img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+/* LOGOS */
+
+.logo-section{
+margin-top:15px;
+position:relative;
+}
+
+.section-mini-title{
+font-size:14px;
+font-weight:800;
+color:var(--mut);
+margin-bottom:11px;
+}
+
+.logo-track-wrap{
+overflow:hidden;
+}
+
+.logo-track{
+display:flex;
+width:max-content;
+gap:16px;
+animation:logoMove 30s linear infinite;
+}
+
+.logo-track:hover{
+animation-play-state:paused;
+}
+
+.logo-item {
+  height: 70px;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.logo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@keyframes logoMove{
+to{transform:translateX(-50%)}
+}
+
+
+/* SUPABASE FEATURED BRANDS */
+.featured-brand-track{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.featured-brand-card{flex:0 0 220px;max-width:72vw;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;scroll-snap-align:start;box-shadow:0 6px 18px #17124b0d}
+.featured-brand-card img{width:100%;height:92px;object-fit:contain;background:#f7f7f4;border-radius:10px}
+.featured-brand-card h3{font-size:14px;margin:9px 0 4px;color:var(--ink)}
+.featured-brand-card p{font-size:11px;color:var(--mut);margin:3px 0;line-height:1.4}
+.featured-brand-card a{display:inline-block;margin-top:7px;font-size:11px;font-weight:800;color:var(--ink);text-decoration:none}
+
+/* Featured Brands inside the existing video card's LEFT panel.
+   Keep the parent video-card dimensions and right video panel untouched. */
+/* FEATURED BRANDS — CLEAN PREMIUM DESIGN */
+
+.featured-brands-left{
+    min-width:0;
+    overflow:hidden;
+}
+
+.featured-brands-eyebrow{
+    font-weight:900;
+    color:#ec1764!important;
+    font-size:11px!important;
+    margin:0 0 12px!important;
+    line-height:1.2!important;
+    letter-spacing:.4px;
+}
+
+.featured-brand-left{
+    display:block!important;
+    margin:0!important;
+    min-width:0;
+    overflow:hidden;
+}
+
+.featured-brand-left .featured-brand-track{
+    gap:8px;
+    padding:0;
+    overflow-x:auto;
+    scrollbar-width:none;
+    scroll-snap-type:x mandatory;
+}
+
+.featured-brand-left .featured-brand-track::-webkit-scrollbar{
+    display:none;
+}
+
+/* BRAND CARD */
+
+.featured-brand-left .featured-brand-card{
+    flex:0 0 100%;
+    max-width:100%;
+    padding:0;
+    border:0;
+    box-shadow:none;
+    border-radius:0;
+    background:transparent;
+    scroll-snap-align:start;
+
+    display:grid;
+    grid-template-columns:100px minmax(0,1fr);
+    column-gap:15px;
+    align-items:center;
+}
+
+/* LOGO */
+
+.featured-brand-left .featured-brand-card img{
+    width:100px;
+    height:100px;
+    grid-column:1;
+
+    object-fit:contain;
+    object-position:center;
+
+    display:block;
+    box-sizing:border-box;
+
+    padding:7px;
+    border-radius:22px;
+
+    background:linear-gradient(
+        145deg,
+        #ffffff,
+        #f3edff
+    );
+
+    border:1px solid #e6dcfa;
+
+    box-shadow:
+        0 7px 16px rgba(37,21,110,.10);
+}
+
+/* BRAND DETAILS */
+
+.featured-brand-left .featured-brand-card .brand-meta{
+    min-width:0;
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:6px;
+}
+
+/* BRAND NAME */
+
+.featured-brand-left .featured-brand-card h3{
+    margin:0;
+    font-size:20px;
+    line-height:1.15;
+    font-weight:900;
+    letter-spacing:-.5px;
+    color:#24146d;
+}
+
+/* CATEGORY */
+
+.featured-brand-left .featured-brand-card p{
+    margin:0;
+    font-size:13px;
+    line-height:1.35;
+    color:#71678f;
+}
+
+/* CATEGORY PILL */
+
+.featured-brand-left .featured-brand-card .brand-meta p:first-of-type{
+    display:inline-flex;
+    align-items:center;
+
+    width:fit-content;
+    max-width:100%;
+
+    padding:6px 11px;
+    border-radius:999px;
+
+    background:#f0eaff;
+    color:#332078;
+
+    font-size:12px;
+    font-weight:800;
+}
+
+/* LOCATION */
+
+.featured-brand-left .featured-brand-card .brand-meta p:nth-of-type(2){
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    color:#70658f;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* VISIT BRAND BUTTON */
+
+.featured-brand-left .featured-brand-card a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    width:fit-content;
+    margin:5px 0 0;
+    padding:10px 18px;
+
+    background:linear-gradient(
+        135deg,
+        #5825b9,
+        #21116d
+    );
+
+    color:#ffffff;
+    font-size:12px;
+    font-weight:900;
+
+    text-decoration:none;
+    border-radius:999px;
+
+    box-shadow:
+        0 5px 12px rgba(43,20,110,.20);
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .featured-brand-left .featured-brand-card{
+        grid-template-columns:70px minmax(0,1fr);
+        column-gap:8px;
+        row-gap:3px;
+    }
+
+    .featured-brand-left .featured-brand-card img{
+        width:70px;
+        height:70px;
+        padding:4px;
+        border-radius:14px;
+    }
+
+    .featured-brand-left .featured-brand-card h3{
+        font-size:15px;
+        line-height:1.15;
+        margin:0;
+    }
+
+    .featured-brand-left .featured-brand-card .brand-meta{
+        gap:4px;
+    }
+
+    .featured-brand-left .featured-brand-card .brand-meta p:first-of-type{
+        font-size:9px;
+        padding:4px 7px;
+    }
+
+    .featured-brand-left .featured-brand-card .brand-meta p:nth-of-type(2){
+        font-size:10px;
+    }
+
+    .featured-brand-left .featured-brand-card a{
+        margin-top:3px;
+        padding:7px 11px;
+        font-size:9px;
+    }
+
+    .featured-brands-eyebrow{
+        font-size:9px!important;
+        margin-bottom:7px!important;
+    }
+}
+.logo-track{animation-duration:var(--logo-duration,30s)}
+
+/* CATEGORY */
+
+section{
+margin-top:32px;
+position:relative;
+}
+
+.section-heading{
+display:flex;
+align-items:flex-end;
+justify-content:space-between;
+gap:10px;
+margin-bottom:13px;
+}
+
+.section-heading h2{
+font-size:clamp(24px,6vw,32px);
+}
+
+.section-heading small{
+font-size:11px;
+color:var(--mut);
+font-weight:800;
+}
+
+.category-track{
+display:flex;
+gap:13px;
+overflow-x:auto;
+scrollbar-width:none;
+padding:5px 2px 13px;
+}
+
+.category-track::-webkit-scrollbar{
+display:none;
+}
+
+.category{
+flex:none;
+width:72px;
+text-align:center;
+font-size:11px;
+font-weight:800;
+line-height:1.3;
+}
+
+.category-icon{
+width:60px;
+height:60px;
+border-radius:50%;
+background:white;
+border:2px solid transparent;
+display:grid;
+place-items:center;
+font-size:25px;
+margin:auto auto 7px;
+transition:.2s;
+}
+
+.category.active .category-icon{
+background:var(--ink);
+border-color:var(--sun);
+transform:scale(1.08) rotate(-5deg);
+color:white;
+}
+
+  /* AREAONE — PREMIUM COMPACT CATEGORY STRIP */
+
+#categorySection{
+    margin-top:18px !important;
+    margin-bottom:16px !important;
+}
+
+#categorySection .section-heading{
+    margin-bottom:10px !important;
+}
+
+#categorySection .section-heading h2{
+    font-size:21px !important;
+    letter-spacing:-0.6px;
+}
+
+#categoryTrack.category-track{
+    display:flex;
+    gap:9px !important;
+    overflow-x:auto;
+    padding:4px 2px 8px !important;
+    scrollbar-width:none;
+}
+
+#categoryTrack::-webkit-scrollbar{
+    display:none;
+}
+
+#categoryTrack .category{
+    flex:0 0 66px !important;
+    width:66px !important;
+    padding:5px 3px 7px !important;
+    border:0 !important;
+    border-radius:15px !important;
+    background:transparent !important;
+    font-size:10px !important;
+    font-weight:700 !important;
+    line-height:1.2 !important;
+    color:var(--ink) !important;
+    text-align:center;
+}
+
+#categoryTrack .category-icon{
+    width:46px !important;
+    height:46px !important;
+    margin:0 auto 5px !important;
+    border-radius:15px !important;
+    background:#ffffff !important;
+    border:1px solid rgba(27,20,100,.08) !important;
+    display:grid !important;
+    place-items:center !important;
+    font-size:21px !important;
+    transition:all .2s ease !important;
+}
+
+#categoryTrack .category.active{
+    background:#f5f2ff !important;
+}
+
+#categoryTrack .category.active .category-icon{
+    background:var(--ink) !important;
+    color:white !important;
+    border:2px solid var(--sun) !important;
+    transform:translateY(-2px) !important;
+    box-shadow:0 5px 12px rgba(27,20,100,.15) !important;
+}
+  
+</style>
+
+<section class="hero" id="hero" aria-label="Featured promotions"></section>
+
+<!-- VIDEO PROMOTION -->
+
+<div class="wrap">
+
+<div class="video-section">
+
+<div class="video-card" id="videoCard">
+
+<span class="tagslot">
+ADMIN SLOT · VIDEO PROMOTION
+</span>
+
+<div class="video-text featured-brands-left">
+  <p class="featured-brands-eyebrow">FEATURED BRANDS</p>
+  <div id="featuredBrandSection" class="featured-brand-section featured-brand-left">
+    <div class="featured-brand-track" id="featuredBrandTrack"></div>
+  </div>
+</div>
+
+<div class="video-area" id="videoArea">
+
+<div class="video-placeholder">
+
+<div class="play-button">▶</div>
+
+<p style="margin-top:8px;font-weight:800;font-size:11px">
+AREAONE VIDEO
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SCROLLING TEXT -->
+
+<div class="ticker-wrap">
+
+<span class="tagslot">
+ADMIN SLOT · SCROLLING TEXT
+</span>
+
+<div class="ticker-track" id="tickerTrack">
+
+<span>
+📢 Promote your business on AREAONE · Discover local offers · Advertise your brand ·
+</span>
+
+<span>
+📢 Promote your business on AREAONE · Discover local offers · Advertise your brand ·
+</span>
+
+</div>
+
+</div>
+
+<!-- BANNERS -->
+
+
+
+<div class="banner-track" id="bannerTrack">
+
+<div class="banner">
+
+<div class="banner-text">
+YOUR BANNER HERE
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LOGOS -->
+
+<section class="logo-section">
+
+<span class="tagslot">
+ADMIN SLOT · BRAND LOGOS
+</span>
+
+<div class="section-mini-title">
+Brands & Businesses on AREAONE
+</div>
+
+<div class="logo-track-wrap">
+
+<div class="logo-track" id="logoTrack">
+
+<div class="logo-item">AREAONE</div>
+<div class="logo-item">YOUR BRAND</div>
+<div class="logo-item">LOCAL SHOP</div>
+<div class="logo-item">BUSINESS</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Featured Brands now live inside the left side of the existing video card. -->
+
+<!-- CATEGORY -->
+
+<section id="categorySection">
+
+<div class="section-heading" style="justify-content:center; text-align:center;">
+
+<h2>Explore <span style="color: #FFB000;">Categories</span></h2>
+
+</div>
+
+<div class="category-track" id="categoryTrack">
+
+</div>
+
+</section>
+
+</div>
+<style>
+
+/* OFFER FILTER */
+
+.offer-types{
+display:flex;
+gap:8px;
+overflow-x:auto;
+scrollbar-width:none;
+padding:5px 2px 14px;
+}
+
+.offer-types::-webkit-scrollbar{
+display:none;
+}
+
+.offer-chip{
+flex:none;
+padding:9px 14px;
+border-radius:12px;
+background:white;
+border:1.5px solid var(--line);
+font-size:12px;
+font-weight:800;
+}
+
+.offer-chip.active{
+background:var(--ink);
+color:white;
+border-color:var(--ink);
+}
+
+.offer-chip.special{
+background:#FFF4D6;
+border-color:var(--sun);
+}
+
+/* POSTER GRID + FLIP CARDS */
+.poster-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:17px 13px;
+padding-top:8px;
+}
+.poster-flip-wrap{
+position:relative;
+aspect-ratio:3/4;
+perspective:1000px;
+min-width:0;
+}
+.poster-flip-wrap:nth-child(odd){--rotation:-1deg;}
+.poster-flip-wrap:nth-child(even){--rotation:1deg;}
+.poster-flip-inner{
+position:absolute;inset:0;
+width:100%;height:100%;
+transform-style:preserve-3d;
+transition:transform .65s cubic-bezier(.2,.75,.2,1);
+}
+.poster-flip-wrap.flipped .poster-flip-inner{transform:rotateY(180deg);}
+.poster-face{
+position:absolute;inset:0;
+border-radius:8px;
+overflow:hidden;
+border:3px solid white;
+box-shadow:0 5px 15px rgba(27,20,100,.12);
+backface-visibility:hidden;
+-webkit-backface-visibility:hidden;
+}
+.poster-front{background:#fff;transform:rotate(var(--rotation,0deg));}
+.poster-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.poster-back{
+transform:rotateY(180deg);
+background:linear-gradient(145deg,#fff,#f0eef9);
+color:var(--ink);
+padding:13px 11px;
+display:flex;flex-direction:column;gap:8px;
+}
+.poster-back-title{font-family:'Bricolage Grotesque';font-size:clamp(16px,4.4vw,22px);font-weight:900;line-height:1.05;overflow-wrap:anywhere;}
+.poster-back-offer{font-size:12px;font-weight:800;color:var(--pink);overflow-wrap:anywhere;}
+.poster-detail{font-size:11px;font-weight:700;line-height:1.35;display:flex;gap:6px;align-items:flex-start;overflow-wrap:anywhere;}
+.poster-detail span{min-width:0;overflow-wrap:anywhere;}
+.poster-back-actions{margin-top:auto;display:flex;flex-direction:column;gap:6px;}
+.poster-action{display:block;text-align:center;text-decoration:none;border-radius:7px;padding:8px 6px;background:var(--ink);color:white;font-size:11px;font-weight:900;}
+.poster-action.whatsapp{background:#16854e;}
+.poster-flip-hint{position:absolute;z-index:3;right:7px;bottom:7px;background:#000b;color:#fff;padding:5px 7px;border-radius:6px;font-size:9px;font-weight:900;}
+.poster-new{position:absolute;z-index:3;right:8px;top:8px;background:var(--pink);color:white;font-size:9px;font-weight:900;padding:5px 7px;border-radius:6px;}
+.poster-card{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink);background:linear-gradient(145deg,#e5195e,#1b1464);}
+.poster-placeholder{font-family:'Bricolage Grotesque';font-weight:900;font-size:clamp(18px,5vw,28px);line-height:1;text-align:center;padding:12px;color:white;overflow-wrap:anywhere;}
+.empty-state{
+grid-column:1/-1;
+text-align:center;
+padding:35px 15px;
+background:white;
+border-radius:16px;
+color:var(--mut);
+font-size:13px;
+font-weight:700;
+}
+
+/* OFFER AREA */
+
+.offer-section{
+margin-top:18px;
+}
+
+.offer-section-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.offer-section-header h2{
+font-size:29px;
+}
+
+.offer-count{
+font-size:11px;
+font-weight:800;
+color:var(--mut);
+}
+
+.ad-section{
+margin-top:35px;
+}
+
+.ad-section-header{
+display:flex;
+align-items:flex-end;
+justify-content:space-between;
+margin-bottom:12px;
+}
+
+.ad-section-header h2{
+font-size:29px;
+}
+
+.ad-section-header small{
+font-size:11px;
+color:var(--mut);
+font-weight:800;
+}
+
+/* PUBLIC / BUSINESS PANEL */
+
+.promo-panels{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:35px;
+}
+
+.promo-panel{
+padding:17px;
+border-radius:19px;
+background:#fff;
+border:2px solid var(--ink);
+box-shadow:4px 4px 0 var(--ink);
+}
+
+.promo-panel:nth-child(2){
+background:#FFF4D6;
+}
+
+.promo-panel small{
+font-weight:900;
+font-size:10px;
+}
+
+.promo-panel h2{
+font-size:25px;
+margin:8px 0;
+}
+
+.promo-panel p{
+font-size:12px;
+line-height:1.5;
+color:var(--mut);
+margin-bottom:12px;
+}
+
+.panel-button{
+background:var(--ink);
+color:white;
+font-size:12px;
+font-weight:900;
+padding:10px 12px;
+border-radius:10px;
+}
+
+.promo-panel:nth-child(2) .panel-button{
+background:var(--pink);
+}
+
+/* FOOTER */
+
+footer{
+margin-top:35px;
+background:var(--ink);
+color:white;
+padding:27px 0 110px;
+}
+
+.footer-brand{
+font-size:25px;
+font-weight:900;
+font-family:'Bricolage Grotesque';
+}
+
+.footer-brand b{
+color:var(--sun);
+}
+
+footer p{
+font-size:12px;
+line-height:1.6;
+color:#d5d0ef;
+margin-top:8px;
+}
+
+.footer-links{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:15px;
+font-size:12px;
+font-weight:800;
+}
+
+  /* AREAONE PREMIUM CENTER OFFERS HEADER */
+
+.offer-section-header{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    margin:18px 0 22px;
+}
+
+.offers-heading{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    gap:0;
+    margin:0;
+    padding:12px 36px;
+    background:#25156E;
+    border-radius:50px;
+    min-width:190px;
+    box-shadow:0 5px 12px rgba(37,21,110,.18);
+}
+
+.offers-tag{
+    position:absolute;
+    left:-12px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:55px;
+    height:55px;
+    background:#FFB000;
+    border:4px solid #ffffff;
+    border-radius:50%;
+    font-size:27px;
+    z-index:2;
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+}
+
+.offers-divider{
+    display:none;
+}
+
+.offers-title-text{
+    font-size:28px;
+    font-weight:900;
+    color:#ffffff;
+    position:relative;
+    display:inline-block;
+    margin-left:15px;
+}
+
+.offers-title-text::before{
+    display:none;
+}
+
+.offers-title-text::after{
+    content:"";
+    position:absolute;
+    left:10%;
+    bottom:-7px;
+    width:80%;
+    height:4px;
+    background:#FFB000;
+    border-radius:20px;
+}
+
+/* DECORATIVE SIDE LINES */
+
+.offer-section-header::before,
+.offer-section-header::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:22%;
+    height:2px;
+    background:#25156E;
+    opacity:.25;
+}
+
+.offer-section-header::before{
+    left:0;
+}
+
+.offer-section-header::after{
+    right:0;
+}
+
+/* OFFER COUNT */
+
+.offer-count{
+    position:absolute;
+    right:0;
+    padding:9px 14px;
+    background:#ffffff;
+    color:#25156E;
+    border:1px solid #e6e1f4;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:800;
+    box-shadow:0 3px 8px rgba(37,21,110,.08);
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .offer-section-header{
+        margin:15px 0 20px;
+    }
+
+    .offers-heading{
+        min-width:155px;
+        padding:10px 25px;
+    }
+
+    .offers-tag{
+        width:45px;
+        height:45px;
+        font-size:23px;
+        left:-9px;
+    }
+
+    .offers-title-text{
+        font-size:23px;
+        margin-left:12px;
+    }
+
+    .offer-section-header::before,
+    .offer-section-header::after{
+        width:12%;
+    }
+
+    .offer-count{
+        font-size:10px;
+        padding:6px 8px;
+    }
+}
+  /* =====================================
+   AREAONE PREMIUM ADVERTISEMENT HEADER
+===================================== */
+
+.ad-section-header{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    margin:18px 0 22px;
+}
+
+/* CENTER TITLE CAPSULE */
+.ad-premium-title{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:260px;
+    max-width:80%;
+    min-height:62px;
+    margin:0;
+    padding:10px 25px 10px 42px;
+    background:#25156E;
+    color:#ffffff;
+    border-radius:50px;
+    font-size:25px;
+    font-weight:900;
+    box-shadow:0 5px 12px rgba(37,21,110,.18);
+    box-sizing:border-box;
+}
+
+/* MEGAPHONE CIRCLE */
+.ad-megaphone-badge{
+    position:absolute;
+    left:-12px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:55px;
+    height:55px;
+    background:#FFB000;
+    border:4px solid #ffffff;
+    border-radius:50%;
+    z-index:2;
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+    box-sizing:border-box;
+}
+
+/* MEGAPHONE SVG */
+.ad-megaphone-icon{
+    width:32px;
+    height:32px;
+    display:block;
+}
+
+/* TITLE TEXT */
+.ad-title-word{
+    position:relative;
+    display:inline-block;
+    white-space:nowrap;
+    padding-bottom:7px;
+}
+
+/* YELLOW UNDERLINE */
+.ad-title-word::after{
+    content:"";
+    position:absolute;
+    left:10%;
+    bottom:0;
+    width:80%;
+    height:4px;
+    background:#FFB000;
+    border-radius:20px;
+}
+
+/* SIDE DECORATIVE LINES */
+.ad-section-header::before,
+.ad-section-header::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:22%;
+    height:2px;
+    background:#25156E;
+    opacity:.25;
+    border-radius:10px;
+}
+
+.ad-section-header::before{
+    left:0;
+}
+
+.ad-section-header::after{
+    right:0;
+}
+
+/* =====================================
+   ADVERTISEMENT HEADER - MOBILE FIX
+===================================== */
+
+@media(max-width:500px){
+
+    .ad-section-header{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        width:100%;
+        margin:14px 0 18px;
+        min-height:48px;
+        overflow:visible;
+    }
+
+    .ad-premium-title{
+        width:220px;
+        max-width:85%;
+        min-height:48px;
+        height:48px;
+
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        padding:7px 12px 7px 34px;
+
+        font-size:17px;
+        line-height:1;
+        white-space:nowrap;
+
+        background:#25156E;
+        border-radius:50px;
+
+        box-sizing:border-box;
+        overflow:visible;
+    }
+
+    /* ICON BADGE */
+    .ad-megaphone-badge{
+        position:absolute;
+        left:-7px;
+        top:50%;
+        transform:translateY(-50%);
+
+        width:40px;
+        height:40px;
+
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        border:3px solid #ffffff;
+        border-radius:50%;
+        background:#FFB000;
+
+        box-sizing:border-box;
+        z-index:5;
+    }
+
+    /* ICON */
+    .ad-megaphone-icon{
+        width:24px;
+        height:24px;
+        display:block;
+    }
+
+    /* TEXT */
+    .ad-title-word{
+        font-size:17px;
+        font-weight:900;
+        white-space:nowrap;
+        display:inline-block;
+        position:relative;
+        padding-bottom:5px;
+    }
+
+    /* UNDERLINE */
+    .ad-title-word::after{
+        width:85%;
+        left:7.5%;
+        bottom:0;
+        height:3px;
+        background:#FFB000;
+        border-radius:10px;
+    }
+
+    /* SIDE LINES */
+    .ad-section-header::before,
+    .ad-section-header::after{
+        width:8%;
+        height:2px;
+        top:50%;
+    }
+
+}
+  /* ==================================
+   MOBILE COMPACT OFFERS + ADS HEADER
+================================== */
+
+@media(max-width:500px){
+
+    /* OFFERS HEADER */
+    .offer-section-header{
+        margin:12px 0 16px;
+        min-height:45px;
+    }
+
+    .offers-heading{
+        min-width:unset;
+        width:155px;
+        height:46px;
+        padding:7px 20px 7px 34px;
+        border-radius:40px;
+    }
+
+    .offers-tag{
+        width:38px;
+        height:38px;
+        left:-7px;
+        font-size:19px;
+        border-width:3px;
+    }
+
+    .offers-title-text{
+        font-size:19px;
+        margin-left:7px;
+    }
+
+    .offers-title-text::after{
+        bottom:-4px;
+        height:3px;
+    }
+
+    .offer-count{
+        font-size:9px;
+        padding:5px 7px;
+        right:0;
+    }
+
+    .offer-section-header::before,
+    .offer-section-header::after{
+        width:8%;
+        height:1.5px;
+    }
+
+
+    /* ADVERTISEMENT HEADER */
+    .ad-section-header{
+        margin:12px 0 16px;
+        min-height:45px;
+    }
+
+    .ad-premium-title{
+        width:190px;
+        max-width:72%;
+        min-height:46px;
+        height:46px;
+        padding:7px 12px 7px 32px;
+        font-size:18px;
+        border-radius:40px;
+    }
+
+    .ad-megaphone-badge{
+        width:38px;
+        height:38px;
+        left:-7px;
+        border-width:3px;
+    }
+
+    .ad-megaphone-icon{
+        width:23px;
+        height:23px;
+    }
+
+    .ad-title-word{
+        padding-bottom:4px;
+    }
+
+    .ad-title-word::after{
+        height:3px;
+        bottom:0;
+    }
+
+    .ad-section-header::before,
+    .ad-section-header::after{
+        width:8%;
+        height:1.5px;
+    }
+
+}
+</style>
+
+<!-- OFFERS -->
+
+<section class="offer-section" id="offers">
+
+<div class="offer-section-header">
+
+  <h2 class="offers-heading">
+    <span class="offers-tag">🏷️</span>
+    <span class="offers-title-text">Offers</span>
+  </h2>
+
+<span class="offer-count" id="offerCount">
+0 Offers
+</span>
+
+</div>
+
+<div class="offer-types" id="offerTypes">
+
+</div>
+
+<div class="poster-grid" id="offerGrid">
+
+<div class="empty-state">
+Offers will appear here.
+</div>
+
+</div>
+
+</section>
+
+<!-- ADVERTISEMENTS -->
+
+<!-- ADVERTISEMENTS -->
+
+<section class="ad-section" id="advertisements">
+
+    <!-- PREMIUM CENTER HEADER -->
+    <div class="ad-section-header">
+
+        <h2 class="ad-premium-title">
+
+            <span class="ad-megaphone-badge">
+
+                <svg class="ad-megaphone-icon"
+                     viewBox="0 0 64 64"
+                     aria-hidden="true">
+
+                    <path d="M8 24 L39 12 L39 46 L8 34 Z"
+                          fill="#FFD98A"
+                          stroke="#F59A32"
+                          stroke-width="2.5"
+                          stroke-linejoin="round"/>
+
+                    <rect x="5" y="23" width="13" height="13"
+                          rx="4"
+                          fill="#FFB000"/>
+
+                    <path d="M18 34 L25 52"
+                          stroke="#25156E"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
+
+                    <path d="M44 20 L52 14"
+                          stroke="#FFB000"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
+
+                    <path d="M46 30 L58 30"
+                          stroke="#FFB000"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
+
+                    <path d="M44 40 L52 46"
+                          stroke="#FFB000"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+            </span>
+
+            <span class="ad-title-word">
+                Advertisements
+            </span>
+
+        </h2>
+
+    </div>
+
+    <!-- ADVERTISEMENT POSTERS -->
+    <div class="poster-grid" id="adGrid">
+
+        <div class="empty-state">
+            Advertisements will appear here.
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+</section>
+
+
+
+
+</footer>
+  <style>
+
+/* FLOATING UPLOAD */
+
+.floating-dock{
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+z-index:30;
+display:flex;
+justify-content:center;
+padding:14px 12px calc(16px + env(safe-area-inset-bottom));
+pointer-events:none;
+}
+
+.upload-button{
+pointer-events:auto;
+background:var(--sun);
+color:var(--ink);
+font-weight:900;
+font-size:13px;
+padding:12px 19px;
+border-radius:24px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+width:fit-content;
+max-width:90%;
+box-shadow:
+0 4px 0 #b57f00,
+0 10px 20px rgba(27,20,100,.22);
+animation:floatButton 2.5s ease-in-out infinite;
+}
+
+.upload-button:active{
+animation:none;
+transform:translateY(5px);
+box-shadow:0 1px 0 #b57f00;
+}
+
+@keyframes floatButton{
+50%{transform:translateY(-5px)}
+}
+
+/* MODAL */
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(27,20,100,.6);
+z-index:40;
+display:none;
+}
+
+.overlay.active{
+display:block;
+}
+
+.bottom-sheet{
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+z-index:41;
+background:white;
+border-radius:26px 26px 0 0;
+max-width:600px;
+margin:auto;
+padding:20px 18px calc(25px + env(safe-area-inset-bottom));
+max-height:90vh;
+overflow-y:auto;
+transform:translateY(105%);
+transition:transform .35s cubic-bezier(.2,.9,.3,1);
+}
+
+.bottom-sheet.active{
+transform:translateY(0);
+}
+
+.sheet-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:16px;
+}
+
+.sheet-header h3{
+font-size:23px;
+}
+
+.close-button{
+width:38px;
+height:38px;
+border-radius:50%;
+background:var(--paper);
+font-size:20px;
+}
+
+.upload-option{
+display:flex;
+align-items:center;
+gap:13px;
+width:100%;
+text-align:left;
+padding:15px;
+border:2px solid var(--ink);
+border-radius:17px;
+margin-bottom:12px;
+background:white;
+box-shadow:4px 4px 0 var(--ink);
+}
+
+.upload-option:active{
+transform:translate(3px,3px);
+box-shadow:1px 1px 0 var(--ink);
+}
+
+.option-icon{
+width:47px;
+height:47px;
+border-radius:14px;
+display:grid;
+place-items:center;
+font-size:24px;
+flex:none;
+}
+
+.upload-option strong{
+display:block;
+font-size:16px;
+}
+
+.upload-option small{
+display:block;
+font-size:12px;
+color:var(--mut);
+margin-top:4px;
+}
+
+.form-label{
+display:block;
+font-size:12px;
+font-weight:900;
+margin:9px 0 5px;
+}
+
+.form-input,
+.form-select,
+.form-textarea{
+width:100%;
+padding:12px;
+border:1.5px solid var(--line);
+border-radius:12px;
+background:white;
+margin-bottom:12px;
+outline:none;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus{
+border-color:var(--pink);
+}
+
+.form-textarea{
+min-height:75px;
+resize:vertical;
+}
+
+.upload-drop{
+display:grid;
+place-items:center;
+gap:7px;
+border:2px dashed var(--ink);
+border-radius:16px;
+padding:20px;
+text-align:center;
+font-size:13px;
+font-weight:800;
+cursor:pointer;
+margin-bottom:10px;
+overflow:hidden;
+}
+
+.upload-drop img{
+max-height:180px;
+border-radius:10px;
+}
+
+.submit-button{
+width:100%;
+background:var(--ink);
+color:white;
+font-weight:900;
+padding:15px;
+border-radius:14px;
+box-shadow:0 4px 0 #0a0640;
+}
+
+.submit-button:active{
+transform:translateY(3px);
+box-shadow:0 1px 0 #0a0640;
+}
+
+.form-error{
+color:var(--pink);
+font-size:12px;
+font-weight:800;
+min-height:20px;
+margin-bottom:7px;
+}
+
+/* ADMIN */
+
+.admin-container{
+background:var(--paper);
+border-radius:15px;
+padding:13px;
+margin-top:10px;
+}
+
+.admin-title{
+font-size:18px;
+margin-bottom:12px;
+}
+
+.admin-tab-row{
+display:flex;
+gap:7px;
+overflow-x:auto;
+margin-bottom:12px;
+}
+
+.admin-tab{
+flex:none;
+background:white;
+padding:9px 12px;
+border-radius:10px;
+font-size:12px;
+font-weight:900;
+}
+
+.admin-tab.active{
+background:var(--ink);
+color:white;
+}
+
+.admin-box{
+background:white;
+border:1px solid var(--line);
+border-radius:14px;
+padding:13px;
+margin-bottom:12px;
+}
+
+.admin-box h3{
+font-size:15px;
+margin-bottom:10px;
+}
+
+.admin-list{
+display:grid;
+gap:8px;
+}
+
+.admin-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+background:white;
+border:1px solid var(--line);
+padding:10px;
+border-radius:10px;
+font-size:12px;
+}
+
+.delete-button{
+background:#ffe4e6;
+color:#b42338;
+font-weight:900;
+padding:8px 10px;
+border-radius:8px;
+font-size:11px;
+}
+
+.admin-note{
+background:#e7f1e8;
+color:var(--leaf);
+padding:10px;
+border-radius:10px;
+font-size:11px;
+line-height:1.5;
+margin-bottom:10px;
+}
+
+/* TOAST */
+
+.toast{
+position:fixed;
+left:50%;
+bottom:105px;
+transform:translate(-50%,20px);
+background:var(--ink);
+color:white;
+padding:12px 18px;
+border-radius:14px;
+font-size:13px;
+font-weight:800;
+opacity:0;
+transition:.25s;
+z-index:60;
+pointer-events:none;
+white-space:nowrap;
+}
+
+.toast.show{
+opacity:1;
+transform:translate(-50%,0);
+}
+
+/* RESPONSIVE */
+
+@media(min-width:600px){
+
+.poster-grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.banner{
+width:65%;
+}
+
+}
+
+@media(min-width:850px){
+
+.poster-grid{
+grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.video-card{
+grid-template-columns:1fr 350px;
+}
+
+.hero-title{
+font-size:110px;
+}
+
+}
+
+@media(max-width:400px){
+
+.hero{
+min-height:420px;
+}
+
+.hero-stamp{
+width:100px;
+height:100px;
+font-size:17px;
+}
+
+.video-card{
+grid-template-columns:1fr 38%;
+}
+
+.video-text h3{
+font-size:20px;
+}
+
+.promo-panels{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+*{
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
+}
+
+}
+
+</style>
+
+<!-- FLOATING BUTTON -->
+
+<div class="floating-dock">
+
+<button class="upload-button" onclick="openUpload()">
+
+<span style="font-size:22px"></span>
+
+UPLOAD ADVERTISEMENT
+
+</button>
+
+</div>
+
+<!-- MODAL BACKGROUND -->
+
+<div class="overlay" id="overlay" onclick="closeSheet()"></div>
+
+<!-- UPLOAD MODAL -->
+
+<div class="bottom-sheet" id="sheet">
+
+<div class="sheet-header">
+
+<h3 id="sheetTitle">
+What are you posting?
+</h3>
+
+<button class="close-button"
+onclick="closeSheet()">
+
+×
+</button>
+
+</div>
+
+<!-- CHOICE -->
+
+<div id="uploadChoice">
+
+<button class="upload-option"
+onclick="showUploadForm('advertisement')">
+
+<div class="option-icon"
+style="background:#E6F1FB">
+
+📢
+
+</div>
+
+<div>
+
+<strong>Advertisement</strong>
+
+<small>
+Promote your shop, product, service or business
+</small>
+
+</div>
+
+</button>
+
+<button class="upload-option"
+onclick="showUploadForm('offer')">
+
+<div class="option-icon"
+style="background:#FFF4D6">
+
+🔥
+
+</div>
+
+<div>
+
+<strong>Offers</strong>
+
+<small>
+50% off, Buy 1 Get 1, Flat deals, Combo offers
+</small>
+
+</div>
+
+</button>
+
+</div>
+
+<!-- UPLOAD FORM -->
+
+<div id="uploadForm" class="hidden">
+
+<label class="form-label">
+Business / Shop Name
+</label>
+
+<input class="form-input"
+id="businessName"
+placeholder="Enter your business name"
+maxlength="60">
+
+<label class="form-label">
+Category
+</label>
+
+<select class="form-select"
+id="postCategory">
+
+</select>
+
+<div id="offerTypeWrapper">
+
+<label class="form-label">
+Offer Type
+</label>
+
+<select class="form-select"
+id="postOfferType">
+
+<option value="">Select offer type</option>
+
+</select>
+
+</div>
+
+<label class="form-label">
+Poster Title
+</label>
+
+<input class="form-input"
+id="posterTitle"
+placeholder="Example: Grand opening sale"
+maxlength="80">
+
+<label class="form-label">
+Area / Location
+</label>
+
+<input class="form-input"
+id="businessArea"
+placeholder="Your area">
+
+<label class="form-label">Full Address</label>
+<textarea class="form-input" id="businessAddress" placeholder="Shop address / landmark" rows="2" maxlength="180"></textarea>
+
+<label class="form-label">WhatsApp Number (optional)</label>
+<input class="form-input" id="businessWhatsApp" placeholder="WhatsApp number">
+
+<label class="form-label">Instagram Link (optional)</label>
+<input class="form-input" id="businessInstagram" placeholder="https://instagram.com/yourpage">
+
+<label class="form-label">
+Contact / WhatsApp Number
+</label>
+
+<input class="form-input"
+id="businessContact"
+placeholder="Contact number">
+
+<label class="form-label">
+Valid Until
+</label>
+
+<input class="form-input"
+type="date"
+id="validUntil">
+
+<label class="upload-drop"
+for="posterFile"
+id="uploadDrop">
+
+<span style="font-size:28px">📷</span>
+
+<span id="uploadFileName">
+Choose your poster image
+</span>
+
+</label>
+
+<input type="file"
+id="posterFile"
+accept="image/*"
+hidden>
+
+<div id="uploadError"
+class="form-error">
+
+</div>
+
+<button class="submit-button"
+onclick="submitPoster()">
+
+PUBLISH
+
+</button>
+
+<button class="pill"
+style="margin-top:12px;background:var(--paper);color:var(--ink)"
+onclick="backToUploadChoice()">
+
+← Back
+
+</button>
+
+</div>
+
+<!-- ADMIN STUDIO -->
+
+<div id="adminPanel" class="hidden">
+
+<div class="admin-note">
+
+Admin prototype: Homepage content and posters are stored locally in this browser. This version is a front-end prototype.
+
+</div>
+
+<div class="admin-tab-row">
+
+<button class="admin-tab active"
+onclick="adminTab('homepage',this)">
+
+Homepage Media
+
+</button>
+
+<button class="admin-tab"
+onclick="adminTab('posts',this)">
+
+Posts
+
+</button>
+
+<button class="admin-tab"
+onclick="adminTab('settings',this)">
+
+Settings
+
+</button>
+
+</div>
+
+<div id="adminContent">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="toast" id="toast">
+
+</div>
+  <script>
+
+/* =====================================================
+AREAONE MAIN DATA
+===================================================== */
+
+const $ = selector => document.querySelector(selector);
+
+const STORE_KEY = "AREAONE_COMPLETE_V1";
+
+const CATEGORIES = [
+
+["Fashion & Clothing","👗"],
+["Footwear","👟"],
+["Jewellery & Accessories","💎"],
+["Beauty & Personal Care","💄"],
+["Electronics & Gadgets","📱"],
+["Home Appliances","🔌"],
+["Kitchen & Home Utilities","🍳"],
+["Furniture & Home Decor","🛋️"],
+["Kids & Baby","🧸"],
+["Grocery & Supermarket","🛒"],
+["Food & Restaurants","🍔"],
+["Automobile","🚗"],
+["Tools & Hardware","🔧"],
+["Sports & Fitness","🏋️"],
+["Books & Stationery","📚"],
+["Medical & Healthcare","🏥"],
+["Travel & Hospitality","✈️"],
+["Real Estate","🏠"],
+["Home & Professional Services","🧰"],
+["Education & Courses","🎓"],
+["Events & Entertainment","🎉"],
+["Pets & Animals","🐶"],
+["Agriculture & Gardening","🌱"],
+["Industrial & Business Supplies","🏭"],
+["New Shop Openings","🏪"],
+["Others","✨"]
+
+];
+
+const OFFER_TYPES = [
+
+"50% OFF",
+"Buy 1 Get 1",
+"Flat Discount",
+"Combo Offer",
+"Shop Opening",
+"Weekend Offer",
+"Festival Sale",
+"Clearance Sale",
+"Free Gift",
+"Free Delivery",
+"Today Only",
+"Exchange Offer",
+"Cashback",
+"Special Offer"
+
+];
+
+const SPECIAL_OFFERS = {
+
+0:["End of Season Sale","Exchange Offer","Buy 2 Get 1"],
+1:["End of Season Sale","Exchange Offer"],
+2:["Making Charges Off","Exchange Offer"],
+3:["Beauty Package","Free Trial","Combo Kit"],
+4:["Exchange Offer","No Cost EMI","Cashback"],
+5:["Exchange Offer","Free Installation"],
+6:["Combo Set","Free Delivery"],
+7:["Combo Set","Furniture Sale"],
+8:["Newborn Kit","Kids Combo"],
+9:["Monthly Pack","Daily Deals"],
+10:["Combo Meal","Family Pack","Lunch Special"],
+11:["Free Service Checkup","Spares Discount"],
+12:["Bulk Order Discount","Trade Price"],
+13:["Membership Offer","Free Trial"],
+14:["Back to School","Bulk Discount"],
+15:["Health Camp","Medicine Discount"],
+16:["Package Deals","Early Booking"],
+17:["Booking Offer","No Brokerage"],
+18:["Free Inspection","First Time Customer"],
+19:["Early Bird","Free Demo"],
+20:["Early Bird Tickets","Group Discount"],
+21:["Free Grooming","Vaccination Camp"],
+22:["Seasonal Offer","Bulk Purchase"],
+23:["Bulk Order Discount","Trade Price"],
+24:["Grand Opening","Opening Day Gift"],
+25:["Special Offer"]
+
+};
+
+/* =====================================================
+DEFAULT DATA
+===================================================== */
+
+function defaultData(){
+
+return {
+
+hero:[],
+
+video:"",
+
+videoTitle:"Your business deserves attention.",
+
+videoDescription:"Discover local brands, shops, products and services through AREAONE.",
+
+ticker:"📢 Promote your business on AREAONE · Discover local offers · Advertise your brand · ",
+
+banners:[],
+
+logos:[],
+
+featuredBrands:[],
+
+ads:[],
+
+offers:[]
+
+};
+
+}
+
+let data;
+
+try{
+
+data=JSON.parse(localStorage.getItem(STORE_KEY));
+
+if(!data)data=defaultData();
+
+}catch(e){
+
+data=defaultData();
+
+}
+
+let selectedCategory=-1;
+let selectedOffer="";
+let heroIndex=0;
+let heroTimer=null;
+let uploadMode="advertisement";
+let selectedPosterImage=null;
+let activeAdminTab="homepage";
+
+/* =====================================================
+SAVE
+===================================================== */
+
+function saveData(){
+
+try{
+
+localStorage.setItem(STORE_KEY,JSON.stringify(data));
+
+}catch(e){
+
+toast("Storage full. Image may be too large.");
+
+}
+
+}
+
+/* =====================================================
+HELPERS
+===================================================== */
+
+function escapeHTML(value){
+
+return String(value||"").replace(/[&<>"']/g,function(c){
+
+return {
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+
+}[c];
+
+});
+
+}
+
+function toast(message){
+
+const element=$("#toast");
+
+element.textContent=message;
+
+element.classList.add("show");
+
+clearTimeout(element._timer);
+
+element._timer=setTimeout(()=>{
+
+element.classList.remove("show");
+
+},2500);
+
+}
+
+function scrollToOffers(){
+
+$("#offers").scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+}
+
+function scrollToAds(){
+
+$("#advertisements").scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+}
+
+/* =====================================================
+CATEGORY
+===================================================== */
+
+function renderCategories(){
+
+const html=`
+
+<button class="category ${selectedCategory===-1?'active':''}"
+onclick="selectCategory(-1)">
+
+<div class="category-icon">✨</div>
+
+All
+
+</button>
+
+`+CATEGORIES.map((category,index)=>`
+
+<button class="category ${selectedCategory===index?'active':''}"
+onclick="selectCategory(${index})">
+
+<div class="category-icon">
+
+${category[1]}
+
+</div>
+
+${escapeHTML(category[0].split(" & ")[0])}
+
+</button>
+
+`).join("");
+
+$("#categoryTrack").innerHTML=html;
+
+}
+
+function selectCategory(index){
+
+selectedCategory=index;
+
+selectedOffer="";
+
+renderCategories();
+
+renderOfferTypes();
+
+renderOffers();
+
+renderAdvertisements();
+
+}
+
+/* =====================================================
+OFFER FILTERS
+===================================================== */
+
+function renderOfferTypes(){
+
+let types=[];
+
+if(selectedCategory>=0){
+
+types=[...(SPECIAL_OFFERS[selectedCategory]||[]),...OFFER_TYPES];
+
+}else{
+
+types=OFFER_TYPES;
+
+}
+
+types=[...new Set(types)];
+
+$("#offerTypes").innerHTML=`
+
+<button class="offer-chip ${selectedOffer===""?'active':''}"
+
+onclick="selectOfferType('')">
+
+All Offers
+
+</button>
+
+`+types.map(type=>`
+
+<button class="offer-chip ${selectedOffer===type?'active':''}"
+
+onclick="selectOfferType('${escapeHTML(type)}')">
+
+${escapeHTML(type)}
+
+</button>
+
+`).join("");
+
+}
+
+function selectOfferType(type){
+
+selectedOffer=type;
+
+renderOfferTypes();
+
+renderOffers();
+
+}
+
+/* =====================================================
+POSTER DESIGN
+===================================================== */
+
+function getCategoryName(index){
+
+return index>=0&&CATEGORIES[index]
+
+?CATEGORIES[index][0]
+
+:"Others";
+
+}
+
+function getCategoryEmoji(index){
+
+return index>=0&&CATEGORIES[index]
+
+?CATEGORIES[index][1]
+
+:"✨";
+
+}
+
+function posterCard(item,isOffer){
+const categoryName=getCategoryName(item.category);
+const image=item.image||"";
+const title=item.title||item.offerType||categoryName;
+const business=item.business||"Local Business";
+const area=item.area||categoryName;
+const address=item.address||area;
+const contact=String(item.contact||"").replace(/[^0-9+]/g,"");
+const whatsapp=String(item.whatsapp||item.contact||"").replace(/[^0-9]/g,"");
+const instagram=item.instagram||"";
+const posterFront=image
+?`<img class="poster-image" src="${image}" alt="${escapeHTML(title)} poster" loading="lazy">`
+:`<div class="poster-card"><div class="poster-placeholder">${escapeHTML(isOffer?(item.offerType||"SPECIAL OFFER"):categoryName)}<br><small>${escapeHTML(business)}</small></div></div>`;
+const callLink=contact?`<a class="poster-action" href="tel:${contact}" onclick="event.stopPropagation()">📞 Call ${escapeHTML(item.contact)}</a>`:"";
+const waLink=whatsapp?`<a class="poster-action whatsapp" target="_blank" rel="noopener" href="https://wa.me/${whatsapp}" onclick="event.stopPropagation()">💬 WhatsApp</a>`:"";
+const instaLink=instagram?`<a class="poster-action" target="_blank" rel="noopener" href="${escapeHTML(instagram)}" onclick="event.stopPropagation()">📷 Instagram</a>`:"";
+return `
+<div class="poster-flip-wrap" onclick="flipPosterCard(this)" role="button" tabindex="0" aria-label="Tap to view business details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipPosterCard(this)}">
+<div class="poster-flip-inner">
+<div class="poster-face poster-front">${posterFront}${item.fresh?`<div class="poster-new">NEW</div>`:''}<div class="poster-flip-hint">↻ DETAILS</div></div>
+<div class="poster-face poster-back">
+<div class="poster-back-title">${escapeHTML(business)}</div>
+<div class="poster-back-offer">${escapeHTML(title)}</div>
+<div class="poster-detail">🏷️ <span>${escapeHTML(categoryName)}</span></div>
+<div class="poster-detail">📍 <span>${escapeHTML(area)}${address&&address!==area?" · "+escapeHTML(address):""}</span></div>
+${item.validUntil?`<div class="poster-detail">📅 <span>Valid until ${escapeHTML(item.validUntil)}</span></div>`:''}
+<div class="poster-back-actions">${callLink}${waLink}${instaLink}<div class="poster-action" style="background:#5d5a82" onclick="event.stopPropagation();flipPosterCard(this.closest('.poster-flip-wrap'))">↩ Back to Poster</div></div>
+</div></div></div>`;
+}
+function flipPosterCard(card){if(card)card.classList.toggle('flipped');}
+
+/* =====================================================
+RENDER OFFERS
+===================================================== */
+
+function isAreaOnePostFresh(item){
+  const expiry=item.expiresAt?Number(item.expiresAt):(item.createdAt?Number(item.createdAt)+72*60*60*1000:0);
+  return !expiry || expiry>Date.now();
+}
+
+function renderOffers(){
+
+let filtered=data.offers.filter(item=>{
+
+if(!isAreaOnePostFresh(item))return false;
+
+let categoryMatch=
+
+selectedCategory===-1||
+
+Number(item.category)===selectedCategory;
+
+let offerMatch=
+
+!selectedOffer||
+
+item.offerType===selectedOffer;
+
+return categoryMatch&&offerMatch;
+
+});
+
+$("#offerCount").textContent=
+
+filtered.length+" Offers";
+
+if(!filtered.length){
+
+$("#offerGrid").innerHTML=`
+
+<div class="empty-state">
+
+No offers available in this category yet.
+
+Be the first business to post!
+
+</div>
+
+`;
+
+return;
+
+}
+
+$("#offerGrid").innerHTML=
+
+filtered.map(item=>posterCard(item,true)).join("");
+
+}
+
+/* =====================================================
+RENDER ADVERTISEMENTS
+===================================================== */
+
+function renderAdvertisements(){
+
+let filtered=data.ads.filter(item=>{
+
+if(!isAreaOnePostFresh(item))return false;
+return selectedCategory===-1||
+
+Number(item.category)===selectedCategory;
+
+});
+
+if(!filtered.length){
+
+$("#adGrid").innerHTML=`
+
+<div class="empty-state">
+
+No advertisements in this category yet.
+
+</div>
+
+`;
+
+return;
+
+}
+
+$("#adGrid").innerHTML=
+
+filtered.map(item=>posterCard(item,false)).join("");
+
+}
+
+/* =====================================================
+INITIAL RENDER
+===================================================== */
+
+function renderAll(){
+
+renderCategories();
+
+renderOfferTypes();
+
+renderOffers();
+
+renderAdvertisements();
+
+renderHomepageMedia();
+
+}
+    /* =====================================================
+HERO SLIDER
+===================================================== */
+
+function renderHero(){
+
+const hero=$("#hero");
+
+if(!data.hero.length){
+
+hero.innerHTML=`
+
+<div class="hero-slide active">
+
+<div class="hero-empty">
+
+<div class="hero-content">
+
+<div class="hero-stamp">
+AREAONE<br>ADS
+</div>
+
+<p style="font-size:12px;font-weight:800;letter-spacing:1px;margin-bottom:14px;opacity:.8">SPONSORED</p>
+<h1 class="hero-title">
+Your Area.<br>Your Offers.
+</h1>
+
+<p class="hero-description">
+
+Discover offers, advertisements, local businesses and promotions.
+
+</p>
+
+
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+return;
+
+}
+
+hero.innerHTML=
+
+data.hero.map((item,index)=>`
+
+<div class="hero-slide ${index===heroIndex?'active':''}">
+
+<div class="hero-background">
+
+<img src="${item.image}" alt="AREAONE promotion">
+
+</div>
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content wrap">
+
+${item.text?`
+
+<h1 class="hero-title">
+
+${escapeHTML(item.text)}
+
+</h1>
+
+`:''}
+
+
+
+</div>
+
+</div>
+
+`).join("")+
+
+`
+
+<div class="hero-controls">
+
+${data.hero.map((item,index)=>`
+
+<div class="hero-bar ${index===heroIndex?'active':''}"
+
+onclick="changeHero(${index})">
+
+<i></i>
+
+</div>
+
+`).join("")}
+
+</div>
+
+`;
+
+}
+
+function changeHero(index){
+
+heroIndex=index;
+
+renderHero();
+
+}
+
+function startHeroSlider(){
+
+clearInterval(heroTimer);
+
+heroTimer=setInterval(()=>{
+
+if(data.hero.length>1){
+
+heroIndex=(heroIndex+1)%data.hero.length;
+
+renderHero();
+
+}
+
+},5000);
+
+}
+
+/* =====================================================
+VIDEO
+===================================================== */
+
+function renderVideo(){
+  const videoArea=$("#videoArea");
+  if(!videoArea)return;
+
+  if(data.video){
+    videoArea.innerHTML=`
+      <span class="live-badge">FEATURED</span>
+      <video controls playsinline src="${data.video}"></video>
+    `;
+  }else{
+    videoArea.innerHTML=`
+      <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <p style="margin-top:8px;font-weight:800;font-size:11px">AREAONE VIDEO</p>
+      </div>
+    `;
+  }
+
+  // The old promotion text nodes were removed when Featured Brands moved
+  // into the left panel. Keep these optional so they cannot stop CMS rendering.
+  const videoTitle=$("#videoTitle");
+  const videoDescription=$("#videoDescription");
+  if(videoTitle)videoTitle.textContent=data.videoTitle||"Your business deserves attention.";
+  if(videoDescription)videoDescription.textContent=data.videoDescription||"Discover local brands, shops, products and services through AREAONE.";
+}
+
+/* =====================================================
+TICKER
+===================================================== */
+
+function renderTicker(){
+
+let text=data.ticker||"Promote your business on AREAONE · Discover local offers · ";
+
+$("#tickerTrack").innerHTML=
+
+`<span>${escapeHTML(text)}</span>`
+
+.repeat(4);
+
+}
+
+/* =====================================================
+BANNERS
+===================================================== */
+
+let bannerIndex=0;
+let bannerTimer=null;
+let bannerTouchStartX=0;
+
+function showBannerSlide(index,animate=true){
+  const viewport=$("#bannerTrack");
+  const inner=$("#bannerCarouselTrack");
+  if(!viewport||!inner)return;
+  const count=inner.children.length;
+  if(!count)return;
+  bannerIndex=(index+count)%count;
+  inner.style.transition=animate?"transform .55s ease":"none";
+  // Use actual viewport pixels to avoid percentage-width/overflow inconsistencies.
+  inner.style.transform=`translateX(-${bannerIndex*viewport.clientWidth}px)`;
+}
+
+function startBannerCarousel(){
+  clearInterval(bannerTimer);
+  const viewport=$("#bannerTrack");
+  const inner=$("#bannerCarouselTrack");
+  if(!viewport||!inner||inner.children.length<2)return;
+  showBannerSlide(bannerIndex,false);
+  bannerTimer=setInterval(()=>showBannerSlide(bannerIndex+1),4000);
+  viewport.ontouchstart=e=>{bannerTouchStartX=e.changedTouches[0].clientX;};
+  viewport.ontouchend=e=>{
+    const dx=e.changedTouches[0].clientX-bannerTouchStartX;
+    if(Math.abs(dx)>40){
+      showBannerSlide(bannerIndex+(dx<0?1:-1));
+      clearInterval(bannerTimer);
+      bannerTimer=setInterval(()=>showBannerSlide(bannerIndex+1),4000);
+    }
+  };
+}
+
+function renderBanners(){
+  const viewport=$("#bannerTrack");
+  if(!viewport)return;
+  clearInterval(bannerTimer);
+  bannerIndex=0;
+  viewport.ontouchstart=null;
+  viewport.ontouchend=null;
+  const banners=(data.banners||[]).filter(item=>item&&item.image);
+  if(!banners.length){
+    viewport.innerHTML=`<div class="banner"><div class="banner-text">YOUR BANNER HERE</div></div>`;
+    return;
+  }
+  viewport.innerHTML=`<div class="banner-carousel-track" id="bannerCarouselTrack">`+
+    banners.map(item=>`
+      <div class="banner">
+        <img src="${item.image}" alt="Promotion Banner" loading="eager">
+        ${item.text?`<div class="banner-overlay"></div><div class="banner-text">${escapeHTML(item.text)}</div>`:''}
+      </div>
+    `).join("")+`</div>`;
+  // Reposition on orientation/viewport change so the current slide stays aligned.
+  showBannerSlide(0,false);
+  startBannerCarousel();
+}
+
+/* =====================================================
+LOGOS
+===================================================== */
+
+function renderLogos(){
+  // Only the dedicated brand_logo records belong in the logo marquee.
+  const list=(data.logos||[]).filter(x=>x&&x.image);
+  let html=list.map(item=>`<div class="logo-item"><img src="${item.image}" alt="${escapeHTML(item.text||"Brand")}" loading="lazy"></div>`).join("");
+  if(!html){html=`<div class="logo-item">AREAONE</div><div class="logo-item">YOUR BRAND</div><div class="logo-item">LOCAL SHOP</div><div class="logo-item">BUSINESS</div>`;}
+  const track=$("#logoTrack");
+  track.innerHTML=html+html;
+  const count=Math.max(list.length,4);
+  track.style.setProperty("--logo-duration",Math.max(18, count*7)+"s");
+}
+
+function renderFeaturedBrands(){
+  const section=$("#featuredBrandSection"),track=$("#featuredBrandTrack");
+  const brands=(data.featuredBrands||[]).filter(x=>x&&x.image);
+  section.style.display="block";
+  if(!brands.length){
+    track.innerHTML=`<article class="featured-brand-card featured-brand-empty"><div class="brand-meta"><h3>Discover Featured Brands</h3><p>Local brands will appear here.</p></div></article>`;
+    return;
+  }
+  track.innerHTML=brands.map(b=>`<article class="featured-brand-card">
+    <img src="${b.image}" alt="${escapeHTML(b.name||"Featured brand")}" loading="lazy">
+    <div class="brand-meta"><h3>${escapeHTML(b.name||"Featured Brand")}</h3>
+    ${b.category?`<p>${escapeHTML(b.category)}</p>`:""}
+    ${b.location?`<p>📍 ${escapeHTML(b.location)}</p>`:""}
+   ${b.link?`<a href="${escapeHTML(b.link)}" target="_blank" rel="noopener">VISIT BRAND ↗</a>`:`<p>Featured on AREAONE</p>`}</div>
+  </article>`).join("");
+}
+
+/* =====================================================
+HOMEPAGE MEDIA
+===================================================== */
+
+function renderHomepageMedia(){
+
+renderHero();
+
+renderVideo();
+
+renderTicker();
+
+renderBanners();
+
+renderLogos();
+
+renderFeaturedBrands();
+
+startHeroSlider();
+
+}
+
+/* =====================================================
+UPLOAD MODAL
+===================================================== */
+
+function openUpload(){
+
+$("#overlay").classList.add("active");
+
+$("#sheet").classList.add("active");
+
+$("#uploadChoice").classList.remove("hidden");
+
+$("#uploadForm").classList.add("hidden");
+
+$("#adminPanel").classList.add("hidden");
+
+$("#sheetTitle").textContent="What are you posting?";
+
+}
+
+function closeSheet(){
+
+$("#overlay").classList.remove("active");
+
+$("#sheet").classList.remove("active");
+
+}
+
+function backToUploadChoice(){
+
+$("#uploadChoice").classList.remove("hidden");
+
+$("#uploadForm").classList.add("hidden");
+
+$("#sheetTitle").textContent="What are you posting?";
+
+}
+
+/* =====================================================
+UPLOAD FORM
+===================================================== */
+
+function showUploadForm(mode){
+
+uploadMode=mode;
+
+selectedPosterImage=null;
+
+$("#uploadChoice").classList.add("hidden");
+
+$("#uploadForm").classList.remove("hidden");
+
+$("#sheetTitle").textContent=
+
+mode==="offer"
+
+?"Post an Offer"
+
+:"Post an Advertisement";
+
+$("#postCategory").innerHTML=
+
+`<option value="">Select category</option>`+
+
+CATEGORIES.map((category,index)=>`
+
+<option value="${index}">
+
+${category[1]} ${escapeHTML(category[0])}
+
+</option>
+
+`).join("");
+
+$("#postOfferType").innerHTML=
+
+`<option value="">Select offer type</option>`+
+
+OFFER_TYPES.map(type=>`
+
+<option value="${escapeHTML(type)}">
+
+${escapeHTML(type)}
+
+</option>
+
+`).join("");
+
+$("#offerTypeWrapper").style.display=
+
+mode==="offer"?"block":"none";
+
+$("#businessName").value="";
+
+$("#posterTitle").value="";
+
+$("#businessArea").value="";
+
+$("#businessContact").value="";
+
+$("#businessAddress").value="";
+$("#businessWhatsApp").value="";
+$("#businessInstagram").value="";
+
+$("#validUntil").value="";
+
+$("#posterFile").value="";
+
+$("#uploadFileName").textContent="Choose your poster image";
+
+$("#uploadDrop").querySelector("img")?.remove();
+
+$("#uploadError").textContent="";
+
+}
+
+/* =====================================================
+AUTO IMAGE COMPRESSION — MAX 500 KB
+===================================================== */
+async function compressImageTo500KB(file,maxBytes=500*1024){
+if(!file||!file.type.startsWith("image/"))return file;
+const image=await new Promise((resolve,reject)=>{
+const url=URL.createObjectURL(file);const img=new Image();
+img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Unable to read image"))};img.src=url;
+});
+let width=image.naturalWidth,height=image.naturalHeight;
+const maxDimension=2200;
+if(Math.max(width,height)>maxDimension){const scale=maxDimension/Math.max(width,height);width=Math.round(width*scale);height=Math.round(height*scale)}
+const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+const ctx=canvas.getContext("2d");ctx.drawImage(image,0,0,width,height);
+let quality=.88,blob=await new Promise(r=>canvas.toBlob(r,"image/webp",quality));
+while(blob&&blob.size>maxBytes&&quality>.35){quality-=.08;blob=await new Promise(r=>canvas.toBlob(r,"image/webp",quality))}
+while(blob&&blob.size>maxBytes&&Math.max(canvas.width,canvas.height)>700){const scale=.85;canvas.width=Math.round(canvas.width*scale);canvas.height=Math.round(canvas.height*scale);ctx.drawImage(image,0,0,canvas.width,canvas.height);blob=await new Promise(r=>canvas.toBlob(r,"image/webp",quality))}
+if(!blob)throw new Error("Compression not supported");
+return new File([blob],file.name.replace(/\.[^.]+$/i,"")+".webp",{type:"image/webp",lastModified:Date.now()});
+}
+
+/* =====================================================
+IMAGE UPLOAD PREVIEW
+===================================================== */
+
+$("#posterFile").addEventListener("change",function(event){
+
+const file=event.target.files[0];
+
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+
+$("#uploadError").textContent="Please select an image file.";
+
+return;
+
+}
+
+compressImageTo500KB(file).then(compressed=>{
+const reader=new FileReader();
+reader.onload=function(){
+selectedPosterImage=reader.result;
+$("#uploadFileName").textContent=file.name+" · compressed to "+Math.round(compressed.size/1024)+" KB";
+$("#uploadDrop").querySelector("img")?.remove();
+const image=document.createElement("img");
+image.src=selectedPosterImage;
+image.alt="Poster Preview";
+$("#uploadDrop").appendChild(image);
+};
+reader.readAsDataURL(compressed);
+}).catch(err=>{
+$("#uploadError").textContent="Image compression failed. Please choose another image.";
+console.error(err);
+});
+
+});
+
+/* =====================================================
+SUBMIT POST
+===================================================== */
+
+/* =====================================================
+AREAONE PUBLIC SUPABASE POSTS — CLOUD UPLOAD + PUBLIC DISPLAY
+===================================================== */
+const AREAONE_POSTS_TABLE = "areaone_posts";
+const AREAONE_POSTS_BUCKET = "areaone-posters";
+
+function areaOneHeaders(extra={}){
+  return {
+    "apikey":AREAONE_SUPABASE_PUBLISHABLE_KEY,
+    "Authorization":"Bearer "+AREAONE_SUPABASE_PUBLISHABLE_KEY,
+    ...extra
+  };
+}
+
+function dataUrlToBlob(dataUrl){
+  const parts=dataUrl.split(",");
+  const mime=(parts[0].match(/:(.*?);/)||[])[1]||"image/webp";
+  const binary=atob(parts[1]);
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return new Blob([bytes],{type:mime});
+}
+
+async function uploadAreaOnePosterPublic(dataUrl){
+  const blob=dataUrlToBlob(dataUrl);
+  if(blob.size>500*1024)throw new Error("Compressed poster exceeds 500 KB. Please choose another image.");
+  const fileName="posters/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+".webp";
+  const uploadUrl=AREAONE_SUPABASE_URL+"/storage/v1/object/"+AREAONE_POSTS_BUCKET+"/"+fileName;
+  const response=await fetch(uploadUrl,{
+    method:"POST",
+    headers:areaOneHeaders({"Content-Type":"image/webp","x-upsert":"false"}),
+    body:blob
+  });
+  if(!response.ok){const detail=await response.text();throw new Error("Poster upload failed: "+detail);}
+  return AREAONE_SUPABASE_URL+"/storage/v1/object/public/"+AREAONE_POSTS_BUCKET+"/"+fileName;
+}
+
+async function submitPoster(){
+  const business=$("#businessName").value.trim();
+  const category=$("#postCategory").value;
+  const title=$("#posterTitle").value.trim();
+  const area=$("#businessArea").value.trim();
+  const contact=$("#businessContact").value.trim();
+  const address=$("#businessAddress").value.trim();
+  const whatsapp=$("#businessWhatsApp").value.trim();
+  const instagram=$("#businessInstagram").value.trim();
+  const offerType=$("#postOfferType").value;
+  const validUntil=$("#validUntil").value;
+  const error=$("#uploadError");
+  error.textContent="";
+
+  if(!business){error.textContent="Enter your business name.";return;}
+  if(category===""){error.textContent="Select your category.";return;}
+  if(uploadMode==="offer"&&!offerType){error.textContent="Select offer type.";return;}
+  if(!selectedPosterImage){error.textContent="Choose your poster image.";return;}
+
+  const submitButton=document.querySelector("button[onclick='submitPoster()']");
+  if(submitButton){submitButton.disabled=true;submitButton.textContent="Uploading...";}
+
+  try{
+    const publicImageUrl=await uploadAreaOnePosterPublic(selectedPosterImage);
+    const payload={
+      post_type:uploadMode==="offer"?"offer":"advertisement",
+      business,
+      category:Number(category),
+      title,
+      area,
+      address,
+      contact,
+      whatsapp,
+      instagram,
+      image_url:publicImageUrl,
+      offer_type:uploadMode==="offer"?offerType:"",
+      valid_until:validUntil||"",
+      fresh:true,
+      is_active:true
+    };
+    const response=await fetch(AREAONE_SUPABASE_URL+"/rest/v1/"+AREAONE_POSTS_TABLE,{
+      method:"POST",
+      headers:areaOneHeaders({"Content-Type":"application/json","Prefer":"return=representation"}),
+      body:JSON.stringify(payload)
+    });
+    if(!response.ok){const detail=await response.text();throw new Error("Post save failed: "+detail);}
+    const rows=await response.json();
+    const row=rows[0]||{};
+    const item={
+      cloudId:row.id,
+      business:row.business||business,
+      category:Number(row.category??category),
+      title:row.title||title,
+      area:row.area||area,
+      address:row.address||address,
+      contact:row.contact||contact,
+      whatsapp:row.whatsapp||whatsapp,
+      instagram:row.instagram||instagram,
+      image:row.image_url||publicImageUrl,
+      offerType:row.offer_type||offerType,
+      validUntil:row.valid_until||validUntil,
+      fresh:true,
+      createdAt:row.created_at?new Date(row.created_at).getTime():Date.now(),
+      expiresAt:row.expires_at?new Date(row.expires_at).getTime():Date.now()+72*60*60*1000
+    };
+    if(uploadMode==="offer")data.offers.unshift(item);else data.ads.unshift(item);
+    saveData();
+    renderOffers();renderAdvertisements();
+    closeSheet();
+    toast(uploadMode==="offer"?"Offer published publicly!":"Advertisement published publicly!");
+  }catch(err){
+    console.error(err);
+    error.textContent=err.message||"Upload failed. Please try again.";
+  }finally{
+    if(submitButton){submitButton.disabled=false;submitButton.textContent="Publish Poster";}
+  }
+}
+
+/* =====================================================
+AREAONE PUBLIC POSTS SYNC - FIXED
+SUPABASE IS THE SOURCE OF TRUTH
+===================================================== */
+
+async function syncAreaOnePublicPosts(){
+
+  try{
+
+    const endpoint =
+      AREAONE_SUPABASE_URL +
+      "/rest/v1/" +
+      AREAONE_POSTS_TABLE +
+      "?select=*&is_active=eq.true&expires_at=gt." +
+      encodeURIComponent(new Date().toISOString()) +
+      "&order=created_at.desc";
+
+    const response = await fetch(endpoint,{
+      method:"GET",
+      headers:areaOneHeaders({
+        "Accept":"application/json"
+      })
+    });
+
+    if(!response.ok){
+
+      throw new Error(
+        "Public posts fetch failed ("+
+        response.status+
+        ")"
+      );
+
+    }
+
+    const rows = await response.json();
+
+    if(!Array.isArray(rows)){
+
+      throw new Error("Invalid Supabase response");
+
+    }
+
+    /* =========================================
+       CLOUD OFFERS
+    ========================================= */
+
+    const cloudOffers = rows
+      .filter(r => r.post_type === "offer")
+      .map(r => ({
+
+        cloudId:r.id,
+
+        business:r.business,
+
+        category:Number(r.category),
+
+        title:r.title || "",
+
+        area:r.area || "",
+
+        address:r.address || "",
+
+        contact:r.contact || "",
+
+        whatsapp:r.whatsapp || "",
+
+        instagram:r.instagram || "",
+
+        image:r.image_url,
+
+        offerType:r.offer_type || "",
+
+        validUntil:r.valid_until || "",
+
+        fresh:r.fresh !== false,
+
+        createdAt:r.created_at
+          ? new Date(r.created_at).getTime()
+          : Date.now(),
+
+        expiresAt:r.expires_at
+          ? new Date(r.expires_at).getTime()
+          : 0
+
+      }));
+
+
+    /* =========================================
+       CLOUD ADVERTISEMENTS
+    ========================================= */
+
+    const cloudAds = rows
+      .filter(r => r.post_type === "advertisement")
+      .map(r => ({
+
+        cloudId:r.id,
+
+        business:r.business,
+
+        category:Number(r.category),
+
+        title:r.title || "",
+
+        area:r.area || "",
+
+        address:r.address || "",
+
+        contact:r.contact || "",
+
+        whatsapp:r.whatsapp || "",
+
+        instagram:r.instagram || "",
+
+        image:r.image_url,
+
+        offerType:r.offer_type || "",
+
+        validUntil:r.valid_until || "",
+
+        fresh:r.fresh !== false,
+
+        createdAt:r.created_at
+          ? new Date(r.created_at).getTime()
+          : Date.now(),
+
+        expiresAt:r.expires_at
+          ? new Date(r.expires_at).getTime()
+          : 0
+
+      }));
+
+
+    /* =========================================
+       IMPORTANT FIX
+
+       SUPABASE = SOURCE OF TRUTH
+
+       Deleted posts will not come back from
+       localStorage.
+
+       No deleted advertisement will remain
+       as a local-only post.
+    ========================================= */
+
+    data.offers = cloudOffers;
+
+    data.ads = cloudAds;
+
+
+    /* =========================================
+       SAVE CLOUD DATA TO LOCAL CACHE
+    ========================================= */
+
+    saveData();
+
+
+    /* =========================================
+       REFRESH HOMEPAGE
+    ========================================= */
+
+    renderOffers();
+
+    renderAdvertisements();
+
+
+    console.log(
+      "AREAONE SYNC SUCCESS",
+      {
+        offers:cloudOffers.length,
+        advertisements:cloudAds.length
+      }
+    );
+
+
+  }catch(err){
+
+    /* =========================================
+       OFFLINE FALLBACK
+
+       If Supabase fails, existing local data
+       remains available.
+    ========================================= */
+
+    console.warn(
+      "AREAONE public posts sync failed:",
+      err
+    );
+
+  }
+
+}
+/* =====================================================
+CONTACT
+===================================================== */
+
+function contactBusiness(number){
+
+if(!number)return;
+
+const clean=String(number).replace(/\D/g,"");
+
+if(clean.length>=10){
+
+window.open("https://wa.me/"+clean,"_blank");
+
+}else{
+
+toast("Contact: "+number);
+
+}
+
+}
+
+/* =====================================================
+ADMIN PANEL
+===================================================== */
+
+function openAdmin(){
+
+$("#overlay").classList.add("active");
+
+$("#sheet").classList.add("active");
+
+$("#uploadChoice").classList.add("hidden");
+
+$("#uploadForm").classList.add("hidden");
+
+$("#adminPanel").classList.remove("hidden");
+
+$("#sheetTitle").textContent="AREAONE Admin Studio";
+
+activeAdminTab="homepage";
+
+renderAdminContent();
+
+}
+
+/* =====================================================
+ADMIN TABS
+===================================================== */
+
+function adminTab(tab,button){
+
+activeAdminTab=tab;
+
+document.querySelectorAll(".admin-tab").forEach(btn=>{
+
+btn.classList.remove("active");
+
+});
+
+button.classList.add("active");
+
+renderAdminContent();
+
+}
+
+/* =====================================================
+ADMIN CONTENT
+===================================================== */
+
+function renderAdminContent(){
+
+const container=$("#adminContent");
+
+if(activeAdminTab==="homepage"){
+
+container.innerHTML=`
+
+<div class="admin-container">
+
+<h3 class="admin-title">
+
+Homepage Media Upload
+
+</h3>
+
+<div class="admin-box">
+
+<h3>Upload Hero Poster</h3>
+
+<form onsubmit="adminUpload(event,'hero')">
+
+<label class="form-label">
+Poster Title / Text
+</label>
+
+<input class="form-input"
+name="text"
+placeholder="Optional hero text">
+
+<label class="form-label">
+Hero Image
+</label>
+
+<input class="form-input"
+type="file"
+name="file"
+accept="image/*"
+required>
+
+<button class="submit-button">
+
+Publish Hero
+
+</button>
+
+</form>
+
+</div>
+
+<div class="admin-box">
+
+<h3>Upload Video</h3>
+
+<form onsubmit="adminUpload(event,'video')">
+
+<label class="form-label">
+Video Title
+</label>
+
+<input class="form-input"
+name="title"
+placeholder="Your video title">
+
+<label class="form-label">
+Description
+</label>
+
+<input class="form-input"
+name="description"
+placeholder="Video description">
+
+<label class="form-label">
+Video File
+</label>
+
+<input class="form-input"
+type="file"
+name="file"
+accept="video/*"
+required>
+
+<button class="submit-button">
+
+Publish Video
+
+</button>
+
+</form>
+
+</div>
+
+<div class="admin-box">
+
+<h3>Scrolling Text</h3>
+
+<form onsubmit="adminUpload(event,'ticker')">
+
+<textarea class="form-textarea"
+name="text"
+placeholder="Enter scrolling text"
+required></textarea>
+
+<button class="submit-button">
+
+Update Scrolling Text
+
+</button>
+
+</form>
+
+</div>
+
+<div class="admin-box">
+
+<h3>Upload Banner</h3>
+
+<form onsubmit="adminUpload(event,'banner')">
+
+<input class="form-input"
+name="text"
+placeholder="Banner caption">
+
+<input class="form-input"
+type="file"
+name="file"
+accept="image/*"
+required>
+
+<button class="submit-button">
+
+Publish Banner
+
+</button>
+
+</form>
+
+</div>
+
+<div class="admin-box">
+
+<h3>Upload Brand Logo</h3>
+
+<form onsubmit="adminUpload(event,'logo')">
+
+<input class="form-input"
+name="text"
+placeholder="Brand name">
+
+<input class="form-input"
+type="file"
+name="file"
+accept="image/*"
+required>
+
+<button class="submit-button">
+
+Publish Logo
+
+</button>
+
+</form>
+
+</div>
+
+<div class="admin-box">
+
+<h3>Existing Homepage Media</h3>
+
+<div class="admin-list" id="adminMediaList">
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+renderAdminMediaList();
+
+}
+
+else if(activeAdminTab==="posts"){
+
+container.innerHTML=`
+
+<div class="admin-container">
+
+<div class="admin-box">
+
+<h3>Advertisements</h3>
+
+<div class="admin-list">
+
+${data.ads.length
+
+?data.ads.map((item,index)=>`
+
+<div class="admin-item">
+
+<span>
+
+${escapeHTML(item.business)}
+
+· ${escapeHTML(item.title||"Advertisement")}
+
+</span>
+
+<button class="delete-button"
+
+onclick="deletePost('ads',${index})">
+
+Delete
+
+</button>
+
+</div>
+
+`).join("")
+
+:"No advertisements"}
+
+</div>
+
+</div>
+
+<div class="admin-box">
+
+<h3>Offers</h3>
+
+<div class="admin-list">
+
+${data.offers.length
+
+?data.offers.map((item,index)=>`
+
+<div class="admin-item">
+
+<span>
+
+${escapeHTML(item.business)}
+
+· ${escapeHTML(item.offerType)}
+
+</span>
+
+<button class="delete-button"
+
+onclick="deletePost('offers',${index})">
+
+Delete
+
+</button>
+
+</div>
+
+`).join("")
+
+:"No offers"}
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+else{
+
+container.innerHTML=`
+
+<div class="admin-container">
+
+<div class="admin-box">
+
+<h3>Prototype Information</h3>
+
+<p style="font-size:12px;line-height:1.7">
+
+This version uses browser localStorage.
+
+Homepage media and uploaded posters remain in this browser.
+
+For a live multi-user website, connect Supabase Storage and database.
+
+</p>
+
+</div>
+
+<div class="admin-box">
+
+<h3>Data Management</h3>
+
+<button class="submit-button"
+
+onclick="clearPrototypeData()">
+
+Reset Prototype Data
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+}
+
+/* =====================================================
+ADMIN MEDIA LIST
+===================================================== */
+
+function renderAdminMediaList(){
+
+const element=$("#adminMediaList");
+
+if(!element)return;
+
+let list=[];
+
+data.hero.forEach((item,index)=>{
+
+list.push({
+
+type:"hero",
+
+index:index,
+
+name:"Hero Poster "+(index+1)
+
+});
+
+});
+
+data.banners.forEach((item,index)=>{
+
+list.push({
+
+type:"banner",
+
+index:index,
+
+name:"Banner "+(index+1)
+
+});
+
+});
+
+data.logos.forEach((item,index)=>{
+
+list.push({
+
+type:"logo",
+
+index:index,
+
+name:"Logo "+(index+1)
+
+});
+
+});
+
+if(data.video){
+
+list.push({
+
+type:"video",
+
+index:0,
+
+name:"Homepage Video"
+
+});
+
+}
+
+if(data.ticker){
+
+list.push({
+
+type:"ticker",
+
+index:0,
+
+name:"Scrolling Text"
+
+});
+
+}
+
+element.innerHTML=list.length
+
+?list.map(item=>`
+
+<div class="admin-item">
+
+<span>${escapeHTML(item.name)}</span>
+
+<button class="delete-button"
+
+onclick="deleteMedia('${item.type}',${item.index})">
+
+Delete
+
+</button>
+
+</div>
+
+`).join("")
+
+:"No uploaded media yet.";
+
+}
+
+/* =====================================================
+ADMIN UPLOAD
+===================================================== */
+
+function adminUpload(event,type){
+
+event.preventDefault();
+
+const form=event.target;
+
+const file=form.querySelector('[name="file"]')?.files[0];
+
+const text=form.querySelector('[name="text"]')?.value||"";
+
+const title=form.querySelector('[name="title"]')?.value||"";
+
+const description=form.querySelector('[name="description"]')?.value||"";
+
+if(type==="ticker"){
+
+data.ticker=text;
+
+saveData();
+
+renderHomepageMedia();
+
+renderAdminContent();
+
+toast("Scrolling text updated!");
+
+return;
+
+}
+
+if(!file){
+
+toast("Choose a file first.");
+
+return;
+
+}
+
+const reader=new FileReader();
+
+reader.onload=function(){
+
+const imageOrVideo=reader.result;
+
+if(type==="hero"){
+
+data.hero.unshift({
+
+image:imageOrVideo,
+
+text:text
+
+});
+
+heroIndex=0;
+
+}
+
+if(type==="video"){
+
+data.video=imageOrVideo;
+
+data.videoTitle=title||"Your business deserves attention.";
+
+data.videoDescription=description||"Discover local brands, shops, products and services through AREAONE.";
+
+}
+
+if(type==="banner"){
+
+data.banners.unshift({
+
+image:imageOrVideo,
+
+text:text
+
+});
+
+}
+
+if(type==="logo"){
+
+data.logos.unshift({
+
+image:imageOrVideo,
+
+text:text
+
+});
+
+}
+
+saveData();
+
+renderHomepageMedia();
+
+renderAdminContent();
+
+toast(type+" published successfully!");
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+/* =====================================================
+DELETE MEDIA
+===================================================== */
+
+function deleteMedia(type,index){
+
+if(type==="hero"){
+
+data.hero.splice(index,1);
+
+}
+
+if(type==="banner"){
+
+data.banners.splice(index,1);
+
+}
+
+if(type==="logo"){
+
+data.logos.splice(index,1);
+
+}
+
+if(type==="video"){
+
+data.video="";
+
+}
+
+if(type==="ticker"){
+
+data.ticker="";
+
+}
+
+saveData();
+
+renderHomepageMedia();
+
+renderAdminContent();
+
+toast("Media deleted");
+
+}
+
+/* =====================================================
+DELETE POST
+===================================================== */
+
+function deletePost(type,index){
+
+if(!confirm("Delete this post?"))return;
+
+data[type].splice(index,1);
+
+saveData();
+
+renderOffers();
+
+renderAdvertisements();
+
+renderAdminContent();
+
+toast("Post deleted");
+
+}
+
+/* =====================================================
+RESET
+===================================================== */
+
+function clearPrototypeData(){
+
+if(!confirm("Reset all AREAONE prototype data?"))return;
+
+data=defaultData();
+
+saveData();
+
+renderAll();
+
+renderAdminContent();
+
+toast("Prototype reset");
+
+}
+
+/* =====================================================
+START
+===================================================== */
+
+renderAll();
+
+/* =====================================================
+AREAONE SUPABASE HOMEPAGE CMS SYNC (ADDITIVE)
+- Pulls published homepage content from Supabase.
+- Keeps existing local offers/ads and Admin Studio data intact.
+- If Supabase is unavailable, the existing local homepage remains.
+===================================================== */
+const AREAONE_SUPABASE_URL = "https://rnqpknjsqusfcjvvwrhy.supabase.co";
+const AREAONE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-nZYVR2zSuPZo9IL_PZV9g_VHRo5H9a";
+const AREAONE_CMS_TABLE = "areaone_homepage_content";
+
+async function syncAreaOneHomepageFromSupabase(){
+  try{
+    const endpoint = AREAONE_SUPABASE_URL + "/rest/v1/" + AREAONE_CMS_TABLE +
+      "?select=*&is_active=eq.true&order=display_order.asc,created_at.desc";
+    const response = await fetch(endpoint, {
+      method:"GET",
+      headers:{
+        "apikey":AREAONE_SUPABASE_PUBLISHABLE_KEY,
+        "Authorization":"Bearer " + AREAONE_SUPABASE_PUBLISHABLE_KEY,
+        "Accept":"application/json",
+        "Cache-Control":"no-cache"
+      }
+    });
+    if(!response.ok) throw new Error("Supabase CMS request failed ("+response.status+"): "+await response.text());
+    const rows = await response.json();
+    if(!Array.isArray(rows)) throw new Error("Unexpected CMS response");
+
+    // A successful CMS response is authoritative for all managed homepage content.
+    // Empty CMS lists clear stale localStorage content instead of resurrecting deleted media.
+    const heroes = rows.filter(r=>r.content_type==="hero" && r.media_url);
+    const videos = rows.filter(r=>r.content_type==="video" && r.media_url);
+    const ticker = rows.find(r=>r.content_type==="scrolling_text" && r.content_text);
+    const banners = rows.filter(r=>r.content_type==="banner" && r.media_url);
+    const logos = rows.filter(r=>r.content_type==="brand_logo" && r.media_url);
+    const featured = rows.filter(r=>r.content_type==="featured_brand" && r.media_url);
+
+    data.hero=heroes.map(r=>({image:r.media_url,text:r.content_text||r.title||"",title:r.title||"",link:r.target_url||""}));
+    heroIndex=0;
+    const v=videos[0];
+    data.video=v?.media_url||"";
+    data.videoTitle=v?.title||"Your business deserves attention.";
+    data.videoDescription=v?.content_text||"Discover local brands, shops, products and services through AREAONE.";
+    data.ticker=ticker?.content_text||"";
+    data.banners=banners.map(r=>({image:r.media_url,text:r.title||"",link:r.target_url||""}));
+    data.logos=logos.map(r=>({image:r.media_url,text:r.title||"Brand",link:r.target_url||"",metadata:r.metadata||{}}));
+    data.featuredBrands=featured.map(r=>({image:r.media_url,name:r.title||"Featured Brand",link:r.target_url||"",category:r.metadata?.category||"",location:r.metadata?.location||"",description:r.metadata?.description||"",whatsapp:r.metadata?.whatsapp||""}));
+    saveData();
+    renderHomepageMedia();
+    console.info("AREAONE: Supabase homepage CMS synced",rows.length,"active row(s)");
+  }catch(error){
+    // On network/API failure keep cached content; only a successful response can clear it.
+    console.warn("AREAONE: Supabase CMS sync skipped; cached homepage content remains.",error);
+  }
+}
+
+// Cloud offers/advertisements and homepage CMS sync run after the initial local render.
+syncAreaOnePublicPosts();
+syncAreaOneHomepageFromSupabase();
+
+</script>
+
+</body>
+</html>
