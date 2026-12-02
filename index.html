@@ -1494,6 +1494,27 @@ color:var(--mut);
 font-size:13px;
 font-weight:700;
 }
+  /* HOMEPAGE BANNER KNOW MORE BUTTON */
+.banner .poster-action{
+position:absolute;
+left:auto;
+right:15px;
+bottom:8px;
+transform:none;
+  z-index:10;
+  display:inline-block;
+  width:auto;
+  padding:10px 22px;
+  background:linear-gradient(135deg,#352078,#6B45C8);
+color:#ffffff;
+box-shadow:0 4px 12px rgba(53,32,120,0.3);
+  font-size:13px;
+  font-weight:800;
+  text-decoration:none;
+  border-radius:30px;
+  white-space:nowrap;
+  cursor:pointer;
+}
 
 /* OFFER AREA */
 
@@ -2058,6 +2079,26 @@ font-weight:800;
         height:1.5px;
     }
 
+}
+
+  /* HOMEPAGE HERO KNOW MORE BUTTON */
+.hero-know-more{
+  position:absolute;
+  right:20px;
+  bottom:24px;
+  z-index:6;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 20px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#352078,#6B45C8);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(53,32,120,.3);
+  font-size:12px;
+  font-weight:900;
+  text-decoration:none;
+  white-space:nowrap;
 }
 </style>
 
@@ -3399,6 +3440,8 @@ ${escapeHTML(item.text)}
 
 
 </div>
+
+${item.link?`<a class="hero-know-more" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">KNOW MORE ↗</a>`:''}
 
 </div>
 
