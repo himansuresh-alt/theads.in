@@ -17,7 +17,7 @@
 .navtabs{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;padding:8px 0 14px;margin-bottom:12px}.navtabs button{flex:none;background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:12px;color:var(--mut);font-weight:900;font-size:11px}.navtabs button.active{background:var(--g);color:white;border-color:var(--g)}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.stat small{display:block;color:var(--mut);font-size:10px;font-weight:800}.stat strong{display:block;font-size:26px;color:var(--g);margin-top:5px}.poster-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster-admin-card{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff}.poster-admin-card img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#f3f3f0;display:block}.poster-admin-info{padding:10px}.poster-admin-info strong{font-size:12px;display:block}.poster-admin-info small{font-size:10px;color:var(--mut);display:block;margin:4px 0 8px}.poster-admin-actions{display:flex;gap:6px}.poster-admin-actions button{flex:1}.poster-search-empty{grid-column:1/-1;text-align:center;padding:20px;color:var(--mut)}button:disabled{opacity:.55;cursor:not-allowed}.item .actions{justify-content:flex-end}.item .actions button{white-space:nowrap}.navtabs{scrollbar-width:thin}@media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr)}.poster-list{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{display:block}}</style></head><body>
 <section class="hero"><div class="wrap"><div class="hero-top"><div><div class="brand">AREA<span>ONE</span></div><div class="tag">YOUR AREA. YOUR OFFERS.</div></div><div style="font-size:10px;font-weight:900;background:#ffffff20;padding:9px 12px;border-radius:30px">ADMIN STUDIO</div></div><div class="hero-copy"><h1>Homepage Control Center</h1><p>Manage hero photos, featured brands, video, ticker, banners and logos.</p><div class="hero-line"></div></div></div></section>
 <div class="wrap"><section id="loginView" class="login-card"><h2>Admin Login</h2><p class="sub">Sign in using your Supabase admin account.</p><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div><div id="loginError" class="sub" style="color:#bd3333"></div><button class="btn full" id="loginBtn" onclick="login()">Login to AREAONE</button></section>
-<section id="app" class="hidden"><div class="topbar"><div><div class="brand">AREA<span>ONE</span> <small style="font:800 12px Manrope;color:#718078">ADMIN</small></div><div class="sub" id="signedIn"></div></div><button class="btn light" onclick="logout()">Sign out</button></div><main class="main"><div class="welcome"><h2 id="pageTitle">Dashboard</h2><div class="sub">Changes save to Supabase and are shared with the live website.</div></div><div class="nav navtabs"><button class="active" onclick="page('dashboard',this)">📊 Dashboard</button><button onclick="page('brands',this)">🏷️ Featured Brands</button><button onclick="page('hero',this)">🖼️ Hero Photo</button><button onclick="page('video',this)">🎬 Video</button><button onclick="page('ticker',this)">📢 Scrolling Text</button><button onclick="page('banners',this)">🖼️ Banners</button><button onclick="page('logos',this)">✨ Logos</button><button onclick="page('manage',this)">📚 Manage Content</button><button onclick="page('ads',this)">📣 Public Ads</button><button onclick="page('offers',this)">🎁 Public Offers</button></div>
+<section id="app" class="hidden"><div class="topbar"><div><div class="brand">AREA<span>ONE</span> <small style="font:800 12px Manrope;color:#718078">ADMIN</small></div><div class="sub" id="signedIn"></div></div><button class="btn light" onclick="logout()">Sign out</button></div><main class="main"><div class="welcome"><h2 id="pageTitle">Dashboard</h2><div class="sub">Changes save to Supabase and are shared with the live website.</div></div><div class="nav navtabs"><button class="active" onclick="page('dashboard',this)">📊 Dashboard</button><button onclick="page('brands',this)">🏷️ Featured Brands</button><button onclick="page('hero',this)">🖼️ Hero Photo</button><button onclick="page('video',this)">🎬 Video</button><button onclick="page('ticker',this)">📢 Scrolling Text</button><button onclick="page('banners',this)">🖼️ Banners</button><button onclick="page('logos',this)">✨ Logos</button><button onclick="page('websites',this)">🌐 Featured Websites</button><button onclick="page('manage',this)">📚 Manage Content</button><button onclick="page('ads',this)">📣 Public Ads</button><button onclick="page('offers',this)">🎁 Public Offers</button></div>
 <div class="panel active" id="dashboardPanel"><div class="stats-grid"><div class="stat"><small>Featured Brands</small><strong id="countBrands">0</strong></div><div class="stat"><small>Homepage Media</small><strong id="countMedia">0</strong></div><div class="stat"><small>Public Ads</small><strong id="countAds">0</strong></div><div class="stat"><small>Public Offers</small><strong id="countOffers">0</strong></div></div><div class="card"><h3>Quick Overview</h3><p class="sub">Public Ads and Offers are live immediately. Admin can search, view posters, and delete unwanted uploads.</p><button class="btn light" onclick="loadContent()">Refresh all</button></div></div>
 <div class="panel" id="adsPanel"><div class="card"><div class="card-head"><h3>Public Advertisements</h3><button class="btn light" onclick="loadPublicPosts()">Refresh</button></div><div class="field"><label>Search ads</label><input id="adsSearch" placeholder="Business, title, area..." oninput="renderPublicPosts('ads')"></div><div id="adsList" class="poster-list"></div></div></div>
 <div class="panel" id="offersPanel"><div class="card"><div class="card-head"><h3>Public Offers</h3><button class="btn light" onclick="loadPublicPosts()">Refresh</button></div><div class="field"><label>Search offers</label><input id="offersSearch" placeholder="Business, title, area..." oninput="renderPublicPosts('offers')"></div><div id="offersList" class="poster-list"></div></div></div>
@@ -30,6 +30,94 @@
 <div class="panel" id="tickerPanel"><div class="card"><div class="card-head"><h3>Scrolling Text</h3></div><form onsubmit="saveTicker(event)"><div class="field"><label>Text to display *</label><textarea id="tickerText" required placeholder="📢 Your message · Another message ·"></textarea></div><div class="preview" style="padding:12px;color:white;background:#e5195e;font-weight:900" id="tickerPreview">Your ticker preview appears here</div><button class="btn" type="submit" style="margin-top:12px">Publish Scrolling Text</button></form></div><div class="card"><h3>Current Ticker</h3><div id="tickerList" class="list"></div></div></div>
 <div class="panel" id="bannersPanel"><div class="card"><div class="card-head"><h3>Upload Banner</h3></div><form onsubmit="saveImageContent(event,'banner')"><div class="field"><label>Banner Title</label><input name="title" placeholder="Promotion title"></div><div class="field"><label>Click Link (optional)</label><input name="link" type="url" placeholder="https://..."></div><div class="field"><label>Banner image *</label><div class="upload"><input name="file" type="file" accept="image/*" required onchange="previewFile(this,'bannerPreview')"><div class="preview" id="bannerPreview"></div></div></div><div class="field"><label>Display Order</label><input name="order" type="number" value="0"></div><button class="btn" type="submit">Upload Banner</button></form></div><div class="card"><h3>Published Banners</h3><div id="bannerList" class="list"></div></div></div>
 <div class="panel" id="logosPanel"><div class="card"><div class="card-head"><h3>Upload Brand Logo</h3></div><form onsubmit="saveImageContent(event,'logo')"><div class="field"><label>Brand / Business Name</label><input name="title" placeholder="Logo name"></div><div class="field"><label>Logo image *</label><div class="upload"><input name="file" type="file" accept="image/*" required onchange="previewFile(this,'logoPreview')"><div class="preview" id="logoPreview"></div></div></div><div class="field"><label>Display Order</label><input name="order" type="number" value="0"></div><button class="btn" type="submit">Upload Logo</button></form></div><div class="card"><h3>Published Logos</h3><div id="logoList" class="list"></div></div></div>
+<!-- FEATURED WEBSITES PANEL -->
+<div class="panel" id="websitesPanel">
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Add Featured Website</h3>
+    </div>
+
+    <form id="websiteForm" onsubmit="saveFeaturedWebsite(event)">
+
+      <input type="hidden" id="websiteEditId">
+
+      <div class="field">
+        <label>Website / Business Name *</label>
+        <input id="websiteName" required
+          placeholder="Example: Pyncode">
+      </div>
+
+      <div class="field">
+        <label>Website URL *</label>
+        <input id="websiteUrl" type="url" required
+          placeholder="https://example.com">
+      </div>
+
+      <div class="field">
+        <label>Short Description</label>
+        <textarea id="websiteDescription"
+          placeholder="Write about this website"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <input id="websiteCategory"
+          placeholder="Business, Shopping, Technology...">
+      </div>
+
+      <div class="field">
+        <label>Website Logo *</label>
+        <div class="upload">
+          <input id="websiteFile" type="file"
+            accept="image/*"
+            onchange="previewFile(this,'websitePreview')">
+          <div class="preview" id="websitePreview"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+
+        <div class="field">
+          <label>Display Order</label>
+          <input id="websiteOrder" type="number" value="0">
+        </div>
+
+        <div class="field">
+          <label>Status</label>
+          <select id="websiteActive">
+            <option value="true">Published</option>
+            <option value="false">Hidden</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button class="btn" type="submit">
+        Publish Website
+      </button>
+
+      <button class="btn light" type="button"
+        onclick="resetWebsiteForm()">
+        Clear Form
+      </button>
+
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Featured Websites</h3>
+      <button class="btn light" onclick="loadContent()">
+        Refresh
+      </button>
+    </div>
+
+    <div id="websitesList" class="list"></div>
+  </div>
+
+</div>
+<!-- END FEATURED WEBSITES PANEL -->
 <div class="panel" id="managePanel"><div class="card"><div class="card-head"><h3>All Homepage Content</h3><button class="btn light" onclick="loadContent()">Refresh</button></div><div id="allList" class="list"></div></div></main></section></div><div id="toast" class="toast hidden"></div>
 <script>
 // AREAONE ADMIN STUDIO
@@ -77,7 +165,7 @@ function page(name, button) {
   const panel = $(name+"Panel");
   if (!panel) { toast("Page not found: "+name); return; }
   panel.classList.add("active");
-  const titles = {dashboard:"Dashboard",brands:"Featured Brands",hero:"Homepage Hero Photo",video:"Homepage Video",ticker:"Scrolling Text",banners:"Banners",logos:"Brand Logos",manage:"Manage Homepage Content",ads:"Public Advertisements",offers:"Public Offers"};
+  const titles = {dashboard:"Dashboard",brands:"Featured Brands",hero:"Homepage Hero Photo",video:"Homepage Video",ticker:"Scrolling Text",banners:"Banners",logos:"Brand Logos",websites:"Featured Websites",manage:"Manage Homepage Content",ads:"Public Advertisements",offers:"Public Offers"};
   $("pageTitle").textContent = titles[name] || "AREAONE Admin";
   if (name === "ads" || name === "offers") renderPublicPosts(name);
   window.scrollTo({top:0,behavior:"smooth"});
@@ -258,7 +346,7 @@ function rowMarkup(row) {
 function renderLists() {
   const by=type=>rows.filter(r=>r.content_type===type);
   const set=(id,list,message)=>$(id).innerHTML=list.map(rowMarkup).join("")||`<p class="hint">${message}</p>`;
-  set("brandsList",by("featured_brand"),"No featured brands yet.");set("heroList",by("hero"),"No hero photos yet.");set("videoList",by("video"),"No videos yet.");set("tickerList",by("scrolling_text"),"No scrolling text yet.");set("bannerList",by("banner"),"No banners yet.");set("logoList",by("brand_logo"),"No logos yet.");set("allList",rows,"No homepage content yet.");
+  set("brandsList",by("featured_brand"),"No featured brands yet.");set("heroList",by("hero"),"No hero photos yet.");set("videoList",by("video"),"No videos yet.");set("tickerList",by("scrolling_text"),"No scrolling text yet.");set("bannerList",by("banner"),"No banners yet.");set("logoList",by("brand_logo"),"No logos yet.");renderFeaturedWebsiteList();set("allList",rows,"No homepage content yet.");
   const ticker=by("scrolling_text").find(r=>r.is_active);$("tickerText").value=ticker?.content_text||"";$('tickerPreview').textContent=ticker?.content_text||"Your ticker preview appears here";updateCounts();
 }
 async function toggleRow(id,active) {
@@ -302,6 +390,159 @@ async function deletePublicPost(id) {
     if(post.image_url){const path=storagePathFromUrl(post.image_url,POSTS_BUCKET);if(path){const encodedPath=path.split("/").map(encodeURIComponent).join("/");const storageResponse=await fetch(`${SUPABASE_URL}/storage/v1/object/${POSTS_BUCKET}/${encodedPath}`,{method:"DELETE",headers:postHeaders()});if(!storageResponse.ok)storageWarning=" Poster image could not be removed from storage: "+await storageResponse.text();}}
     publicPosts=publicPosts.filter(row=>String(row.id)!==String(id));renderPublicPosts("ads");renderPublicPosts("offers");updateCounts();toast(storageWarning?"Post deleted from public website."+storageWarning:"Post and poster deleted successfully.",5000);
   }catch(error){console.error("Public post delete error",error);toast(error.message||"Delete failed.");}
+}
+  /* =====================================
+   FEATURED WEBSITES
+===================================== */
+
+function resetWebsiteForm() {
+  $("websiteForm").reset();
+  $("websiteEditId").value = "";
+  $("websiteOrder").value = 0;
+  $("websiteActive").value = "true";
+  $("websitePreview").innerHTML = "";
+}
+
+async function saveFeaturedWebsite(event) {
+  event.preventDefault();
+
+  const id = $("websiteEditId").value;
+  const old = rows.find(r => String(r.id) === String(id));
+  const file = $("websiteFile").files[0];
+
+  let uploaded = null;
+
+  try {
+
+    if (file) {
+      uploaded = await uploadFile(file, "featured-website");
+    }
+
+    const mediaUrl = uploaded?.url || old?.media_url;
+
+    if (!mediaUrl) {
+      throw new Error("Please select a website logo.");
+    }
+
+    const payload = {
+      content_type: "featured_website",
+      title: $("websiteName").value.trim(),
+      target_url: $("websiteUrl").value.trim(),
+      content_text: $("websiteDescription").value.trim(),
+      media_url: mediaUrl,
+      display_order: Number($("websiteOrder").value) || 0,
+      is_active: $("websiteActive").value === "true",
+      metadata: {
+        category: $("websiteCategory").value.trim()
+      }
+    };
+
+    if (id) {
+      await updateRow(id, payload);
+    } else {
+      await insertRow(payload);
+    }
+
+    if (uploaded && old?.media_url &&
+        old.media_url !== uploaded.url) {
+      const cleanup = await removeStorageFile(old.media_url, BUCKET);
+      if (!cleanup.removed) {
+        console.warn("Old website logo cleanup:", cleanup.reason);
+      }
+    }
+
+    resetWebsiteForm();
+
+    await loadContent();
+
+    toast(id ? "Website updated successfully" :
+                "Website published successfully");
+
+  } catch (error) {
+
+    if (uploaded) {
+      await removeStorageFile(uploaded.url, BUCKET);
+    }
+
+    toast(error.message || "Website save failed.");
+  }
+}
+
+
+function editFeaturedWebsite(id) {
+
+  const row = rows.find(r => String(r.id) === String(id));
+
+  if (!row) return;
+
+  $("websiteEditId").value = row.id;
+  $("websiteName").value = row.title || "";
+  $("websiteUrl").value = row.target_url || "";
+  $("websiteDescription").value = row.content_text || "";
+  $("websiteCategory").value = row.metadata?.category || "";
+  $("websiteOrder").value = row.display_order || 0;
+  $("websiteActive").value = String(!!row.is_active);
+
+  $("websitePreview").innerHTML = row.media_url
+    ? `<img src="${esc(row.media_url)}" alt="Website logo">`
+    : "";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+
+function renderFeaturedWebsiteList() {
+
+  const list = rows.filter(
+    r => r.content_type === "featured_website"
+  );
+
+  $("websitesList").innerHTML = list.length
+    ? list.map(row => `
+      <div class="item">
+
+        <div class="thumb">
+          <img src="${esc(row.media_url || "")}"
+               alt="${esc(row.title || "Website")}">
+        </div>
+
+        <div class="iteminfo">
+          <strong>${esc(row.title || "Website")}</strong>
+          <small>${esc(row.metadata?.category || "Website")}
+          · Order ${Number(row.display_order) || 0}</small>
+
+          <div>
+            <span class="status ${row.is_active ? "on" : "off"}">
+              ${row.is_active ? "Published" : "Hidden"}
+            </span>
+          </div>
+        </div>
+
+        <div class="actions">
+
+          <button class="btn light"
+            onclick="editFeaturedWebsite('${esc(row.id)}')">
+            Edit
+          </button>
+
+          <button class="btn light"
+            onclick="toggleRow('${esc(row.id)}',${!row.is_active})">
+            ${row.is_active ? "Hide" : "Publish"}
+          </button>
+
+          <button class="btn danger"
+            onclick="deleteRow('${esc(row.id)}')">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+    `).join("")
+    : `<p class="hint">No featured websites added yet.</p>`;
 }
 $('tickerText').addEventListener('input',event=>$('tickerPreview').textContent=event.target.value||'Your ticker preview appears here');
 supabaseClient.auth.onAuthStateChange((event,session)=>{
