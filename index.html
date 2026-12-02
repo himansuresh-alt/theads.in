@@ -3549,12 +3549,13 @@ function renderBanners(){
     return;
   }
   viewport.innerHTML=`<div class="banner-carousel-track" id="bannerCarouselTrack">`+
-    banners.map(item=>`
-      <div class="banner">
-        <img src="${item.image}" alt="Promotion Banner" loading="eager">
-        ${item.text?`<div class="banner-overlay"></div><div class="banner-text">${escapeHTML(item.text)}</div>`:''}
-      </div>
-    `).join("")+`</div>`;
+  banners.map(item=>`
+    <div class="banner">
+      <img src="${item.image}" alt="Promotion Banner" loading="eager">
+      ${item.text?`<div class="banner-overlay"></div><div class="banner-text">${escapeHTML(item.text)}</div>`:''}
+      ${item.link?`<a class="poster-action" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">KNOW MORE ↗</a>`:''}
+    </div>
+  `).join("")+`</div>`;
   // Reposition on orientation/viewport change so the current slide stays aligned.
   showBannerSlide(0,false);
   startBannerCarousel();
