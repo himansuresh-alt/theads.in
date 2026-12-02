@@ -863,52 +863,20 @@ color:white;
 }
   
 
-/* THE ADS — PREMIUM LOADING EXPERIENCE */
+
+/* THE ADS - CINEMATIC 3D LOADER */
 
 #theads-loader {
   position: fixed;
   inset: 0;
   z-index: 999999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 42%, #4930a5 0%, #28177d 38%, #1B1464 76%);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .65s ease, visibility .65s ease;
-}
-
-#theads-loader::before,
-#theads-loader::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: -1;
-}
-
-#theads-loader::before {
-  width: 330px;
-  height: 330px;
-  top: -150px;
-  right: -130px;
-  background: #7660e8;
-  filter: blur(90px);
-  opacity: .35;
-  animation: loaderGlow 5s ease-in-out infinite alternate;
-}
-
-#theads-loader::after {
-  width: 280px;
-  height: 280px;
-  bottom: -150px;
-  left: -100px;
-  background: #E5195E;
-  filter: blur(100px);
-  opacity: .22;
+    radial-gradient(ellipse at 50% 48%, #39278e 0%, #21166d 48%, #100b42 100%);
+  transition: opacity .75s ease, visibility .75s ease;
 }
 
 #theads-loader.hide {
@@ -917,323 +885,390 @@ color:white;
   pointer-events: none;
 }
 
-.loader-content {
-  width: 100%;
-  max-width: 480px;
-  padding: 25px;
-  text-align: center;
-  position: relative;
+#theads-loader::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: #795cff;
+  filter: blur(120px);
+  opacity: .24;
+  animation: cinemaGlow 5s ease-in-out infinite alternate;
 }
 
-.loader-title {
+#theads-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .12;
+  background-image: radial-gradient(#fff 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(transparent, black, transparent);
+  pointer-events: none;
+}
+
+.cinema-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 480px);
+  padding: 24px;
+  text-align: center;
+}
+
+.cinema-brand {
   color: #fff;
   font-family: Manrope, sans-serif;
   font-size: 30px;
   font-weight: 900;
-  letter-spacing: 3px;
-  margin-bottom: 48px;
-  animation: titleReveal .8s ease both;
+  letter-spacing: 5px;
+  animation: cinemaReveal .9s ease both;
 }
 
-.loader-title span {
+.cinema-brand span {
   color: #FFB400;
 }
 
-.loader-title::after {
-  content: "THE ADVERTISEMENT SYSTEM";
-  display: block;
+.cinema-subtitle {
+  color: #c9c2f5;
+  font: 700 9px Manrope, sans-serif;
+  letter-spacing: 4px;
   margin-top: 9px;
-  color: #c8c1f4;
-  font-size: 9px;
-  letter-spacing: 3px;
-  font-weight: 700;
 }
 
-.loader-stage {
-  height: 210px;
-  width: 100%;
+.cinema-scene {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 900px;
+  height: 245px;
+  margin-top: 25px;
+  perspective: 1000px;
 }
 
-/* MOVING POSTER */
+/* LIGHT ORBIT */
 
-.loader-poster {
+.cinema-orbit {
+  position: absolute;
+  width: 245px;
+  height: 245px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  box-shadow: 0 0 45px #725bff20;
+  animation: orbitRotate 12s linear infinite;
+}
+
+.cinema-orbit::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: 20px;
+  left: 35px;
+  border-radius: 50%;
+  background: #FFB400;
+  box-shadow: 0 0 18px #FFB400;
+}
+
+/* POSTER */
+
+.cinema-poster {
   position: absolute;
   z-index: 5;
-  left: -120px;
+  width: 116px;
+  height: 155px;
   top: 50%;
-  width: 112px;
-  height: 145px;
-  margin-top: -72px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #fff7d9, #FFB400 75%);
+  left: -125px;
+  margin-top: -77px;
+  border-radius: 13px;
+  padding: 12px;
   color: #1B1464;
+  background: linear-gradient(145deg, #fff6d9, #FFB400 78%);
+  box-shadow: 0 20px 55px #0007, 0 0 28px #FFB40055;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   font-family: Manrope, sans-serif;
-  font-weight: 900;
-  box-shadow:
-    0 15px 35px #0005,
-    inset 0 0 0 1px #ffffff99;
-  animation: premiumPosterTravel 2.1s cubic-bezier(.16,.75,.25,1) infinite;
+  animation: cinemaPoster 3.2s cubic-bezier(.18,.75,.25,1) infinite;
 }
 
-.loader-poster::before {
-  content: "ADVERTISEMENT";
+.cinema-poster::before {
+  content: "SPECIAL CAMPAIGN";
   font-size: 7px;
-  letter-spacing: 1.4px;
-  margin-bottom: 14px;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
   opacity: .65;
 }
 
-.loader-poster strong {
-  font-size: 19px;
+.cinema-poster strong {
+  font-size: 20px;
   line-height: 1.05;
-  letter-spacing: -.7px;
+  font-weight: 900;
 }
 
-.loader-poster small {
+.cinema-poster small {
+  margin-top: 13px;
   font-size: 8px;
-  margin-top: 12px;
   letter-spacing: 1px;
 }
 
-/* SPEED LIGHT */
+/* LIGHT TRAIL */
 
-.loader-speed {
+.cinema-trail {
   position: absolute;
-  z-index: 2;
-  width: 170px;
+  z-index: 3;
+  width: 190px;
   height: 3px;
-  left: 4%;
+  left: -100px;
   top: 50%;
-  border-radius: 20px;
   background: linear-gradient(90deg, transparent, #FFB400, #fff);
-  box-shadow: 0 0 15px #FFB400;
-  opacity: 0;
-  animation: premiumSpeed 2.1s ease-in-out infinite;
+  border-radius: 50%;
+  filter: blur(1px);
+  box-shadow: 0 0 18px #FFB400;
+  animation: cinemaTrail 3.2s ease infinite;
 }
 
 /* PHONE */
 
-.loader-phone {
+.cinema-device {
   position: absolute;
-  right: 10%;
-  width: 104px;
-  height: 185px;
-  padding: 7px;
+  z-index: 4;
+  width: 112px;
+  height: 190px;
+  right: 8%;
+  top: 50%;
+  margin-top: -95px;
+  padding: 8px;
+  border: 2px solid #ffffff;
   border-radius: 25px;
-  background: linear-gradient(145deg, #fff, #aaa8c9);
-  border: 1px solid #ffffff;
-  box-shadow:
-    0 25px 60px #0008,
-    0 0 35px #a69aff44;
-  transform: rotateY(-10deg) rotateZ(5deg);
-  animation: phoneFloat 3s ease-in-out infinite;
+  background: linear-gradient(145deg, #ffffff, #aaa5c7);
+  box-shadow: 0 25px 65px #0008, 0 0 35px #9e8bff55;
+  transform: rotateY(-12deg) rotateZ(5deg);
+  animation: cinemaPhone 3.5s ease-in-out infinite;
 }
 
-.loader-phone::before {
+.cinema-device::before {
   content: "";
   position: absolute;
   width: 34px;
   height: 5px;
   border-radius: 10px;
-  background: #27204c;
+  background: #21194e;
   top: 5px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
 }
 
-.loader-phone-screen {
+.cinema-screen {
   height: 100%;
-  border-radius: 18px;
   overflow: hidden;
+  border-radius: 17px;
   background: #EEEBF7;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #1B1464;
   font-family: Manrope, sans-serif;
-  font-weight: 900;
-  font-size: 10px;
-  position: relative;
-}
-
-.loader-phone-screen div {
-  width: 100%;
-  padding: 20px 2px;
-  margin-bottom: 9px;
-  text-align: center;
   color: #1B1464;
-  background: linear-gradient(135deg, #FFCA45, #FFB400);
+}
+
+.cinema-screen-top {
+  width: 100%;
+  padding: 20px 4px;
+  text-align: center;
+  background: linear-gradient(135deg, #FFB400, #ffe18a);
   font-size: 12px;
+  font-weight: 900;
   letter-spacing: 1px;
-  animation: screenFlash 2.1s ease infinite;
+  animation: cinemaScreenFlash 3.2s ease infinite;
 }
 
-.loader-phone-screen span {
-  line-height: 1.6;
+.cinema-screen strong {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
-.loader-phone-screen small {
+.cinema-screen small {
   margin-top: 8px;
+  color: #E5195E;
   font-size: 7px;
   letter-spacing: 1px;
-  color: #E5195E;
 }
 
-/* CAPTION */
+/* FINAL MESSAGE */
 
-.loader-caption {
-  color: #fff;
-  font-family: Manrope, sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.7px;
-  margin-top: 48px;
-  animation: captionReveal 1s .3s both;
+.cinema-message {
+  margin-top: 26px;
+  color: white;
+  font: 900 13px Manrope, sans-serif;
+  letter-spacing: 1.6px;
+  line-height: 2;
+  animation: cinemaReveal 1s .3s both;
 }
 
-.loader-caption span {
+.cinema-message span {
   color: #FFB400;
-  padding: 0 5px;
 }
 
-/* ANIMATIONS */
+.cinema-progress {
+  width: 125px;
+  height: 2px;
+  margin: 24px auto 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ffffff30;
+}
 
-@keyframes premiumPosterTravel {
+.cinema-progress::after {
+  content: "";
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: #FFB400;
+  box-shadow: 0 0 12px #FFB400;
+  animation: cinemaProgress 1.3s ease-in-out infinite;
+}
+
+/* KEYFRAMES */
+
+@keyframes cinemaPoster {
   0% {
-    left: -120px;
+    left: -125px;
     opacity: 0;
-    transform: translateY(20px) scale(.55) rotate(-18deg);
+    transform: translateY(25px) rotateY(35deg) rotateZ(-15deg) scale(.6);
   }
-  12% {
+  12% { opacity: 1; }
+  48% {
+    left: 45%;
     opacity: 1;
+    transform: translateY(-5px) rotateY(-15deg) rotateZ(5deg) scale(1);
   }
-  55% {
-    left: 53%;
-    opacity: 1;
-    transform: translateY(-5px) scale(.95) rotate(4deg);
-  }
-  72% {
+  70% {
     left: 66%;
     opacity: 1;
-    transform: translateY(0) scale(.35) rotate(0);
+    transform: translateY(0) rotateY(0) rotateZ(0) scale(.35);
   }
   82%, 100% {
     left: 70%;
     opacity: 0;
-    transform: translateY(0) scale(.08);
+    transform: scale(.05);
   }
 }
 
-@keyframes premiumSpeed {
-  0%, 12% {
-    opacity: 0;
-    transform: translateX(-100px) scaleX(.3);
-  }
-  35%, 58% {
-    opacity: 1;
-    transform: translateX(100px) scaleX(1);
-  }
-  80%, 100% {
-    opacity: 0;
-    transform: translateX(250px) scaleX(.3);
-  }
+@keyframes cinemaTrail {
+  0%, 12% { opacity: 0; transform: translateX(-100px) scaleX(.3); }
+  35%, 55% { opacity: 1; transform: translateX(100px) scaleX(1); }
+  80%, 100% { opacity: 0; transform: translateX(270px) scaleX(.2); }
 }
 
-@keyframes phoneFloat {
-  0%, 100% { transform: translateY(0) rotateY(-10deg) rotateZ(5deg); }
-  50% { transform: translateY(-9px) rotateY(-5deg) rotateZ(3deg); }
+@keyframes cinemaPhone {
+  0%, 100% { transform: translateY(0) rotateY(-12deg) rotateZ(5deg); }
+  50% { transform: translateY(-10px) rotateY(-5deg) rotateZ(2deg); }
 }
 
-@keyframes screenFlash {
-  0%, 25%, 100% { filter: brightness(1); }
-  55% { filter: brightness(1.2); }
+@keyframes cinemaScreenFlash {
+  0%, 30%, 100% { filter: brightness(1); }
+  55% { filter: brightness(1.25); }
 }
 
-@keyframes loaderGlow {
-  from { transform: scale(.85); opacity: .2; }
-  to { transform: scale(1.2); opacity: .4; }
+@keyframes orbitRotate {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-@keyframes titleReveal {
+@keyframes cinemaGlow {
+  from { transform: scale(.8); opacity: .15; }
+  to { transform: scale(1.2); opacity: .35; }
+}
+
+@keyframes cinemaReveal {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes captionReveal {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes cinemaProgress {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(280%); }
 }
 
 @media(max-width:500px) {
-  .loader-content { padding: 20px; }
-  .loader-title { font-size: 27px; margin-bottom: 38px; }
-  .loader-stage { height: 190px; }
-  .loader-phone { width: 94px; height: 165px; right: 8%; }
-  .loader-poster { width: 100px; height: 132px; }
-  .loader-poster strong { font-size: 17px; }
-  .loader-caption { font-size: 10px; letter-spacing: 1px; margin-top: 38px; }
+  .cinema-wrap { padding: 18px; }
+  .cinema-scene { height: 220px; }
+  .cinema-orbit { width: 210px; height: 210px; }
+  .cinema-device { width: 96px; height: 168px; right: 7%; margin-top: -84px; }
+  .cinema-poster { width: 103px; height: 140px; }
+  .cinema-poster strong { font-size: 18px; }
+  .cinema-message { font-size: 11px; letter-spacing: 1px; }
 }
 
 @media(prefers-reduced-motion: reduce) {
-  .loader-poster,
-  .loader-speed,
-  .loader-phone,
-  .loader-title,
-  .loader-caption {
+  .cinema-poster, .cinema-trail, .cinema-device,
+  .cinema-orbit, .cinema-progress::after {
     animation: none !important;
   }
 }
+
 
 </style>
 
 <section class="hero" id="hero" aria-label="Featured promotions"></section>
   
 
-<!-- THE ADS PREMIUM LOADING SCREEN -->
+<!-- THE ADS CINEMATIC LOADING SCREEN -->
 
 <div id="theads-loader">
-  <div class="loader-content">
 
-    <div class="loader-title">
+  <div class="cinema-wrap">
+
+    <div class="cinema-brand">
       THE <span>ADS</span>
     </div>
 
-    <div class="loader-stage">
+    <div class="cinema-subtitle">
+      THE ADVERTISEMENT SYSTEM
+    </div>
 
-      <div class="loader-poster">
+    <div class="cinema-scene">
+
+      <div class="cinema-orbit"></div>
+
+      <div class="cinema-trail"></div>
+
+      <div class="cinema-poster">
         <strong>POST<br>YOUR ADS</strong>
         <small>REACH MORE PEOPLE</small>
       </div>
 
-      <div class="loader-speed"></div>
+      <div class="cinema-device">
+        <div class="cinema-screen">
 
-      <div class="loader-phone">
-        <div class="loader-phone-screen">
-          <div>THE ADS</div>
-          <span>POST YOUR</span>
-          <span>OFFERS</span>
+          <div class="cinema-screen-top">
+            THE ADS
+          </div>
+
+          <strong>
+            POST YOUR<br>
+            OFFERS
+          </strong>
+
           <small>DISCOVER MORE</small>
+
         </div>
       </div>
 
     </div>
 
-    <div class="loader-caption">
-      POST YOUR ADS <span>•</span> POST YOUR OFFERS
+    <div class="cinema-message">
+      POST YOUR ADS <span>•</span><br>
+      POST YOUR OFFERS
     </div>
 
+    <div class="cinema-progress"></div>
+
   </div>
+
 </div>
 
 
@@ -2676,6 +2711,13 @@ placeholder="Your area">
 <label class="form-label">Instagram Link (optional)</label>
 <input class="form-input" id="businessInstagram" placeholder="https://instagram.com/yourpage">
 
+  <label class="form-label">Website Link (optional)</label>
+<input
+  class="form-input"
+  id="businessWebsite"
+  type="url"
+  placeholder="https://yourcompany.com">
+
 <label class="form-label">
 Contact / WhatsApp Number
 </label>
@@ -3142,6 +3184,11 @@ const address=item.address||area;
 const contact=String(item.contact||"").replace(/[^0-9+]/g,"");
 const whatsapp=String(item.whatsapp||item.contact||"").replace(/[^0-9]/g,"");
 const instagram=item.instagram||"";
+  const websiteUrl=String(item.websiteUrl||"").trim();
+
+const websiteLink=/^https?:\/\//i.test(websiteUrl)
+? `<a class="poster-action" href="${escapeHTML(websiteUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">KNOW MORE ↗</a>`
+: "";
 const posterFront=image
 ?`<img class="poster-image" src="${image}" alt="${escapeHTML(title)} poster" loading="lazy">`
 :`<div class="poster-card"><div class="poster-placeholder">${escapeHTML(isOffer?(item.offerType||"SPECIAL OFFER"):categoryName)}<br><small>${escapeHTML(business)}</small></div></div>`;
@@ -3158,7 +3205,7 @@ return `
 <div class="poster-detail">🏷️ <span>${escapeHTML(categoryName)}</span></div>
 <div class="poster-detail">📍 <span>${escapeHTML(area)}${address&&address!==area?" · "+escapeHTML(address):""}</span></div>
 ${item.validUntil?`<div class="poster-detail">📅 <span>Valid until ${escapeHTML(item.validUntil)}</span></div>`:''}
-<div class="poster-back-actions">${callLink}${waLink}${instaLink}<div class="poster-action" style="background:#5d5a82" onclick="event.stopPropagation();flipPosterCard(this.closest('.poster-flip-wrap'))">↩ Back to Poster</div></div>
+<div class="poster-back-actions">${callLink}${waLink}${instaLink}${websiteLink}<div class="poster-action" style="background:#5d5a82" onclick="event.stopPropagation();flipPosterCard(this.closest('.poster-flip-wrap'))">↩ Back to Poster</div></div>
 </div></div></div>`;
 }
 function flipPosterCard(card){if(card)card.classList.toggle('flipped');}
@@ -3670,6 +3717,7 @@ $("#businessContact").value="";
 $("#businessAddress").value="";
 $("#businessWhatsApp").value="";
 $("#businessInstagram").value="";
+  $("#businessWebsite").value="";
 
 $("#validUntil").value="";
 
@@ -3792,6 +3840,7 @@ async function submitPoster(){
   const address=$("#businessAddress").value.trim();
   const whatsapp=$("#businessWhatsApp").value.trim();
   const instagram=$("#businessInstagram").value.trim();
+  const website=$( "#businessWebsite" ).value.trim();
   const offerType=$("#postOfferType").value;
   const validUntil=$("#validUntil").value;
   const error=$("#uploadError");
@@ -3817,6 +3866,7 @@ async function submitPoster(){
       contact,
       whatsapp,
       instagram,
+      website_url:website,
       image_url:publicImageUrl,
       offer_type:uploadMode==="offer"?offerType:"",
       valid_until:validUntil||"",
@@ -3841,6 +3891,7 @@ async function submitPoster(){
       contact:row.contact||contact,
       whatsapp:row.whatsapp||whatsapp,
       instagram:row.instagram||instagram,
+      websiteUrl:row.website_url||website,
       image:row.image_url||publicImageUrl,
       offerType:row.offer_type||offerType,
       validUntil:row.valid_until||validUntil,
@@ -3928,6 +3979,8 @@ async function syncAreaOnePublicPosts(){
         whatsapp:r.whatsapp || "",
 
         instagram:r.instagram || "",
+
+        websiteUrl:r.website_url||"",
 
         image:r.image_url,
 
