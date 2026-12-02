@@ -594,6 +594,18 @@ to{transform:translateX(-50%)}
     transform:translateX(-50%);
   }
 }
+  .featured-websites-track{
+  animation:websiteAutoScroll 24s linear infinite !important;
+  will-change:transform;
+}
+
+.featured-websites-section{
+  overflow:hidden;
+}
+
+.featured-websites-track:hover{
+  animation-play-state:paused !important;
+}
   
 /* SUPABASE FEATURED BRANDS */
 .featured-brand-track{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
@@ -1308,6 +1320,7 @@ color:white;
   }
 }
 
+  
 
 </style>
 
@@ -3987,7 +4000,7 @@ function renderFeaturedWebsites(){
     </a>
   `).join("");
 
-  track.innerHTML = cards;
+  track.innerHTML = cards + cards;
 }
 /* =====================================================
 HOMEPAGE MEDIA
