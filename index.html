@@ -3546,7 +3546,7 @@ const instagram=item.instagram||"";
   const websiteUrl=String(item.websiteUrl||"").trim();
 
 const websiteLink=/^https?:\/\//i.test(websiteUrl)
-? `<a class="poster-action" href="${escapeHTML(websiteUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">KNOW MORE ↗</a>`
+? `<a class="poster-action" href="${escapeHTML(websiteUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">OPEN WEBSITE↗</a>`
 : "";
 const posterFront=image
 ?`<img class="poster-image" src="${image}" alt="${escapeHTML(title)} poster" loading="lazy">`
@@ -3759,7 +3759,7 @@ ${escapeHTML(item.text)}
 
 </div>
 
-${item.link?`<a class="hero-know-more" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">KNOW MORE ↗</a>`:''}
+${item.link?`<a class="hero-know-more" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">OPEN WEBSITE ↗</a>`:''}
 
 </div>
 
@@ -3914,7 +3914,7 @@ function renderBanners(){
     <div class="banner">
       <img src="${item.image}" alt="Promotion Banner" loading="eager">
       ${item.text?`<div class="banner-overlay"></div><div class="banner-text">${escapeHTML(item.text)}</div>`:''}
-      ${item.link?`<a class="poster-action" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">KNOW MORE ↗</a>`:''}
+      ${item.link?`<a class="poster-action" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">OPEN WEBSITE ↗</a>`:''}
     </div>
   `).join("")+`</div>`;
   // Reposition on orientation/viewport change so the current slide stays aligned.
@@ -3950,7 +3950,7 @@ function renderFeaturedBrands(){
     <div class="brand-meta"><h3>${escapeHTML(b.name||"Featured Brand")}</h3>
     ${b.category?`<p>${escapeHTML(b.category)}</p>`:""}
     ${b.location?`<p>📍 ${escapeHTML(b.location)}</p>`:""}
-   ${b.link?`<a href="${escapeHTML(b.link)}" target="_blank" rel="noopener">VISIT BRAND ↗</a>`:`<p>Featured on AREAONE</p>`}</div>
+   ${b.link?`<a href="${escapeHTML(b.link)}" target="_blank" rel="noopener">OPEN WEBSITE ↗</a>`:`<p>Featured on AREAONE</p>`}</div>
   </article>`).join("");
 }
     /* =====================================
