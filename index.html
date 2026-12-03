@@ -1481,7 +1481,7 @@ color:white;
 <!-- FLYING ADVERTISEMENT POSTER -->
 <div class="universe-fly-poster">
   <strong>POST<br>YOUR ADS</strong>
-  <span>REACH MORE PEOPLE</span>
+  <span>POST YOUR OFFERS</span>
 </div>
 
     </div>
@@ -5482,6 +5482,7 @@ syncAreaOneHomepageFromSupabase();
   </script>
 
 <script>
+
 (function () {
 
   const modal = document.createElement("div");
@@ -5489,61 +5490,264 @@ syncAreaOneHomepageFromSupabase();
 
   modal.innerHTML = `
     <button class="image-preview-close" aria-label="Close">&times;</button>
-    <img src="" alt="Full image preview">
+
+    <button class="image-preview-prev" aria-label="Previous poster">&#10094;</button>
+
+    <div class="image-preview-stage">
+      <img src="" alt="Full image preview">
+    </div>
+
+    <button class="image-preview-next" aria-label="Next poster">&#10095;</button>
+
+    <div class="image-preview-count"></div>
   `;
 
   document.body.appendChild(modal);
 
   const previewImage = modal.querySelector("img");
+  const prevButton = modal.querySelector(".image-preview-prev");
+  const nextButton = modal.querySelector(".image-preview-next");
+  const countLabel = modal.querySelector(".image-preview-count");
+  const stage = modal.querySelector(".image-preview-stage");
 
-  function openPreview(image) {
-    if (!image || !image.src) return;
+  let gallery = [];
+  let currentIndex = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
 
-    previewImage.src = image.src;
+  const style = document.createElement("style");
+
+  style.textContent = `
+    .image-preview-modal {
+      touch-action: pan-y;
+    }
+
+    .image-preview-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .image-preview-stage img {
+      max-width: 92%;
+      max-height: 85%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .image-preview-prev,
+    .image-preview-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100002;
+      width: 42px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.18);
+      color: white;
+      font-size: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-preview-prev {
+      left: 12px;
+    }
+
+    .image-preview-next {
+      right: 12px;
+    }
+
+    .image-preview-count {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      background: rgba(0,0,0,.45);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      z-index: 100002;
+    }
+
+    .image-preview-modal.single-image .image-preview-prev,
+    .image-preview-modal.single-image .image-preview-next,
+    .image-preview-modal.single-image .image-preview-count {
+      display: none;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  function updatePreview() {
+
+    if (!gallery.length) return;
+
+    previewImage.src = gallery[currentIndex];
+
+    countLabel.textContent =
+      (currentIndex + 1) + " / " + gallery.length;
+
+    modal.classList.toggle("single-image", gallery.length <= 1);
+  }
+
+  function openGallery(images, selectedIndex) {
+
+    gallery = images.filter(Boolean);
+
+    if (!gallery.length) return;
+
+    currentIndex = Math.max(
+      0,
+      Math.min(selectedIndex || 0, gallery.length - 1)
+    );
+
+    updatePreview();
+
     modal.classList.add("active");
+
     document.body.style.overflow = "hidden";
   }
 
   function closePreview() {
+
     modal.classList.remove("active");
+
     previewImage.src = "";
+
+    gallery = [];
+
     document.body.style.overflow = "";
+
   }
 
-  document.addEventListener("click", function(e) {
+  function showNext() {
 
-    // Ignore existing clickable links and slider controls
+    if (gallery.length <= 1) return;
+
+    currentIndex = (currentIndex + 1) % gallery.length;
+
+    updatePreview();
+
+  }
+
+  function showPrevious() {
+
+    if (gallery.length <= 1) return;
+
+    currentIndex =
+      (currentIndex - 1 + gallery.length) % gallery.length;
+
+    updatePreview();
+
+  }
+
+  prevButton.addEventListener("click", function (e) {
+    e.stopPropagation();
+    showPrevious();
+  });
+
+  nextButton.addEventListener("click", function (e) {
+    e.stopPropagation();
+    showNext();
+  });
+
+  document.addEventListener("click", function (e) {
+
     if (e.target.closest("a, .hero-controls")) return;
 
-    // Header Hero
     const heroSlide = e.target.closest("#hero .hero-slide");
 
     if (heroSlide) {
-      openPreview(heroSlide.querySelector(".hero-background img"));
+
+      const images = Array.from(
+        document.querySelectorAll("#hero .hero-slide .hero-background img")
+      ).map(img => img.src);
+
+      const index = Array.from(
+        document.querySelectorAll("#hero .hero-slide")
+      ).indexOf(heroSlide);
+
+      openGallery(images, index);
+
       return;
     }
 
-    // Banner
     const banner = e.target.closest("#bannerTrack .banner");
 
     if (banner) {
-      openPreview(banner.querySelector("img"));
+
+      const images = Array.from(
+        document.querySelectorAll("#bannerTrack .banner img")
+      ).map(img => img.src);
+
+      const index = Array.from(
+        document.querySelectorAll("#bannerTrack .banner")
+      ).indexOf(banner);
+
+      openGallery(images, index);
+
     }
 
   });
+
+  stage.addEventListener("touchstart", function (e) {
+
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+
+  }, { passive: true });
+
+  stage.addEventListener("touchend", function (e) {
+
+    const diffX = e.changedTouches[0].screenX - touchStartX;
+    const diffY = e.changedTouches[0].screenY - touchStartY;
+
+    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+
+      if (diffX < 0) {
+        showNext();
+      } else {
+        showPrevious();
+      }
+
+    }
+
+  }, { passive: true });
 
   modal.querySelector(".image-preview-close")
     .addEventListener("click", closePreview);
 
-  modal.addEventListener("click", function(e) {
-    if (e.target === modal) closePreview();
+  modal.addEventListener("click", function (e) {
+
+    if (e.target === modal) {
+      closePreview();
+    }
+
   });
 
-  document.addEventListener("keydown", function(e) {
+  document.addEventListener("keydown", function (e) {
+
+    if (!modal.classList.contains("active")) return;
+
     if (e.key === "Escape") closePreview();
+
+    if (e.key === "ArrowRight") showNext();
+
+    if (e.key === "ArrowLeft") showPrevious();
+
   });
 
 })();
+
 </script>
 
   
