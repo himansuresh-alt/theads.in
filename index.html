@@ -2918,6 +2918,47 @@ scroll-behavior:auto!important;
   font-weight:900;
   white-space:nowrap;
 }
+    
+/* IMAGE FULLSCREEN PREVIEW */
+.image-preview-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(0,0,0,0.95);
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.image-preview-modal.active{
+  display:flex;
+}
+
+.image-preview-modal img{
+  max-width:100%;
+  max-height:90vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border-radius:12px;
+}
+
+.image-preview-close{
+  position:absolute;
+  top:18px;
+  right:18px;
+  width:42px;
+  height:42px;
+  border:none;
+  border-radius:50%;
+  background:#fff;
+  color:#000;
+  font-size:26px;
+  cursor:pointer;
+  z-index:100000;
+}
+
 
 </style>
 
@@ -5319,6 +5360,71 @@ syncAreaOneHomepageFromSupabase();
 })();
 
   </script>
+
+<script>
+(function () {
+
+  const modal = document.createElement("div");
+  modal.className = "image-preview-modal";
+
+  modal.innerHTML = `
+    <button class="image-preview-close" aria-label="Close">&times;</button>
+    <img src="" alt="Full image preview">
+  `;
+
+  document.body.appendChild(modal);
+
+  const previewImage = modal.querySelector("img");
+
+  function openPreview(image) {
+    if (!image || !image.src) return;
+
+    previewImage.src = image.src;
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closePreview() {
+    modal.classList.remove("active");
+    previewImage.src = "";
+    document.body.style.overflow = "";
+  }
+
+  document.addEventListener("click", function(e) {
+
+    // Ignore existing clickable links and slider controls
+    if (e.target.closest("a, .hero-controls")) return;
+
+    // Header Hero
+    const heroSlide = e.target.closest("#hero .hero-slide");
+
+    if (heroSlide) {
+      openPreview(heroSlide.querySelector(".hero-background img"));
+      return;
+    }
+
+    // Banner
+    const banner = e.target.closest("#bannerTrack .banner");
+
+    if (banner) {
+      openPreview(banner.querySelector("img"));
+    }
+
+  });
+
+  modal.querySelector(".image-preview-close")
+    .addEventListener("click", closePreview);
+
+  modal.addEventListener("click", function(e) {
+    if (e.target === modal) closePreview();
+  });
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closePreview();
+  });
+
+})();
+</script>
 
   
 
