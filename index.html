@@ -974,19 +974,26 @@ color:white;
   
 
 
-/* THE ADS - CINEMATIC 3D LOADER */
+/* =========================================
+   THE ADS - 3D DIGITAL UNIVERSE LOADER
+========================================= */
 
 #theads-loader {
   position: fixed;
   inset: 0;
   z-index: 999999;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background:
-    radial-gradient(ellipse at 50% 48%, #39278e 0%, #21166d 48%, #100b42 100%);
-  transition: opacity .75s ease, visibility .75s ease;
+    radial-gradient(ellipse at 50% 48%, #30204f 0%, #151022 48%, #080710 100%);
+  color: #fff;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .65s ease, visibility .65s ease;
 }
 
 #theads-loader.hide {
@@ -995,393 +1002,506 @@ color:white;
   pointer-events: none;
 }
 
-#theads-loader::before {
-  content: "";
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  background: #795cff;
-  filter: blur(120px);
-  opacity: .24;
-  animation: cinemaGlow 5s ease-in-out infinite alternate;
+#theads-loader *,
+#theads-loader *::before,
+#theads-loader *::after {
+  box-sizing: border-box;
 }
 
-#theads-loader::after {
+.universe-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* BACKGROUND ATMOSPHERE */
+
+.universe-wrap::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(151, 92, 255, .23),
+    rgba(100, 56, 190, .08) 45%,
+    transparent 72%
+  );
+  filter: blur(25px);
+  animation: universeAura 5s ease-in-out infinite alternate;
+}
+
+.universe-wrap::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: .12;
-  background-image: radial-gradient(#fff 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(transparent, black, transparent);
+  background-image: radial-gradient(
+    rgba(255,255,255,.8) .8px,
+    transparent .8px
+  );
+  background-size: 43px 43px;
+  opacity: .2;
+  mask-image: radial-gradient(ellipse, black, transparent 78%);
   pointer-events: none;
 }
 
-.cinema-wrap {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 480px);
-  padding: 24px;
+@keyframes universeAura {
+  from { transform: scale(.8); opacity: .5; }
+  to { transform: scale(1.3); opacity: 1; }
+}
+
+/* TOP LABEL */
+
+.universe-top {
+  position: absolute;
+  top: 11%;
+  width: 100%;
+  z-index: 15;
   text-align: center;
-}
-
-.cinema-brand {
-  color: #fff;
-  font-family: Manrope, sans-serif;
-  font-size: 30px;
-  font-weight: 900;
+  color: #bba7df;
+  font-size: 9px;
+  font-weight: 800;
   letter-spacing: 5px;
-  animation: cinemaReveal .9s ease both;
+  animation: universeFade 1.5s ease both;
 }
 
-.cinema-brand span {
-  color: #FFB400;
-}
+/* MAIN SCENE */
 
-.cinema-subtitle {
-  color: #c9c2f5;
-  font: 700 9px Manrope, sans-serif;
-  letter-spacing: 4px;
-  margin-top: 9px;
-}
-
-.cinema-scene {
+.universe-scene {
   position: relative;
-  height: 245px;
-  margin-top: 25px;
-  perspective: 1000px;
-}
-
-/* LIGHT ORBIT */
-
-.cinema-orbit {
-  position: absolute;
-  width: 245px;
-  height: 245px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border: 1px solid #ffffff20;
-  border-radius: 50%;
-  box-shadow: 0 0 45px #725bff20;
-  animation: orbitRotate 12s linear infinite;
-}
-
-.cinema-orbit::before {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  top: 20px;
-  left: 35px;
-  border-radius: 50%;
-  background: #FFB400;
-  box-shadow: 0 0 18px #FFB400;
-}
-
-/* POSTER */
-
-.cinema-poster {
-  position: absolute;
-  z-index: 5;
-  width: 116px;
-  height: 155px;
-  top: 50%;
-  left: -125px;
-  margin-top: -77px;
-  border-radius: 13px;
-  padding: 12px;
-  color: #1B1464;
-  background: linear-gradient(145deg, #fff6d9, #FFB400 78%);
-  box-shadow: 0 20px 55px #0007, 0 0 28px #FFB40055;
+  width: min(94vw, 480px);
+  height: 390px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  font-family: Manrope, sans-serif;
-  animation: cinemaPoster 3.2s cubic-bezier(.18,.75,.25,1) infinite;
+  justify-content: center;
+  perspective: 1100px;
+  z-index: 2;
 }
 
-.cinema-poster::before {
-  content: "SPECIAL CAMPAIGN";
-  font-size: 7px;
-  letter-spacing: 1.5px;
-  margin-bottom: 15px;
-  opacity: .65;
-}
 
-.cinema-poster strong {
-  font-size: 20px;
-  line-height: 1.05;
-  font-weight: 900;
-}
+/* CENTRAL 3D MOBILE PHONE */
 
-.cinema-poster small {
-  margin-top: 13px;
-  font-size: 8px;
-  letter-spacing: 1px;
-}
-
-/* LIGHT TRAIL */
-
-.cinema-trail {
-  position: absolute;
-  z-index: 3;
-  width: 190px;
-  height: 3px;
-  left: -100px;
-  top: 50%;
-  background: linear-gradient(90deg, transparent, #FFB400, #fff);
-  border-radius: 50%;
-  filter: blur(1px);
-  box-shadow: 0 0 18px #FFB400;
-  animation: cinemaTrail 3.2s ease infinite;
-}
-
-/* PHONE */
-
-.cinema-device {
-  position: absolute;
-  z-index: 4;
+.universe-phone {
+  position: relative;
+  z-index: 6;
   width: 112px;
   height: 190px;
-  right: 8%;
-  top: 50%;
-  margin-top: -95px;
-  padding: 8px;
-  border: 2px solid #ffffff;
-  border-radius: 25px;
-  background: linear-gradient(145deg, #ffffff, #aaa5c7);
-  box-shadow: 0 25px 65px #0008, 0 0 35px #9e8bff55;
-  transform: rotateY(-12deg) rotateZ(5deg);
-  animation: cinemaPhone 3.5s ease-in-out infinite;
+  padding: 7px;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #f3eaff, #7963a7, #211833);
+  border: 2px solid rgba(255,255,255,.75);
+  box-shadow:
+    0 0 20px rgba(179,126,255,.8),
+    0 0 55px rgba(145,84,255,.6),
+    inset 0 0 12px rgba(255,255,255,.5);
+  animation: phoneFloat 3s ease-in-out infinite;
 }
 
-.cinema-device::before {
+.universe-phone::before {
   content: "";
   position: absolute;
-  width: 34px;
-  height: 5px;
-  border-radius: 10px;
-  background: #21194e;
   top: 5px;
   left: 50%;
   transform: translateX(-50%);
+  width: 35px;
+  height: 5px;
+  border-radius: 10px;
+  background: #211833;
   z-index: 3;
 }
 
-.cinema-screen {
+.universe-phone-screen {
+  position: relative;
+  width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 17px;
-  background: #EEEBF7;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #211536, #100b20);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: Manrope, sans-serif;
-  color: #1B1464;
 }
 
-.cinema-screen-top {
-  width: 100%;
-  padding: 20px 4px;
+.universe-screen-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(178,126,255,.55), transparent 70%);
+  animation: screenGlow 2s ease-in-out infinite alternate;
+}
+
+.universe-screen-content {
+  position: relative;
+  z-index: 2;
   text-align: center;
-  background: linear-gradient(135deg, #FFB400, #ffe18a);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  animation: cinemaScreenFlash 3.2s ease infinite;
 }
 
-.cinema-screen strong {
-  margin-top: 12px;
-  font-size: 11px;
-  line-height: 1.5;
+.universe-screen-content strong {
+  display: block;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #fff;
 }
 
-.cinema-screen small {
+.universe-screen-content span {
+  display: block;
   margin-top: 8px;
-  color: #E5195E;
   font-size: 7px;
   letter-spacing: 1px;
+  color: #d5c2f2;
 }
 
-/* FINAL MESSAGE */
-
-.cinema-message {
-  margin-top: 26px;
-  color: white;
-  font: 900 13px Manrope, sans-serif;
-  letter-spacing: 1.6px;
-  line-height: 2;
-  animation: cinemaReveal 1s .3s both;
-}
-
-.cinema-message span {
-  color: #FFB400;
-}
-
-.cinema-progress {
-  width: 125px;
+.universe-screen-line {
+  width: 35px;
   height: 2px;
-  margin: 24px auto 0;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #ffffff30;
+  margin: 12px auto 0;
+  background: #e7bc80;
+  box-shadow: 0 0 10px #e7bc80;
 }
 
-.cinema-progress::after {
-  content: "";
+/* FLYING ADVERTISEMENT POSTER */
+
+.universe-fly-poster {
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  left: 50%;
+  width: 62px;
+  height: 88px;
+  margin-left: -31px;
+  margin-top: -44px;
+  padding: 8px 4px;
+  border-radius: 6px;
+  border: 1px solid #ffe0a4;
+  background: linear-gradient(145deg, #f7d69b, #a56cff);
+  color: #241438;
+  text-align: center;
+  box-shadow: 0 0 22px rgba(255,190,108,.8);
+  opacity: 0;
+  animation: posterEnterPhone 3.8s ease-in-out infinite;
+}
+
+.universe-fly-poster strong {
   display: block;
-  width: 45%;
-  height: 100%;
-  background: #FFB400;
-  box-shadow: 0 0 12px #FFB400;
-  animation: cinemaProgress 1.3s ease-in-out infinite;
+  margin-top: 13px;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 1000;
 }
 
-/* KEYFRAMES */
+.universe-fly-poster span {
+  display: block;
+  margin-top: 7px;
+  font-size: 6px;
+  font-weight: 900;
+}
 
-@keyframes cinemaPoster {
-  0% {
-    left: -125px;
+/* PHONE AND POSTER ANIMATIONS */
+
+@keyframes phoneFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes screenGlow {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+@keyframes posterEnterPhone {
+  0%, 15% {
     opacity: 0;
-    transform: translateY(25px) rotateY(35deg) rotateZ(-15deg) scale(.6);
+    transform: translate(-125px, 18px) scale(.85) rotate(-15deg);
   }
-  12% { opacity: 1; }
-  48% {
-    left: 45%;
+  25% {
     opacity: 1;
-    transform: translateY(-5px) rotateY(-15deg) rotateZ(5deg) scale(1);
   }
-  70% {
-    left: 66%;
+  65% {
     opacity: 1;
-    transform: translateY(0) rotateY(0) rotateZ(0) scale(.35);
+    transform: translate(-35px, 0) scale(.75) rotate(5deg);
   }
   82%, 100% {
-    left: 70%;
     opacity: 0;
-    transform: scale(.05);
+    transform: translate(0, 0) scale(.08) rotate(0deg);
   }
 }
 
-@keyframes cinemaTrail {
-  0%, 12% { opacity: 0; transform: translateX(-100px) scaleX(.3); }
-  35%, 55% { opacity: 1; transform: translateX(100px) scaleX(1); }
-  80%, 100% { opacity: 0; transform: translateX(270px) scaleX(.2); }
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .universe-phone {
+    width: 100px;
+    height: 170px;
+  }
 }
 
-@keyframes cinemaPhone {
-  0%, 100% { transform: translateY(0) rotateY(-12deg) rotateZ(5deg); }
-  50% { transform: translateY(-10px) rotateY(-5deg) rotateZ(2deg); }
+
+/* LOGO */
+
+.universe-brand {
+  position: absolute;
+  top: 11%;
+  z-index: 15;
+  text-align: center;
+  font-size: clamp(34px, 8vw, 54px);
+  font-weight: 1000;
+  letter-spacing: 5px;
+  color: #fff;
+  text-shadow: 0 0 22px rgba(255,255,255,.25);
+  animation: universeBrandReveal 1.5s ease both;
 }
 
-@keyframes cinemaScreenFlash {
-  0%, 30%, 100% { filter: brightness(1); }
-  55% { filter: brightness(1.25); }
+.universe-brand span {
+  color: #c6a2ff;
+  text-shadow: 0 0 24px rgba(174,125,255,.85);
 }
 
-@keyframes orbitRotate {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+.universe-brand-sub {
+  position: absolute;
+  top: calc(11% + 62px);
+  z-index: 15;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #b9a6d9;
+  animation: universeFade 2s ease both;
 }
 
-@keyframes cinemaGlow {
-  from { transform: scale(.8); opacity: .15; }
-  to { transform: scale(1.2); opacity: .35; }
+@keyframes universeBrandReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.85);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
 }
 
-@keyframes cinemaReveal {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+/* BOTTOM CAPTION */
+
+.universe-caption {
+  position: absolute;
+  bottom: 15%;
+  z-index: 15;
+  width: 90%;
+  text-align: center;
+  animation: universeFade 2s ease both;
 }
 
-@keyframes cinemaProgress {
+.universe-caption strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #f4e8ff;
+}
+
+.universe-caption span {
+  display: block;
+  margin-top: 10px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #b8a7d1;
+}
+
+@keyframes universeFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LOADING BAR */
+
+.universe-progress {
+  position: absolute;
+  bottom: 8%;
+  width: min(60%, 250px);
+  height: 3px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.15);
+  overflow: hidden;
+  z-index: 15;
+}
+
+.universe-progress span {
+  display: block;
+  height: 100%;
+  width: 35%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #a56cff,
+    #ffe0a0,
+    #a56cff
+  );
+  box-shadow: 0 0 12px #bd91ff;
+  animation: universeLoading 1.5s ease-in-out infinite;
+}
+
+@keyframes universeLoading {
   from { transform: translateX(-120%); }
-  to { transform: translateX(280%); }
+  to { transform: translateX(350%); }
 }
 
-@media(max-width:500px) {
-  .cinema-wrap { padding: 18px; }
-  .cinema-scene { height: 220px; }
-  .cinema-orbit { width: 210px; height: 210px; }
-  .cinema-device { width: 96px; height: 168px; right: 7%; margin-top: -84px; }
-  .cinema-poster { width: 103px; height: 140px; }
-  .cinema-poster strong { font-size: 18px; }
-  .cinema-message { font-size: 11px; letter-spacing: 1px; }
-}
+/* MOBILE */
 
-@media(prefers-reduced-motion: reduce) {
-  .cinema-poster, .cinema-trail, .cinema-device,
-  .cinema-orbit, .cinema-progress::after {
-    animation: none !important;
+@media (max-width: 480px) {
+  .universe-top {
+    top: 10%;
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .universe-brand {
+    top: 15%;
+    font-size: 38px;
+  }
+
+  .universe-brand-sub {
+    top: calc(15% + 50px);
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .universe-scene {
+    height: 330px;
+    transform: scale(.88);
+  }
+
+  .universe-sphere {
+    width: 135px;
+    height: 135px;
+  }
+
+  .universe-ring {
+    width: 260px;
+    height: 100px;
+  }
+
+  .universe-ring-two {
+    width: 290px;
+    height: 120px;
+  }
+
+  .universe-panel {
+    width: 64px;
+    height: 82px;
+  }
+
+  .universe-panel-one,
+  .universe-panel-three {
+    left: 2%;
+  }
+
+  .universe-panel-two,
+  .universe-panel-four {
+    right: 2%;
+  }
+
+  .universe-caption {
+    bottom: 15%;
   }
 }
 
-  
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  #theads-loader *,
+  #theads-loader *::before,
+  #theads-loader *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 
 </style>
 
 <section class="hero" id="hero" aria-label="Featured promotions"></section>
   
 
-<!-- THE ADS CINEMATIC LOADING SCREEN -->
+
+<!-- THE ADS - 3D DIGITAL UNIVERSE LOADER -->
 
 <div id="theads-loader">
 
-  <div class="cinema-wrap">
+  <div class="universe-wrap">
 
-    <div class="cinema-brand">
+    <!-- TOP LABEL -->
+    <div class="universe-top">
+      ENTER THE WORLD OF ADVERTISING
+    </div>
+
+    <!-- BRAND -->
+    <div class="universe-brand">
       THE <span>ADS</span>
     </div>
 
-    <div class="cinema-subtitle">
+    <div class="universe-brand-sub">
       THE ADVERTISEMENT SYSTEM
     </div>
 
-    <div class="cinema-scene">
+    <!-- MAIN 3D SCENE -->
+    <div class="universe-scene">
 
-      <div class="cinema-orbit"></div>
+   <!-- CENTRAL MOBILE PHONE -->
+<div class="universe-phone">
+  <div class="universe-phone-screen">
 
-      <div class="cinema-trail"></div>
+    <div class="universe-screen-glow"></div>
 
-      <div class="cinema-poster">
-        <strong>POST<br>YOUR ADS</strong>
-        <small>REACH MORE PEOPLE</small>
-      </div>
+    <div class="universe-screen-content">
+      <strong>THE ADS</strong>
+      <span>YOUR BRAND HERE</span>
+      <div class="universe-screen-line"></div>
+    </div>
 
-      <div class="cinema-device">
-        <div class="cinema-screen">
+  </div>
+</div>
 
-          <div class="cinema-screen-top">
-            THE ADS
-          </div>
-
-          <strong>
-            POST YOUR<br>
-            OFFERS
-          </strong>
-
-          <small>DISCOVER MORE</small>
-
-        </div>
-      </div>
+<!-- FLYING ADVERTISEMENT POSTER -->
+<div class="universe-fly-poster">
+  <strong>POST<br>YOUR ADS</strong>
+  <span>REACH MORE PEOPLE</span>
+</div>
 
     </div>
 
-    <div class="cinema-message">
-      POST YOUR ADS <span>•</span><br>
-      POST YOUR OFFERS
+    <!-- BOTTOM CAPTION -->
+    <div class="universe-caption">
+      <strong>EVERYTHING STARTS WITH VISIBILITY</strong>
+      <span>CONNECTING BRANDS • PEOPLE • OPPORTUNITIES</span>
     </div>
 
-    <div class="cinema-progress"></div>
+    <!-- LOADING PROGRESS -->
+    <div class="universe-progress">
+      <span></span>
+    </div>
 
   </div>
 
 </div>
 
+<!-- END THE ADS UNIVERSE LOADER -->
 
 
 <!-- VIDEO PROMOTION -->
