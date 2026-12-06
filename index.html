@@ -3790,7 +3790,6 @@ function renderAdvertisements(){
 
 let filtered=data.ads.filter(item=>{
 
-if(!isAreaOnePostFresh(item))return false;
 return selectedCategory===-1||
 
 Number(item.category)===selectedCategory;
