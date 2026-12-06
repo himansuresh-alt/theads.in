@@ -3734,16 +3734,9 @@ function flipPosterCard(card){if(card)card.classList.toggle('flipped');}
 RENDER OFFERS
 ===================================================== */
 
-function isAreaOnePostFresh(item){
-  const expiry=item.expiresAt?Number(item.expiresAt):(item.createdAt?Number(item.createdAt)+72*60*60*1000:0);
-  return !expiry || expiry>Date.now();
-}
-
 function renderOffers(){
 
 let filtered=data.offers.filter(item=>{
-
-if(!isAreaOnePostFresh(item))return false;
 
 let categoryMatch=
 
@@ -4470,7 +4463,6 @@ async function submitPoster(){
       validUntil:row.valid_until||validUntil,
       fresh:true,
       createdAt:row.created_at?new Date(row.created_at).getTime():Date.now(),
-      expiresAt:row.expires_at?new Date(row.expires_at).getTime():Date.now()+72*60*60*1000
     };
     if(uploadMode==="offer")data.offers.unshift(item);else data.ads.unshift(item);
     saveData();
@@ -4494,13 +4486,11 @@ async function syncAreaOnePublicPosts(){
 
   try{
 
-    const endpoint =
-      AREAONE_SUPABASE_URL +
-      "/rest/v1/" +
-      AREAONE_POSTS_TABLE +
-      "?select=*&is_active=eq.true&expires_at=gt." +
-      encodeURIComponent(new Date().toISOString()) +
-      "&order=created_at.desc";
+  const endpoint =
+  AREAONE_SUPABASE_URL +
+  "/rest/v1/" +
+  AREAONE_POSTS_TABLE +
+  "?select=*&is_active=eq.true&order=created_at.desc";
 
     const response = await fetch(endpoint,{
       method:"GET",
@@ -4567,10 +4557,6 @@ async function syncAreaOnePublicPosts(){
           ? new Date(r.created_at).getTime()
           : Date.now(),
 
-        expiresAt:r.expires_at
-          ? new Date(r.expires_at).getTime()
-          : 0
-
       }));
 
 
@@ -4613,10 +4599,6 @@ async function syncAreaOnePublicPosts(){
         createdAt:r.created_at
           ? new Date(r.created_at).getTime()
           : Date.now(),
-
-        expiresAt:r.expires_at
-          ? new Date(r.expires_at).getTime()
-          : 0
 
       }));
 
