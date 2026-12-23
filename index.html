@@ -440,10 +440,131 @@ body.post-modal-open .floating-post{
     height: 60px;
   }
 }
+
+  
+/* 59 MINS CINEMATIC LOADER */
+#flashSaleLoader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: #f7f4ee;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+#flashSaleLoader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.flash-loader-inner {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flash-loader-logo {
+  width: 190px;
+  height: 145px;
+  object-fit: contain;
+  animation: loaderFloat 1.8s ease-in-out infinite;
+}
+
+.flash-loader-title {
+  margin-top: 18px;
+  font-size: 29px;
+  font-weight: 950;
+  color: #172b4d;
+  letter-spacing: 1px;
+}
+
+.flash-loader-title span {
+  color: #ff7a1a;
+}
+
+.flash-loader-tagline {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #52627c;
+}
+
+.flash-loader-track {
+  width: 230px;
+  height: 5px;
+  margin-top: 28px;
+  background: #e5e2dc;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.flash-loader-progress {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#ff7a1a,#ffc52e);
+  animation: loaderProgress 2.3s ease forwards;
+}
+
+.flash-loader-caption {
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #778294;
+  letter-spacing: 1px;
+}
+
+@keyframes loaderFloat {
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes loaderProgress {
+  to { width: 100%; }
+}
+
 </style>
 </head>
 
 <body>
+
+  
+<!-- 59 MINS FLASH SALE LOADER -->
+<div id="flashSaleLoader">
+  <div class="flash-loader-inner">
+
+    <img
+      src="59-logo.png"
+      class="flash-loader-logo"
+      alt="59 Mins Logo">
+
+    <div class="flash-loader-title">
+      59 MINS <span>FLASH SALE</span>
+    </div>
+
+    <div class="flash-loader-tagline">
+      DISCOVER · SAVE · SHOP SMART
+    </div>
+
+    <div class="flash-loader-track">
+      <div class="flash-loader-progress"></div>
+    </div>
+
+    <div class="flash-loader-caption">
+      GETTING THE BEST DEALS READY...
+    </div>
+
+  </div>
+</div>
+
 
 
 <header class="topbar">
@@ -2093,7 +2214,37 @@ document.addEventListener("DOMContentLoaded",async () => {
    END OF 59 MINS SALES STORE INDEX
 ========================================= */
 
+  
+
 </script>
+
+  
+<script>
+/* 59 MINS FLASH SALE LOADER CONTROL */
+(function () {
+  const loader = document.getElementById("flashSaleLoader");
+
+  if (!loader) return;
+
+  function hideLoader() {
+    if (!loader.isConnected) return;
+
+    loader.classList.add("is-hidden");
+
+    setTimeout(function () {
+      loader.remove();
+    }, 650);
+  }
+
+  const timer = setTimeout(hideLoader, 2300);
+
+  window.addEventListener("load", function () {
+    clearTimeout(timer);
+    setTimeout(hideLoader, 500);
+  }, { once: true });
+})();
+</script>
+
 
 </body>
 </html>
