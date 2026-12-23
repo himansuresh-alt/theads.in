@@ -2,5735 +2,1926 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1B1464">
-
-  <title>THE ADS – The Advertisement System</title>
-  
-<meta name="description" content="THE ADS is The Advertisement System. Promote businesses, brands, products and services, publish advertisements and offers, and connect with your target audience.">
-
-<meta name="robots" content="index, follow, max-image-preview:large">
-
-<link rel="canonical" href="https://theads.in/">
-
-<!-- Open Graph SEO -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="THE ADS">
-<meta property="og:title" content="THE ADS – The Advertisement System">
-<meta property="og:description" content="Advertise, promote and discover. A digital advertising and promotion platform for businesses, brands, products and services.">
-<meta property="og:url" content="https://theads.in/">
-
-<!-- Twitter SEO -->
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="THE ADS – The Advertisement System">
-<meta name="twitter:description" content="Advertise, promote and discover with THE ADS.">
-
-<!-- Organization Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "THE ADS",
-  "alternateName": "The Advertisement System",
-  "url": "https://theads.in/",
-  "description": "A digital advertising and promotion platform for businesses, brands, products and services."
-}
-</script>
-
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<title>59 Mins Sales Store</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-
 :root{
---ink:#1B1464;
---paper:#EEEBF7;
---pink:#E5195E;
---sun:#FFB400;
---leaf:#0E6B4E;
---white:#FFFFFF;
---mut:#5D5A82;
---line:rgba(27,20,100,.14);
---shadow:0 8px 25px rgba(27,20,100,.10);
+--bg:#f5f6f8;--white:#fff;--ink:#172b4d;
+--muted:#778294;--orange:#ff7a1a;--line:#e7eaf0;
+--green:#16845b
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{
+position:sticky;top:0;z-index:20;background:#fff;
+padding:12px 16px;border-bottom:1px solid var(--line);
+}
+.brand{font-size:23px;font-weight:950;letter-spacing:-1px}
+.brand span{color:var(--orange)}
+.tagline{font-size:10px;color:var(--muted);margin-top:3px}
+.searchbox{position:relative;margin-top:12px}
+.searchbox input{
+width:100%;height:46px;border:1px solid var(--line);
+border-radius:25px;padding:0 45px 0 17px;
+background:#f7f9fc;outline:none;font-size:13px
+}
+.searchbox > span{
+  position:absolute;
+  right:16px;
+  top:12px;
+  font-size:20px;
+  pointer-events:none;
 }
 
-*{
-box-sizing:border-box;
-margin:0;
-padding:0;
-}
-
-html{
-scroll-behavior:smooth;
-}
-
-body{
-font-family:Manrope,system-ui,sans-serif;
-background:var(--paper);
-color:var(--ink);
-padding-bottom:110px;
--webkit-tap-highlight-color:transparent;
-}
-
-button,
-input,
-select,
-textarea{
-font:inherit;
-color:inherit;
-}
-
-button{
-cursor:pointer;
-border:0;
-}
-
-img{
-max-width:100%;
-}
-
-h1,h2,h3,.disp{
-font-family:'Bricolage Grotesque',Impact,sans-serif;
-font-weight:800;
-letter-spacing:-.03em;
-}
-
-.wrap{
-max-width:1100px;
-margin:auto;
-padding:0 16px;
-}
-
-.hidden{
-display:none!important;
-}
-
-.tagslot{
-display:none;
-position:absolute;
-z-index:10;
-left:10px;
-top:10px;
-background:var(--sun);
-color:var(--ink);
-font-size:10px;
-font-weight:800;
-padding:5px 9px;
-border-radius:6px;
-}
-
-body.admin-slots .tagslot{
-display:block;
-}
-
-header{
-position:absolute;
-top:0;
-left:0;
-right:0;
-z-index:20;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:14px 17px;
-max-width:1100px;
-margin:auto;
-color:white;
-}
-
-
-.brand{flex:1;text-align:left;font-size:23px;line-height:1.05}
-.header-icon{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;font-size:23px;backdrop-filter:blur(8px);flex:none}
-.menu-icon{background:#fff;color:var(--ink)}
-.search-icon{font-size:29px}
-.hero{
-    padding-top:0 !important;
-    margin-top:-7px !important;
-}
-.hero-slide{padding-bottom:100px}
-.hero-content.wrap{padding-left:20px;padding-right:20px}
-.hero-empty{padding-bottom:90px}
-.hero-empty .hero-content{padding:0 20px}
-.hero-empty:after{content:"";position:absolute;right:7%;top:32%;width:clamp(130px,38vw,230px);height:clamp(130px,38vw,230px);border-radius:50%;background:rgba(111,97,220,.6);display:block}
-.hero-empty .hero-stamp{top:18%;right:8%;z-index:4}
-.hero-empty .hero-title{font-size:clamp(50px,14vw,88px);max-width:5ch;line-height:.98;transform:none}
-.hero-empty .hero-description{color:#dcd9ff;max-width:55%;}
-.hero-empty .hero-content{z-index:5}
-@media(max-width:500px){.hero{height:78vh;min-height:480px}.hero-empty .hero-description{max-width:60%;font-size:13px}.hero-stamp{width:100px;height:100px}}
-
-.brand{
-font-family:'Bricolage Grotesque';
-font-size:23px;
-font-weight:800;
-letter-spacing:-1px;
-cursor:pointer;
-}
-
-.brand b{
-color:var(--sun);
-}
-
-.brand small{
-display:block;
-font-family:Manrope;
-font-size:9px;
-letter-spacing:1.5px;
-font-weight:700;
-opacity:.8;
-}
-
-.head-actions{
-display:flex;
-gap:8px;
-align-items:center;
-}
-
-.pill{
-background:rgba(255,255,255,.17);
-backdrop-filter:blur(10px);
-padding:9px 14px;
-border-radius:30px;
-font-size:12px;
-font-weight:800;
-color:white;
-}
-
-.hero{
-position:relative;
-height:min(78vh,570px);
-min-height:440px;
-background:var(--ink);
-overflow:hidden;
-color:white;
-}
-
-.hero-slide{
-position:absolute;
-inset:0;
-opacity:0;
-transition:opacity .6s ease;
-display:flex;
-align-items:flex-end;
-padding-bottom:105px;
-}
-
-.hero-slide.active{
-opacity:1;
-}
-
-.hero-background{
-position:absolute;
-inset:0;
-overflow:hidden;
-}
-
-.hero-background img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-
-.hero-background video{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-
-.hero-overlay{
-    position:absolute;
-    inset:0;
-    background:transparent;
-}
-
-.hero-content{
-position:relative;
-z-index:2;
-width:100%;
-}
-
-.hero-title{
-font-size:clamp(48px,13vw,115px);
-line-height:.88;
-max-width:9ch;
-transform:rotate(-2deg);
-}
-
-.hero-description{
-margin:18px 0;
-max-width:350px;
-font-size:15px;
-line-height:1.6;
-}
-
-/* VIDEO */
-
-.video-section{
-margin-top:-38px;
-position:relative;
-z-index:7;
-}
-
-.video-card{
-background:white;
-border:2px solid var(--ink);
-border-radius:22px;
-overflow:hidden;
-display:grid;
-grid-template-columns:1fr 42%;
-min-height:175px;
-box-shadow:6px 6px 0 var(--ink);
-position:relative;
-}
-
-.video-text{
-padding:22px 17px;
-align-self:center;
-}
-
-.video-text h3{
-font-size:25px;
-line-height:1.05;
-}
-
-.video-text p{
-font-size:12px;
-color:var(--mut);
-margin-top:8px;
-line-height:1.5;
-}
-
-.video-area{
-background:var(--leaf);
-position:relative;
-display:grid;
-place-items:center;
-overflow:hidden;
-min-height:175px;
-}
-
-.video-area video{
-width:100%;
-height:100%;
-position:absolute;
-inset:0;
-object-fit:cover;
-}
-
-.video-placeholder{
-text-align:center;
-padding:15px;
-color:white;
-}
-
-.play-button{
-width:55px;
-height:55px;
-border-radius:50%;
-background:white;
-color:var(--leaf);
-display:grid;
-place-items:center;
-font-size:23px;
-margin:auto;
-}
-
-.live-badge{
-position:absolute;
-top:10px;
-right:10px;
-background:var(--pink);
-color:white;
-font-size:10px;
-font-weight:900;
-padding:5px 8px;
-border-radius:6px;
-z-index:2;
-}
-
-/* SCROLLING TEXT */
-
-.ticker-wrap{
-margin-top:23px;
-margin-left:-10px;
-margin-right:-10px;
-overflow:hidden;
-background:var(--pink);
-color:white;
-padding:12px 0;
-transform:rotate(-1deg);
-position:relative;
-}
-
-.ticker-track{
-display:flex;
-width:max-content;
-animation:tickerMove 25s linear infinite;
-font-family:'Bricolage Grotesque';
-font-weight:800;
-font-size:18px;
-}
-
-.ticker-track span{
-padding-right:45px;
-}
-
-@keyframes tickerMove{
-to{transform:translateX(-50%)}
-}
-
-/* FULL WIDTH BANNER FIX */
-
-.banner{
-    position:relative;
-
-    flex:0 0 100% !important;
-    width:100% !important;
-    max-width:100% !important;
-
-    height:220px !important;
-    min-height:220px !important;
-    max-height:220px !important;
-
-    margin-top:12px;
-
-    border-radius:22px;
-    overflow:hidden;
-
-    background:var(--sun);
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    font-family:'Bricolage Grotesque';
-    font-size:22px;
-    font-weight:900;
-}
-
-/* ONE FIXED BANNER VIEWPORT — every uploaded banner uses this same space */
-.banner-track{
-    display:block !important;
-    width:100% !important;
-    min-width:0 !important;
-    height:232px !important;
-    max-height:232px !important;
-    overflow:hidden !important;
-    position:relative !important;
-    touch-action:pan-y;
-    margin:0 !important;
-}
-.banner-carousel-track{
-    display:flex !important;
-    flex-flow:row nowrap !important;
-    width:100% !important;
-    height:232px !important;
-    transition:transform .55s ease;
-    will-change:transform;
-}
-.banner-track .banner{
-    display:flex !important;
-    flex:0 0 100% !important;
-    width:100% !important;
-    min-width:100% !important;
-    max-width:100% !important;
-    height:220px !important;
-    min-height:220px !important;
-    max-height:220px !important;
-    margin:12px 0 0 !important;
-}
-.banner img{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-/* LOGOS */
-
-.logo-section{
-margin-top:15px;
-position:relative;
-}
-
-.section-mini-title{
-font-size:14px;
-font-weight:800;
-color:var(--mut);
-margin-bottom:11px;
-}
-
-.logo-track-wrap{
-overflow:hidden;
-}
-
-.logo-track{
-display:flex;
-width:max-content;
-gap:16px;
-animation:logoMove 30s linear infinite;
-}
-
-.logo-track:hover{
-animation-play-state:paused;
-}
-
-.logo-item {
-  height: 70px;
-  min-width: 150px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  background: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.logo-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-@keyframes logoMove{
-to{transform:translateX(-50%)}
-}
-
-/* HORIZONTAL FEATURED WEBSITES */
-
-.featured-websites-section{
-  margin-top:20px;
-  padding:14px 10px;
-  background:#F7F5FF;
-  border:1px solid #EAE6F5;
-  border-radius:18px;
-}
-
-.featured-websites-section .section-mini-title{
-  font-size:14px;
-  font-weight:900;
-  color:#241568;
-  margin-bottom:12px;
-}
-
-.featured-websites-track{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:7px;
-  width:100%;
-  overflow:visible;
-  padding:0;
-}
-
-.featured-website-card{
-  min-width:0;
-  width:100%;
-  padding:10px 3px;
+  .search-suggestions{
+  display:none;
+  position:absolute;
+  top:calc(100% + 8px);
+  left:0;
+  right:0;
   background:#fff;
-  border:1px solid #eeeaf8;
-  border-radius:13px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  text-align:center;
-  text-decoration:none;
-  color:#241568;
-  box-shadow:0 3px 10px rgba(35,20,100,.05);
+  border:1px solid #e5e8ed;
+  border-radius:16px;
+  box-shadow:0 10px 30px #172b4d20;
+  z-index:999;
+  overflow:hidden;
+  max-height:300px;
+  overflow-y:auto;
 }
 
-.featured-website-card img{
+.search-suggestions.show{
+  display:block;
+}
+
+.search-suggestion{
+  display:flex;
+  position:relative;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:13px 15px;
+  text-decoration:none;
+  color:#172b4d;
+  background:#fff;
+  border-bottom:1px solid #edf0f4;
+}
+
+.search-suggestion-icon{
+  position:static;
+  flex-shrink:0;
   width:42px;
   height:42px;
-  object-fit:contain;
-  border-radius:9px;
-  margin-bottom:7px;
+  border-radius:12px;
+  background:#fff0e5;
+  display:grid;
+  place-items:center;
+  font-size:20px;
 }
 
-.featured-website-card h3{
-  font-size:10px;
+.search-suggestion small{
+  display:block;
+  position:static;
+  color:#778294;
+  font-size:11px;
+  margin-top:4px;
+}
+
+.search-suggestion strong{
+  font-size:14px;
+}
+
+.search-suggestion:last-child{
+  border-bottom:0;
+}
+main{max-width:1200px;margin:auto;padding:15px 14px 100px}
+.section-title{font-size:15px;font-weight:900;margin:20px 0 12px}
+.banner-wrap{position:relative;overflow:hidden;border-radius:16px;background:#e8edf4}
+.banner-track{display:flex;transition:transform .45s ease}
+.home-banner-slide{min-width:100%;position:relative}
+.home-banner-slide img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
+.banner-caption{
+position:absolute;left:15px;bottom:12px;color:#fff;
+font-size:14px;font-weight:800;text-shadow:0 1px 5px #000
+}
+.banner-arrow{
+position:absolute;top:45%;border:0;border-radius:50%;
+background:#ffffffdc;width:32px;height:32px;font-size:18px
+}
+.banner-prev{left:8px}.banner-next{right:8px}
+.banner-dots{display:flex;justify-content:center;gap:6px;padding:9px}
+.banner-dot{width:7px;height:7px;border:0;border-radius:20px;background:#c4cbd5;padding:0}
+.banner-dot.active{width:20px;background:var(--orange)}
+.video-box{background:#fff;border-radius:14px;padding:10px;border:1px solid var(--line)}
+.video-box video{width:100%;max-height:350px;display:block;border-radius:10px;background:#111}
+.video-title{font-size:12px;font-weight:800;margin:8px 2px 2px}
+.category-rail{display:none}
+.category-section{margin:22px 0 24px}
+.category-heading{display:flex;align-items:center;justify-content:space-between;margin:22px 0 13px}
+.category-heading h2{font-size:20px;margin:0;font-weight:950;letter-spacing:-.5px}
+.category-heading h2:before{content:"";display:inline-block;width:6px;height:27px;background:var(--orange);border-radius:8px;margin-right:10px;vertical-align:-6px}
+.view-all{border:0;background:transparent;color:var(--orange);font-size:13px;font-weight:850}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.category-card{background:#fff;border:1px solid #e5e8ed;border-radius:16px;overflow:hidden;box-shadow:0 3px 9px #172b4d0d;cursor:pointer;min-width:0;transition:transform .18s ease}
+.category-card:active{transform:scale(.98)}
+.category-card{display:block;text-decoration:none;color:inherit}
+.category-image-placeholder{height:112px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eef2f8,#fff0e6)}
+.category-image-placeholder span{font-size:38px;color:var(--orange)}
+@media(max-width:420px){.category-image-placeholder{height:92px}}
+.category-card img{width:100%;height:112px;object-fit:cover;display:block;background:#edf0f4}
+.category-card-label{min-height:52px;padding:8px 5px;background:linear-gradient(110deg,#fff8f3,#fff0e6);display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;color:var(--ink);font-size:12px;font-weight:900;line-height:1.2}
+.category-card-label .cat-icon{font-size:21px;color:var(--orange)}
+.category-empty{grid-column:1/-1;text-align:center;padding:20px;color:var(--muted);font-size:12px}
+.promo-section{margin:24px 0}
+.promo-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.promo-heading h2{font-size:20px;margin:0;font-weight:950}
+.hot-deal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hot-deal-card{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);cursor:pointer}
+.hot-deal-card img{width:100%;aspect-ratio:1.45/1;object-fit:cover;display:block}
+.banner-section{margin:22px 0}
+.bottom-banner-wrap{position:relative;overflow:hidden;border-radius:16px;background:#e8edf4}
+.bottom-banner-track{display:flex;transition:transform .45s ease}
+.bottom-banner-slide{min-width:100%;position:relative}
+.bottom-banner-slide img{width:100%;aspect-ratio:16/6;object-fit:cover;display:block}
+.bottom-banner-dots{display:flex;justify-content:center;gap:6px;padding:8px}
+@media(max-width:420px){.category-grid{gap:8px}.category-card img{height:92px}.category-card-label{font-size:10px;min-height:46px}.category-card-label .cat-icon{font-size:17px}}
+@media(min-width:700px){.category-card img{height:145px}.category-card-label{font-size:14px;min-height:58px}}
+.feed-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px}
+.feed-heading{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:900;margin:3px 2px 13px}
+.feed-heading small{font-size:10px;color:var(--muted);font-weight:500}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.offer-card{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;cursor:pointer;min-width:0}
+.offer-card img{width:100%;aspect-ratio:1/1.05;object-fit:contain;background:#f3f4f6;display:block}
+.card-info{padding:9px}
+.shop-name{font-size:10px;color:#315b9a;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offer-title{font-size:11px;font-weight:800;line-height:1.4;margin:6px 0;min-height:30px}
+.price-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.offer-price{font-size:14px;font-weight:950}
+.old-price{font-size:10px;color:#999;text-decoration:line-through}
+.discount{font-size:9px;color:#d75c08;background:#fff0e5;padding:4px;border-radius:5px;font-weight:800}
+.area{font-size:10px;color:var(--muted);margin-top:8px}
+.loading,.empty{grid-column:1/-1;text-align:center;padding:35px 10px;color:var(--muted);font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#101a2acc;z-index:50;align-items:center;justify-content:center;padding:12px}
+.modal.show{display:flex}
+.modal-box{width:100%;max-width:500px;max-height:94vh;overflow:auto;background:#fff;border-radius:16px}
+.modal-head{position:sticky;top:0;background:#fff;padding:14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:900;z-index:2}
+.close-btn{border:0;border-radius:50%;width:30px;height:30px;font-size:18px}
+.detail-image{width:100%;max-height:380px;object-fit:contain;background:#f4f5f6}
+.detail-content{padding:15px}
+.detail-shop{font-size:11px;color:#315b9a;font-weight:900}
+.detail-title{font-size:21px;font-weight:900;margin:8px 0}
+.detail-price{font-size:22px;font-weight:950}
+.detail-old{font-size:12px;text-decoration:line-through;color:#999;margin-left:8px}
+.detail-description{font-size:13px;line-height:1.6;color:#687386;margin:12px 0}
+.detail-area{font-size:12px;color:var(--muted);margin:10px 0}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.action-btn{padding:13px 8px;text-align:center;text-decoration:none;background:var(--ink);color:#fff;border-radius:9px;font-size:12px;font-weight:800}
+.action-btn.whatsapp{background:#159b62}
+.action-btn.disabled{opacity:.4;pointer-events:none}
+.form-body{padding:14px}
+.notice{background:#eef4fb;color:#36577f;padding:11px;border-radius:9px;font-size:11px;margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;font-weight:800;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px}
+.field textarea{min-height:65px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.submit-btn{width:100%;border:0;border-radius:9px;padding:14px;background:var(--orange);color:#fff;font-weight:900}
+.image-editor{border:1px dashed #b9c5d5;border-radius:10px;padding:9px;background:#f8fafd}
+.preview-area{height:170px;display:flex;align-items:center;justify-content:center;background:#edf1f6;border-radius:8px}
+#imageCanvas{max-width:100%;max-height:165px}
+.file-label{display:block;text-align:center;background:#eaf0f8;color:var(--ink);padding:11px;margin-top:8px;border-radius:8px;font-size:12px;font-weight:800}
+.file-label input{display:none}
+.editor-tools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+.editor-tools button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:9px 2px;font-size:10px}
+.image-status{font-size:10px;color:var(--muted);margin-top:7px}
+.floating-footer{
+position:fixed;bottom:0;left:0;right:0;z-index:25;
+background:#ffffffed;backdrop-filter:blur(12px);
+border-top:1px solid var(--line);padding:10px 15px;
+display:flex;justify-content:center
+}
+.floating-inner{width:100%;max-width:1200px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.footer-copy strong{font-size:12px;display:block}
+.footer-copy small{font-size:10px;color:var(--muted)}
+.floating-post{border:0;background:var(--orange);color:#fff;border-radius:25px;padding:12px 20px;font-weight:900;font-size:12px}
+@media(min-width:700px){main{padding-left:22px;padding-right:22px}.offer-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+@media(max-width:380px){.two-col{grid-template-columns:1fr}.banner-caption{font-size:11px}}
+
+/* Hide homepage banner and video sections */
+#bannerSection,
+#videoSection {
+    display: none !important;
+}
+
+  .floating-post{
+  position:fixed;
+  right:18px;
+  bottom:22px;
+  z-index:999;
+  background:#ff7a1a;
+  color:#fff;
+  border:0;
+  border-radius:30px;
+  padding:17px 26px;
+  font-size:13px;
   font-weight:900;
-  line-height:1.3;
-  margin:0;
-  overflow-wrap:anywhere;
+  box-shadow:0 5px 18px rgba(255,122,26,.3);
 }
 
-.featured-website-card p{
-  font-size:8px;
-  line-height:1.3;
-  color:#77728d;
-  margin:5px 0;
+body.post-modal-open .floating-post{
+  display:none;
 }
 
-.featured-website-card:active{
-  transform:scale(.96);
-}
-  /* FEATURED WEBSITES AUTO SCROLL */
-
-.featured-websites-track{
-  display:flex !important;
-  flex-wrap:nowrap !important;
-  width:max-content !important;
-  animation:websiteAutoScroll 18s linear infinite;
-}
-
-.featured-website-card{
-  flex:0 0 calc((100vw - 60px) / 4);
-  max-width:100px;
-}
-
-.featured-websites-section{
+  body.post-modal-open .floating-post {
+  display: none !important;
+  }
+  .search-suggestions{
+  display:none;
+  position:absolute;
+  top:52px;
+  left:0;
+  right:0;
+  background:#fff;
+  border:1px solid #e5e8ed;
+  border-radius:14px;
+  box-shadow:0 8px 25px #172b4d20;
+  z-index:100;
   overflow:hidden;
 }
 
-.featured-websites-track:hover{
-  animation-play-state:paused;
+.search-suggestions.show{
+  display:block;
 }
 
-@keyframes websiteAutoScroll{
-  from{
-    transform:translateX(0);
-  }
-  to{
-    transform:translateX(-50%);
-  }
-}
-  .featured-websites-track{
-  animation:websiteAutoScroll 24s linear infinite !important;
-  will-change:transform;
+.search-suggestion{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  text-decoration:none;
+  color:#172b4d;
+  border-bottom:1px solid #eee;
 }
 
-.featured-websites-section{
+.search-suggestion:last-child{
+  border-bottom:0;
+}
+
+.search-suggestion-icon{
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  background:#fff0e5;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
+
+.search-suggestion small{
+  display:block;
+  color:#778294;
+  margin-top:3px;
+  font-size:11px;
+}
+
+  .search-suggestion-icon{
+  width:52px;
+  height:52px;
+  flex-shrink:0;
   overflow:hidden;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
-.featured-websites-track:hover{
-  animation-play-state:paused !important;
+.search-suggestion-icon img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
-  
-/* SUPABASE FEATURED BRANDS */
-.featured-brand-track{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
-.featured-brand-card{flex:0 0 220px;max-width:72vw;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;scroll-snap-align:start;box-shadow:0 6px 18px #17124b0d}
-.featured-brand-card img{width:100%;height:92px;object-fit:contain;background:#f7f7f4;border-radius:10px}
-.featured-brand-card h3{font-size:14px;margin:9px 0 4px;color:var(--ink)}
-.featured-brand-card p{font-size:11px;color:var(--mut);margin:3px 0;line-height:1.4}
-.featured-brand-card a{display:inline-block;margin-top:7px;font-size:11px;font-weight:800;color:var(--ink);text-decoration:none}
-
-/* Featured Brands inside the existing video card's LEFT panel.
-   Keep the parent video-card dimensions and right video panel untouched. */
-/* FEATURED BRANDS — CLEAN PREMIUM DESIGN */
-
-.featured-brands-left{
-    min-width:0;
-    overflow:hidden;
-}
-
-.featured-brands-eyebrow{
-    font-weight:900;
-    color:#ec1764!important;
-    font-size:11px!important;
-    margin:0 0 12px!important;
-    line-height:1.2!important;
-    letter-spacing:.4px;
-}
-
-.featured-brand-left{
-    display:block!important;
-    margin:0!important;
-    min-width:0;
-    overflow:hidden;
-}
-
-.featured-brand-left .featured-brand-track{
-    gap:8px;
-    padding:0;
-    overflow-x:auto;
-    scrollbar-width:none;
-    scroll-snap-type:x mandatory;
-}
-
-.featured-brand-left .featured-brand-track::-webkit-scrollbar{
-    display:none;
-}
-
-/* BRAND CARD */
-
-.featured-brand-left .featured-brand-card{
-    flex:0 0 100%;
-    max-width:100%;
-    padding:0;
-    border:0;
-    box-shadow:none;
-    border-radius:0;
-    background:transparent;
-    scroll-snap-align:start;
-
-    display:grid;
-    grid-template-columns:100px minmax(0,1fr);
-    column-gap:15px;
-    align-items:center;
-}
-
-/* LOGO */
-
-.featured-brand-left .featured-brand-card img{
-    width:100px;
-    height:100px;
-    grid-column:1;
-
-    object-fit:contain;
-    object-position:center;
-
-    display:block;
-    box-sizing:border-box;
-
-    padding:7px;
-    border-radius:22px;
-
-    background:linear-gradient(
-        145deg,
-        #ffffff,
-        #f3edff
-    );
-
-    border:1px solid #e6dcfa;
-
-    box-shadow:
-        0 7px 16px rgba(37,21,110,.10);
-}
-
-/* BRAND DETAILS */
-
-.featured-brand-left .featured-brand-card .brand-meta{
-    min-width:0;
-    overflow:hidden;
-
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    justify-content:center;
-    gap:6px;
-}
-
-/* BRAND NAME */
-
-.featured-brand-left .featured-brand-card h3{
-    margin:0;
-    font-size:20px;
-    line-height:1.15;
-    font-weight:900;
-    letter-spacing:-.5px;
-    color:#24146d;
-}
-
-/* CATEGORY */
-
-.featured-brand-left .featured-brand-card p{
-    margin:0;
-    font-size:13px;
-    line-height:1.35;
-    color:#71678f;
-}
-
-/* CATEGORY PILL */
-
-.featured-brand-left .featured-brand-card .brand-meta p:first-of-type{
-    display:inline-flex;
-    align-items:center;
-
-    width:fit-content;
-    max-width:100%;
-
-    padding:6px 11px;
-    border-radius:999px;
-
-    background:#f0eaff;
-    color:#332078;
-
-    font-size:12px;
-    font-weight:800;
-}
-
-/* LOCATION */
-
-.featured-brand-left .featured-brand-card .brand-meta p:nth-of-type(2){
-    display:flex;
-    align-items:center;
-    gap:6px;
-
-    color:#70658f;
-    font-size:13px;
-    font-weight:600;
-}
-
-/* VISIT BRAND BUTTON */
-
-.featured-brand-left .featured-brand-card a{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-
-    width:fit-content;
-    margin:5px 0 0;
-    padding:10px 18px;
-
-    background:linear-gradient(
-        135deg,
-        #5825b9,
-        #21116d
-    );
-
-    color:#ffffff;
-    font-size:12px;
-    font-weight:900;
-
-    text-decoration:none;
-    border-radius:999px;
-
-    box-shadow:
-        0 5px 12px rgba(43,20,110,.20);
-}
-
-/* MOBILE */
-
-@media(max-width:500px){
-
-    .featured-brand-left .featured-brand-card{
-        grid-template-columns:70px minmax(0,1fr);
-        column-gap:8px;
-        row-gap:3px;
-    }
-
-    .featured-brand-left .featured-brand-card img{
-        width:70px;
-        height:70px;
-        padding:4px;
-        border-radius:14px;
-    }
-
-    .featured-brand-left .featured-brand-card h3{
-        font-size:15px;
-        line-height:1.15;
-        margin:0;
-    }
-
-    .featured-brand-left .featured-brand-card .brand-meta{
-        gap:4px;
-    }
-
-    .featured-brand-left .featured-brand-card .brand-meta p:first-of-type{
-        font-size:9px;
-        padding:4px 7px;
-    }
-
-    .featured-brand-left .featured-brand-card .brand-meta p:nth-of-type(2){
-        font-size:10px;
-    }
-
-    .featured-brand-left .featured-brand-card a{
-        margin-top:3px;
-        padding:7px 11px;
-        font-size:9px;
-    }
-
-    .featured-brands-eyebrow{
-        font-size:9px!important;
-        margin-bottom:7px!important;
-    }
-}
-.logo-track{animation-duration:var(--logo-duration,30s)}
-
-/* CATEGORY */
-
-section{
-margin-top:32px;
-position:relative;
-}
-
-.section-heading{
-display:flex;
-align-items:flex-end;
-justify-content:space-between;
-gap:10px;
-margin-bottom:13px;
-}
-
-.section-heading h2{
-font-size:clamp(24px,6vw,32px);
-}
-
-.section-heading small{
-font-size:11px;
-color:var(--mut);
-font-weight:800;
-}
-
-.category-track{
-display:flex;
-gap:13px;
-overflow-x:auto;
-scrollbar-width:none;
-padding:5px 2px 13px;
-}
-
-.category-track::-webkit-scrollbar{
-display:none;
-}
-
-.category{
-flex:none;
-width:72px;
-text-align:center;
-font-size:11px;
-font-weight:800;
-line-height:1.3;
-}
-
-.category-icon{
-width:60px;
-height:60px;
-border-radius:50%;
-background:white;
-border:2px solid transparent;
-display:grid;
-place-items:center;
-font-size:25px;
-margin:auto auto 7px;
-transition:.2s;
-}
-
-.category.active .category-icon{
-background:var(--ink);
-border-color:var(--sun);
-transform:scale(1.08) rotate(-5deg);
-color:white;
-}
-
-  /* AREAONE — PREMIUM COMPACT CATEGORY STRIP */
-
-#categorySection{
-    margin-top:18px !important;
-    margin-bottom:16px !important;
-}
-
-#categorySection .section-heading{
-    margin-bottom:10px !important;
-}
-
-#categorySection .section-heading h2{
-    font-size:21px !important;
-    letter-spacing:-0.6px;
-}
-
-#categoryTrack.category-track{
-    display:flex;
-    gap:9px !important;
-    overflow-x:auto;
-    padding:4px 2px 8px !important;
-    scrollbar-width:none;
-}
-
-#categoryTrack::-webkit-scrollbar{
-    display:none;
-}
-
-#categoryTrack .category{
-    flex:0 0 66px !important;
-    width:66px !important;
-    padding:5px 3px 7px !important;
-    border:0 !important;
-    border-radius:15px !important;
-    background:transparent !important;
-    font-size:10px !important;
-    font-weight:700 !important;
-    line-height:1.2 !important;
-    color:var(--ink) !important;
-    text-align:center;
-}
-
-#categoryTrack .category-icon{
-    width:46px !important;
-    height:46px !important;
-    margin:0 auto 5px !important;
-    border-radius:15px !important;
-    background:#ffffff !important;
-    border:1px solid rgba(27,20,100,.08) !important;
-    display:grid !important;
-    place-items:center !important;
-    font-size:21px !important;
-    transition:all .2s ease !important;
-}
-
-#categoryTrack .category.active{
-    background:#f5f2ff !important;
-}
-
-#categoryTrack .category.active .category-icon{
-    background:var(--ink) !important;
-    color:white !important;
-    border:2px solid var(--sun) !important;
-    transform:translateY(-2px) !important;
-    box-shadow:0 5px 12px rgba(27,20,100,.15) !important;
-}
-  
-
-
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">59 Mins <span>Sales Store</span></div>
+ <div class="tagline">DISCOVER · SAVE · SHOP SMART</div>
+
+ <div class="searchbox">
+  <input id="searchInput" type="search"
+   placeholder="Search TV, Fridge, Car, Furniture..."
+   autocomplete="off">
+  <span>⌕</span>
+  <div id="searchSuggestions" class="search-suggestions"></div>
+ </div>
+</header>
+
+<main>
+
+ <section class="banner-section" id="topBannerSection">
+  <div class="banner-wrap">
+   <div id="homeBannerTrack" class="banner-track"></div>
+   <button class="banner-arrow banner-prev" onclick="moveBanner(-1)" aria-label="Previous banner">‹</button>
+   <button class="banner-arrow banner-next" onclick="moveBanner(1)" aria-label="Next banner">›</button>
+  </div>
+  <div id="bannerDots" class="banner-dots"></div>
+ </section>
+
+ <section class="category-section">
+  <div class="category-heading">
+   <h2>Explore Categories</h2>
+  </div>
+  <div id="categoryGridOne" class="category-grid"></div>
+ </section>
+
+ <section class="promo-section" id="hotDealsSectionOne">
+  <div class="promo-heading"><h2>🔥 Hot Deals</h2></div>
+  <div class="hot-deal-grid">
+   <div id="hotDealOne" class="hot-deal-card" hidden></div>
+   <div id="hotDealTwo" class="hot-deal-card" hidden></div>
+  </div>
+ </section>
+
+ <section class="category-section" id="middleCategorySection">
+  <div class="category-heading"><h2>Explore More Categories</h2></div>
+  <div id="categoryGridTwo" class="category-grid"></div>
+ </section>
+
+ <section class="promo-section" id="hotDealsSectionTwo">
+  <div class="promo-heading"><h2>🔥 Hot Deals</h2></div>
+  <div class="hot-deal-grid">
+   <div id="hotDealThree" class="hot-deal-card" hidden></div>
+   <div id="hotDealFour" class="hot-deal-card" hidden></div>
+  </div>
+ </section>
+
+ <section class="category-section" id="lastCategorySection">
+  <div class="category-heading"><h2>Discover More Categories</h2></div>
+  <div id="categoryGridThree" class="category-grid"></div>
+ </section>
+
+ <section class="banner-section" id="bottomBannerSection">
+  <div class="bottom-banner-wrap">
+   <div id="bottomBannerTrack" class="bottom-banner-track"></div>
+   <button class="banner-arrow banner-prev" onclick="moveBottomBanner(-1)" aria-label="Previous banner">‹</button>
+   <button class="banner-arrow banner-next" onclick="moveBottomBanner(1)" aria-label="Next banner">›</button>
+  </div>
+  <div id="bottomBannerDots" class="bottom-banner-dots"></div>
+ </section>
+
+ <section class="feed-panel">
+  <div class="feed-heading">
+   <span>Latest Offers</span>
+   <small id="offerCount">Loading offers...</small>
+  </div>
+  <div id="offerGrid" class="offer-grid">
+   <div class="loading">Loading offers...</div>
+  </div>
+ </section>
+
+</main>
+
+<button class="floating-post" onclick="openPost()">
+  + POST OFFER
+</button>
+
+<!-- OFFER DETAILS -->
+<div class="modal" id="detailModal" onclick="backdropClose(event,'detailModal')">
+ <div class="modal-box">
+  <div class="modal-head">
+   <span>Offer Details</span>
+   <button class="close-btn" onclick="closeModal('detailModal')">×</button>
+  </div>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
+<!-- POST OFFER -->
+<div class="modal" id="postModal" onclick="backdropClose(event,'postModal')">
+ <div class="modal-box">
+  <div class="modal-head">
+   <span>Post Your Offer</span>
+   <button class="close-btn" onclick="closeModal('postModal')">×</button>
+  </div>
+
+  <form id="offerForm" class="form-body">
+   <div class="notice">Post your shop offer for free. Your offer will appear in the 59 Mins Sales Store.</div>
+
+   <div class="field">
+    <label>Shop / Business Name *</label>
+    <input id="shopName" required maxlength="100">
+   </div>
+
+   <div class="two-col">
+    <div class="field">
+     <label>Main Category *</label>
+     <select id="categorySelect" required>
+      <option value="">Loading categories...</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Subcategory *</label>
+     <select id="subcategorySelect" required disabled>
+      <option value="">Select category first</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Offer Title *</label>
+    <input id="offerTitle" required maxlength="150">
+   </div>
+
+   <div class="two-col">
+    <div class="field">
+     <label>Original Price (₹)</label>
+     <input id="originalPrice" type="number" min="0" step="0.01">
+    </div>
+    <div class="field">
+     <label>Offer Price (₹)</label>
+     <input id="offerPrice" type="number" min="0" step="0.01">
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Area *</label>
+    <input id="area" required maxlength="100">
+   </div>
+
+   <div class="two-col">
+    <div class="field">
+     <label>Phone Number *</label>
+     <input id="phone" required type="tel" maxlength="15">
+    </div>
+    <div class="field">
+     <label>WhatsApp Number</label>
+     <input id="whatsapp" type="tel" maxlength="15">
+    </div>
+   </div>
+
+   <div class="two-col">
+    <div class="field">
+     <label>Instagram URL</label>
+     <input id="instagram" type="url">
+    </div>
+    <div class="field">
+     <label>Website URL</label>
+     <input id="website" type="url">
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Offer Description</label>
+    <textarea id="description" maxlength="1000"></textarea>
+   </div>
+
+   <div class="field">
+    <label>Offer Valid Until *</label>
+    <input id="validUntil" type="date" required>
+   </div>
+
+   <div class="field">
+    <label>Offer Poster *</label>
+    <div class="image-editor">
+     <div class="preview-area">
+      <canvas id="imageCanvas" style="display:none"></canvas>
+      <span id="previewPlaceholder">Select your poster image</span>
+     </div>
+     <label class="file-label">
+      + Choose Poster Image
+      <input id="posterFile" type="file" accept="image/jpeg,image/png,image/webp">
+     </label>
+     <div class="editor-tools">
+      <button type="button" id="rotateLeft">↶ Rotate</button>
+      <button type="button" id="rotateRight">↷ Rotate</button>
+      <button type="button" id="flipH">↔ Flip H</button>
+      <button type="button" id="flipV">↕ Flip V</button>
+      <button type="button" id="resetImage">Reset</button>
+     </div>
+     <div id="imageStatus" class="image-status">Final upload maximum 500 KB.</div>
+    </div>
+   </div>
+
+   <button type="submit" id="submitOffer" class="submit-btn">PUBLISH OFFER</button>
+  </form>
+ </div>
+</div>
+
+<script>
 /* =========================================
-   THE ADS - 3D DIGITAL UNIVERSE LOADER
+   1. SUPABASE CONFIGURATION
 ========================================= */
 
-#theads-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse at 50% 48%, #30204f 0%, #151022 48%, #080710 100%);
-  color: #fff;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .65s ease, visibility .65s ease;
+const SUPABASE_URL = "https://rnqpknjsqusfcjvvwrhy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-nZYVR2zSuPZo9IL_PZV9g_VHRo5H9a";
+const STORAGE_BUCKET = "areaone-posters";
+const HOME_MEDIA_TABLE = "the_ads_home_media";
+const HOME_MEDIA_BUCKET = "areaone-homepage";
+const HOME_BUCKET = "areaone-homepage";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);const $ = id => document.getElementById(id);
+
+let categories = [];
+let subcategories = [];
+let currentOffers = [];
+let currentImage = null;
+let rotation = 0;
+let flipHorizontal = false;
+let flipVertical = false;
+let searchTimer = null;
+let currentSearchText = "";
+let homeBanners = [];
+let bottomBanners = [];
+let hotDeals = [];
+let activeBannerIndex = 0;
+let activeBottomBannerIndex = 0;
+let bannerTimer = null;
+let bottomBannerTimer = null;
+let offerRefreshTimer = null;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[char]));
 }
 
-#theads-loader.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+function cleanPhone(value) {
+  return String(value || "").replace(/\D/g,"");
 }
 
-#theads-loader *,
-#theads-loader *::before,
-#theads-loader *::after {
-  box-sizing: border-box;
-}
-
-.universe-wrap {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 500px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-/* BACKGROUND ATMOSPHERE */
-
-.universe-wrap::before {
-  content: "";
-  position: absolute;
-  width: 550px;
-  height: 550px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(151, 92, 255, .23),
-    rgba(100, 56, 190, .08) 45%,
-    transparent 72%
-  );
-  filter: blur(25px);
-  animation: universeAura 5s ease-in-out infinite alternate;
-}
-
-.universe-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    rgba(255,255,255,.8) .8px,
-    transparent .8px
-  );
-  background-size: 43px 43px;
-  opacity: .2;
-  mask-image: radial-gradient(ellipse, black, transparent 78%);
-  pointer-events: none;
-}
-
-@keyframes universeAura {
-  from { transform: scale(.8); opacity: .5; }
-  to { transform: scale(1.3); opacity: 1; }
-}
-
-/* TOP LABEL */
-
-.universe-top {
-  position: absolute;
-  top: 11%;
-  width: 100%;
-  z-index: 15;
-  text-align: center;
-  color: #bba7df;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 5px;
-  animation: universeFade 1.5s ease both;
-}
-
-/* MAIN SCENE */
-
-.universe-scene {
-  position: relative;
-  width: min(94vw, 480px);
-  height: 390px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1100px;
-  z-index: 2;
-}
-
-
-/* CENTRAL 3D MOBILE PHONE */
-
-.universe-phone {
-  position: relative;
-  z-index: 6;
-  width: 112px;
-  height: 190px;
-  padding: 7px;
-  border-radius: 23px;
-  background: linear-gradient(145deg, #f3eaff, #7963a7, #211833);
-  border: 2px solid rgba(255,255,255,.75);
-  box-shadow:
-    0 0 20px rgba(179,126,255,.8),
-    0 0 55px rgba(145,84,255,.6),
-    inset 0 0 12px rgba(255,255,255,.5);
-  animation: phoneFloat 3s ease-in-out infinite;
-}
-
-.universe-phone::before {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 35px;
-  height: 5px;
-  border-radius: 10px;
-  background: #211833;
-  z-index: 3;
-}
-
-.universe-phone-screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 16px;
-  background: linear-gradient(160deg, #211536, #100b20);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.universe-screen-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, rgba(178,126,255,.55), transparent 70%);
-  animation: screenGlow 2s ease-in-out infinite alternate;
-}
-
-.universe-screen-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-}
-
-.universe-screen-content strong {
-  display: block;
-  font-size: 16px;
-  letter-spacing: 2px;
-  color: #fff;
-}
-
-.universe-screen-content span {
-  display: block;
-  margin-top: 8px;
-  font-size: 7px;
-  letter-spacing: 1px;
-  color: #d5c2f2;
-}
-
-.universe-screen-line {
-  width: 35px;
-  height: 2px;
-  margin: 12px auto 0;
-  background: #e7bc80;
-  box-shadow: 0 0 10px #e7bc80;
-}
-
-/* FLYING ADVERTISEMENT POSTER */
-
-.universe-fly-poster {
-  position: absolute;
-  z-index: 8;
-  top: 50%;
-  left: 50%;
-  width: 62px;
-  height: 88px;
-  margin-left: -31px;
-  margin-top: -44px;
-  padding: 8px 4px;
-  border-radius: 6px;
-  border: 1px solid #ffe0a4;
-  background: linear-gradient(145deg, #f7d69b, #a56cff);
-  color: #241438;
-  text-align: center;
-  box-shadow: 0 0 22px rgba(255,190,108,.8);
-  opacity: 0;
-  animation: posterEnterPhone 3.8s ease-in-out infinite;
-}
-
-.universe-fly-poster strong {
-  display: block;
-  margin-top: 13px;
-  font-size: 11px;
-  line-height: 1.2;
-  font-weight: 1000;
-}
-
-.universe-fly-poster span {
-  display: block;
-  margin-top: 7px;
-  font-size: 6px;
-  font-weight: 900;
-}
-
-/* PHONE AND POSTER ANIMATIONS */
-
-@keyframes phoneFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
+function validURL(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(value);
+    return ["http:","https:"].includes(url.protocol)
+      ? url.href
+      : "";
+  } catch {
+    return "";
   }
 }
 
-@keyframes screenGlow {
-  from { opacity: .4; }
-  to { opacity: 1; }
+function showMessage(message) {
+  alert(message);
 }
 
-@keyframes posterEnterPhone {
-  0%, 15% {
-    opacity: 0;
-    transform: translate(-125px, 18px) scale(.85) rotate(-15deg);
-  }
-  25% {
-    opacity: 1;
-  }
-  65% {
-    opacity: 1;
-    transform: translate(-35px, 0) scale(.75) rotate(5deg);
-  }
-  82%, 100% {
-    opacity: 0;
-    transform: translate(0, 0) scale(.08) rotate(0deg);
+function openPost() {
+  $("postModal").classList.add("show");
+  document.body.classList.add("post-modal-open");
+}
+function closeModal(id) {
+  $(id).classList.remove("show");
+
+  if(id === "postModal") {
+    document.body.classList.remove("post-modal-open");
   }
 }
 
-/* MOBILE */
-
-@media (max-width: 480px) {
-  .universe-phone {
-    width: 100px;
-    height: 170px;
+function backdropClose(event,id) {
+  if (event.target.id === id) {
+    closeModal(id);
   }
 }
 
+/* =========================================
+   2. LOAD MAIN CATEGORIES
+========================================= */
 
-/* LOGO */
+async function loadCategories() {
+  const select = $("categorySelect");
 
-.universe-brand {
-  position: absolute;
-  top: 11%;
-  z-index: 15;
-  text-align: center;
-  font-size: clamp(34px, 8vw, 54px);
-  font-weight: 1000;
-  letter-spacing: 5px;
-  color: #fff;
-  text-shadow: 0 0 22px rgba(255,255,255,.25);
-  animation: universeBrandReveal 1.5s ease both;
-}
+  select.innerHTML =
+    '<option value="">Loading categories...</option>';
 
-.universe-brand span {
-  color: #c6a2ff;
-  text-shadow: 0 0 24px rgba(174,125,255,.85);
-}
+  const {data,error} = await db
+    .from("ads_categories")
+.select("id,name,slug,icon,display_order,image_url")
+    .eq("is_active",true)
+    .order("display_order",{ascending:true});
 
-.universe-brand-sub {
-  position: absolute;
-  top: calc(11% + 62px);
-  z-index: 15;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  color: #b9a6d9;
-  animation: universeFade 2s ease both;
-}
-
-@keyframes universeBrandReveal {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(.85);
-    filter: blur(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-/* BOTTOM CAPTION */
-
-.universe-caption {
-  position: absolute;
-  bottom: 15%;
-  z-index: 15;
-  width: 90%;
-  text-align: center;
-  animation: universeFade 2s ease both;
-}
-
-.universe-caption strong {
-  display: block;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: #f4e8ff;
-}
-
-.universe-caption span {
-  display: block;
-  margin-top: 10px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #b8a7d1;
-}
-
-@keyframes universeFade {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* LOADING BAR */
-
-.universe-progress {
-  position: absolute;
-  bottom: 8%;
-  width: min(60%, 250px);
-  height: 3px;
-  border-radius: 20px;
-  background: rgba(255,255,255,.15);
-  overflow: hidden;
-  z-index: 15;
-}
-
-.universe-progress span {
-  display: block;
-  height: 100%;
-  width: 35%;
-  border-radius: 20px;
-  background: linear-gradient(
-    90deg,
-    #a56cff,
-    #ffe0a0,
-    #a56cff
-  );
-  box-shadow: 0 0 12px #bd91ff;
-  animation: universeLoading 1.5s ease-in-out infinite;
-}
-
-@keyframes universeLoading {
-  from { transform: translateX(-120%); }
-  to { transform: translateX(350%); }
-}
-
-/* MOBILE */
-
-@media (max-width: 480px) {
-  .universe-top {
-    top: 10%;
-    font-size: 8px;
-    letter-spacing: 3px;
+  if (error) {
+    console.error("Category loading error:",error);
+    select.innerHTML =
+      '<option value="">Unable to load categories</option>';
+    return;
   }
 
-  .universe-brand {
-    top: 15%;
-    font-size: 38px;
-  }
-
-  .universe-brand-sub {
-    top: calc(15% + 50px);
-    font-size: 8px;
-    letter-spacing: 3px;
-  }
-
-  .universe-scene {
-    height: 330px;
-    transform: scale(.88);
-  }
-
-  .universe-sphere {
-    width: 135px;
-    height: 135px;
-  }
-
-  .universe-ring {
-    width: 260px;
-    height: 100px;
-  }
-
-  .universe-ring-two {
-    width: 290px;
-    height: 120px;
-  }
-
-  .universe-panel {
-    width: 64px;
-    height: 82px;
-  }
-
-  .universe-panel-one,
-  .universe-panel-three {
-    left: 2%;
-  }
-
-  .universe-panel-two,
-  .universe-panel-four {
-    right: 2%;
-  }
-
-  .universe-caption {
-    bottom: 15%;
-  }
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-  #theads-loader *,
-  #theads-loader *::before,
-  #theads-loader *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
-
-</style>
-
-<section class="hero" id="hero" aria-label="Featured promotions"></section>
-  
-
-
-<!-- THE ADS - 3D DIGITAL UNIVERSE LOADER -->
-
-<div id="theads-loader">
-
-  <div class="universe-wrap">
-
-    <!-- TOP LABEL -->
-    <div class="universe-top">
-      ENTER THE WORLD OF ADVERTISING
-    </div>
-
-    <!-- BRAND -->
-    <div class="universe-brand">
-      THE <span>ADS</span>
-    </div>
-
-    <div class="universe-brand-sub">
-      THE ADVERTISEMENT SYSTEM
-    </div>
-
-    <!-- MAIN 3D SCENE -->
-    <div class="universe-scene">
-
-   <!-- CENTRAL MOBILE PHONE -->
-<div class="universe-phone">
-  <div class="universe-phone-screen">
-
-    <div class="universe-screen-glow"></div>
-
-    <div class="universe-screen-content">
-      <strong>THE ADS</strong>
-      <span>YOUR BRAND HERE</span>
-      <div class="universe-screen-line"></div>
-    </div>
-
-  </div>
-</div>
-
-<!-- FLYING ADVERTISEMENT POSTER -->
-<div class="universe-fly-poster">
-  <strong>POST<br>YOUR ADS</strong>
-  <span>POST YOUR OFFERS</span>
-</div>
-
-    </div>
-
-    <!-- BOTTOM CAPTION -->
-    <div class="universe-caption">
-      <strong>EVERYTHING STARTS WITH VISIBILITY</strong>
-      <span>CONNECTING BRANDS • PEOPLE • OPPORTUNITIES</span>
-    </div>
-
-    <!-- LOADING PROGRESS -->
-    <div class="universe-progress">
-      <span></span>
-    </div>
-
-  </div>
-
-</div>
-
-<!-- END THE ADS UNIVERSE LOADER -->
-
-
-<!-- VIDEO PROMOTION -->
-
-<div class="wrap">
-
-<div class="video-section">
-
-<div class="video-card" id="videoCard">
-
-<span class="tagslot">
-ADMIN SLOT · VIDEO PROMOTION
-</span>
-
-<div class="video-text featured-brands-left">
-  <p class="featured-brands-eyebrow">FEATURED BRANDS</p>
-  <div id="featuredBrandSection" class="featured-brand-section featured-brand-left">
-    <div class="featured-brand-track" id="featuredBrandTrack"></div>
-  </div>
-</div>
-
-<div class="video-area" id="videoArea">
-
-<div class="video-placeholder">
-
-<div class="play-button">▶</div>
-
-<p style="margin-top:8px;font-weight:800;font-size:11px">
-AREAONE VIDEO
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- SCROLLING TEXT -->
-
-<div class="ticker-wrap">
-
-<span class="tagslot">
-ADMIN SLOT · SCROLLING TEXT
-</span>
-
-<div class="ticker-track" id="tickerTrack">
-
-<span>
-📢 Promote your business on AREAONE · Discover local offers · Advertise your brand ·
-</span>
-
-<span>
-📢 Promote your business on AREAONE · Discover local offers · Advertise your brand ·
-</span>
-
-</div>
-
-</div>
-
-<!-- BANNERS -->
-
-
-
-<div class="banner-track" id="bannerTrack">
-
-<div class="banner">
-
-<div class="banner-text">
-YOUR BANNER HERE
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- LOGOS -->
-
-<section class="logo-section">
-
-<span class="tagslot">
-ADMIN SLOT · BRAND LOGOS
-</span>
-
-<div class="section-mini-title">
-Popular Brand Logos
-</div>
-
-<div class="logo-track-wrap">
-
-<div class="logo-track" id="logoTrack">
-
-<div class="logo-item">AREAONE</div>
-<div class="logo-item">YOUR BRAND</div>
-<div class="logo-item">LOCAL SHOP</div>
-<div class="logo-item">BUSINESS</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- Featured Brands now live inside the left side of the existing video card. -->
-
-  <!-- FEATURED WEBSITES -->
-
-<section class="featured-websites-section" id="featuredWebsitesSection">
-
-  <div class="section-mini-title">
-    Website Links
-  </div>
-
-  <div class="featured-websites-track" id="featuredWebsitesTrack">
-  </div>
-
-</section>
-
-<!-- END FEATURED WEBSITES -->
-  
-<!-- CATEGORY -->
-
-<section id="categorySection">
-
-<div class="section-heading" style="justify-content:center; text-align:center;">
-
-<h2>Explore <span style="color: #FFB000;">Categories</span></h2>
-
-</div>
-
-<div class="category-track" id="categoryTrack">
-
-</div>
-
-</section>
-
-</div>
-<style>
-
-/* OFFER FILTER */
-
-.offer-types{
-display:flex;
-gap:8px;
-overflow-x:auto;
-scrollbar-width:none;
-padding:5px 2px 14px;
-}
-
-.offer-types::-webkit-scrollbar{
-display:none;
-}
-
-.offer-chip{
-flex:none;
-padding:9px 14px;
-border-radius:12px;
-background:white;
-border:1.5px solid var(--line);
-font-size:12px;
-font-weight:800;
-}
-
-.offer-chip.active{
-background:var(--ink);
-color:white;
-border-color:var(--ink);
-}
-
-.offer-chip.special{
-background:#FFF4D6;
-border-color:var(--sun);
-}
-
-/* POSTER GRID + FLIP CARDS */
-.poster-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:17px 13px;
-padding-top:8px;
-}
-.poster-flip-wrap{
-position:relative;
-aspect-ratio:3/4;
-perspective:1000px;
-min-width:0;
-}
-.poster-flip-wrap:nth-child(odd){--rotation:-1deg;}
-.poster-flip-wrap:nth-child(even){--rotation:1deg;}
-.poster-flip-inner{
-position:absolute;inset:0;
-width:100%;height:100%;
-transform-style:preserve-3d;
-transition:transform .65s cubic-bezier(.2,.75,.2,1);
-}
-.poster-flip-wrap.flipped .poster-flip-inner{transform:rotateY(180deg);}
-.poster-face{
-position:absolute;inset:0;
-border-radius:8px;
-overflow:hidden;
-border:3px solid white;
-box-shadow:0 5px 15px rgba(27,20,100,.12);
-backface-visibility:hidden;
--webkit-backface-visibility:hidden;
-}
-.poster-front{background:#fff;transform:rotate(var(--rotation,0deg));}
-.poster-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-.poster-back{
-transform:rotateY(180deg);
-background:linear-gradient(145deg,#fff,#f0eef9);
-color:var(--ink);
-padding:13px 11px;
-display:flex;flex-direction:column;gap:8px;
-}
-.poster-back-title{font-family:'Bricolage Grotesque';font-size:clamp(16px,4.4vw,22px);font-weight:900;line-height:1.05;overflow-wrap:anywhere;}
-.poster-back-offer{font-size:12px;font-weight:800;color:var(--pink);overflow-wrap:anywhere;}
-.poster-detail{font-size:11px;font-weight:700;line-height:1.35;display:flex;gap:6px;align-items:flex-start;overflow-wrap:anywhere;}
-.poster-detail span{min-width:0;overflow-wrap:anywhere;}
-.poster-back-actions{margin-top:auto;display:flex;flex-direction:column;gap:6px;}
-.poster-action{display:block;text-align:center;text-decoration:none;border-radius:7px;padding:8px 6px;background:var(--ink);color:white;font-size:11px;font-weight:900;}
-.poster-action.whatsapp{background:#16854e;}
-.poster-flip-hint{position:absolute;z-index:3;right:7px;bottom:7px;background:#000b;color:#fff;padding:5px 7px;border-radius:6px;font-size:9px;font-weight:900;}
-.poster-new{position:absolute;z-index:3;right:8px;top:8px;background:var(--pink);color:white;font-size:9px;font-weight:900;padding:5px 7px;border-radius:6px;}
-.poster-card{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink);background:linear-gradient(145deg,#e5195e,#1b1464);}
-.poster-placeholder{font-family:'Bricolage Grotesque';font-weight:900;font-size:clamp(18px,5vw,28px);line-height:1;text-align:center;padding:12px;color:white;overflow-wrap:anywhere;}
-.empty-state{
-grid-column:1/-1;
-text-align:center;
-padding:35px 15px;
-background:white;
-border-radius:16px;
-color:var(--mut);
-font-size:13px;
-font-weight:700;
-}
-
-/* THE ADS - BANNER PREMIUM KNOW MORE BUTTON */
-
-.banner .poster-action {
-  position: absolute;
-  left: auto;
-  right: 15px;
-  bottom: 8px;
-  z-index: 10;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 10px 22px;
-  min-height: 46px;
-
-  background: linear-gradient(
-    145deg,
-    #7139E8,
-    #4315A8 65%,
-    #291078
-  );
-
-  color: #ffffff;
-  border: 1px solid rgba(255,255,255,.45);
-  border-radius: 50px;
-
-  font-family: Manrope, sans-serif;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: .4px;
-
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-
-  box-shadow:
-    0 4px 0 #211064,
-    0 7px 14px rgba(27,15,85,.30),
-    inset 0 1px 2px rgba(255,255,255,.30);
-
-  transition:
-    transform .18s ease,
-    box-shadow .18s ease,
-    filter .18s ease;
-}
-
-/* HOVER */
-
-.banner .poster-action:hover {
-  filter: brightness(1.12);
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 6px 0 #211064,
-    0 10px 18px rgba(27,15,85,.32);
-}
-
-/* PRESS */
-
-.banner .poster-action:active {
-  transform: translateY(3px);
-
-  box-shadow:
-    0 1px 0 #211064,
-
-    0 3px 7px rgba(27,15,85,.25);
-}
-
-/* OFFER AREA */
-
-.offer-section{
-margin-top:18px;
-}
-
-.offer-section-header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:10px;
-}
-
-.offer-section-header h2{
-font-size:29px;
-}
-
-.offer-count{
-font-size:11px;
-font-weight:800;
-color:var(--mut);
-}
-
-.ad-section{
-margin-top:35px;
-}
-
-.ad-section-header{
-display:flex;
-align-items:flex-end;
-justify-content:space-between;
-margin-bottom:12px;
-}
-
-.ad-section-header h2{
-font-size:29px;
-}
-
-.ad-section-header small{
-font-size:11px;
-color:var(--mut);
-font-weight:800;
-}
-
-/* PUBLIC / BUSINESS PANEL */
-
-.promo-panels{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-top:35px;
-}
-
-.promo-panel{
-padding:17px;
-border-radius:19px;
-background:#fff;
-border:2px solid var(--ink);
-box-shadow:4px 4px 0 var(--ink);
-}
-
-.promo-panel:nth-child(2){
-background:#FFF4D6;
-}
-
-.promo-panel small{
-font-weight:900;
-font-size:10px;
-}
-
-.promo-panel h2{
-font-size:25px;
-margin:8px 0;
-}
-
-.promo-panel p{
-font-size:12px;
-line-height:1.5;
-color:var(--mut);
-margin-bottom:12px;
-}
-
-.panel-button{
-background:var(--ink);
-color:white;
-font-size:12px;
-font-weight:900;
-padding:10px 12px;
-border-radius:10px;
-}
-
-.promo-panel:nth-child(2) .panel-button{
-background:var(--pink);
-}
-
-/* FOOTER */
-
-footer{
-margin-top:35px;
-background:var(--ink);
-color:white;
-padding:27px 0 110px;
-}
-
-.footer-brand{
-font-size:25px;
-font-weight:900;
-font-family:'Bricolage Grotesque';
-}
-
-.footer-brand b{
-color:var(--sun);
-}
-
-footer p{
-font-size:12px;
-line-height:1.6;
-color:#d5d0ef;
-margin-top:8px;
-}
-
-.footer-links{
-display:flex;
-gap:20px;
-flex-wrap:wrap;
-margin-top:15px;
-font-size:12px;
-font-weight:800;
-}
-
-  /* AREAONE PREMIUM CENTER OFFERS HEADER */
-
-.offer-section-header{
-    position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:100%;
-    margin:18px 0 22px;
-}
-
-.offers-heading{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    gap:0;
-    margin:0;
-    padding:12px 36px;
-    background:#25156E;
-    border-radius:50px;
-    min-width:190px;
-    box-shadow:0 5px 12px rgba(37,21,110,.18);
-}
-
-.offers-tag{
-    position:absolute;
-    left:-12px;
-    top:50%;
-    transform:translateY(-50%);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:55px;
-    height:55px;
-    background:#FFB000;
-    border:4px solid #ffffff;
-    border-radius:50%;
-    font-size:27px;
-    z-index:2;
-    box-shadow:0 4px 10px rgba(0,0,0,.12);
-}
-
-.offers-divider{
-    display:none;
-}
-
-.offers-title-text{
-    font-size:28px;
-    font-weight:900;
-    color:#ffffff;
-    position:relative;
-    display:inline-block;
-    margin-left:15px;
-}
-
-.offers-title-text::before{
-    display:none;
-}
-
-.offers-title-text::after{
-    content:"";
-    position:absolute;
-    left:10%;
-    bottom:-7px;
-    width:80%;
-    height:4px;
-    background:#FFB000;
-    border-radius:20px;
-}
-
-/* DECORATIVE SIDE LINES */
-
-.offer-section-header::before,
-.offer-section-header::after{
-    content:"";
-    position:absolute;
-    top:50%;
-    width:22%;
-    height:2px;
-    background:#25156E;
-    opacity:.25;
-}
-
-.offer-section-header::before{
-    left:0;
-}
-
-.offer-section-header::after{
-    right:0;
-}
-
-/* OFFER COUNT */
-
-.offer-count{
-    position:absolute;
-    right:0;
-    padding:9px 14px;
-    background:#ffffff;
-    color:#25156E;
-    border:1px solid #e6e1f4;
-    border-radius:30px;
-    font-size:12px;
-    font-weight:800;
-    box-shadow:0 3px 8px rgba(37,21,110,.08);
-}
-
-/* MOBILE */
-
-@media(max-width:500px){
-
-    .offer-section-header{
-        margin:15px 0 20px;
-    }
-
-    .offers-heading{
-        min-width:155px;
-        padding:10px 25px;
-    }
-
-    .offers-tag{
-        width:45px;
-        height:45px;
-        font-size:23px;
-        left:-9px;
-    }
-
-    .offers-title-text{
-        font-size:23px;
-        margin-left:12px;
-    }
-
-    .offer-section-header::before,
-    .offer-section-header::after{
-        width:12%;
-    }
-
-    .offer-count{
-        font-size:10px;
-        padding:6px 8px;
-    }
-}
-  /* =====================================
-   AREAONE PREMIUM ADVERTISEMENT HEADER
-===================================== */
-
-.ad-section-header{
-    position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:100%;
-    margin:18px 0 22px;
-}
-
-/* CENTER TITLE CAPSULE */
-.ad-premium-title{
-    position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:260px;
-    max-width:80%;
-    min-height:62px;
-    margin:0;
-    padding:10px 25px 10px 42px;
-    background:#25156E;
-    color:#ffffff;
-    border-radius:50px;
-    font-size:25px;
-    font-weight:900;
-    box-shadow:0 5px 12px rgba(37,21,110,.18);
-    box-sizing:border-box;
-}
-
-/* MEGAPHONE CIRCLE */
-.ad-megaphone-badge{
-    position:absolute;
-    left:-12px;
-    top:50%;
-    transform:translateY(-50%);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:55px;
-    height:55px;
-    background:#FFB000;
-    border:4px solid #ffffff;
-    border-radius:50%;
-    z-index:2;
-    box-shadow:0 4px 10px rgba(0,0,0,.12);
-    box-sizing:border-box;
-}
-
-/* MEGAPHONE SVG */
-.ad-megaphone-icon{
-    width:32px;
-    height:32px;
-    display:block;
-}
-
-/* TITLE TEXT */
-.ad-title-word{
-    position:relative;
-    display:inline-block;
-    white-space:nowrap;
-    padding-bottom:7px;
-}
-
-/* YELLOW UNDERLINE */
-.ad-title-word::after{
-    content:"";
-    position:absolute;
-    left:10%;
-    bottom:0;
-    width:80%;
-    height:4px;
-    background:#FFB000;
-    border-radius:20px;
-}
-
-/* SIDE DECORATIVE LINES */
-.ad-section-header::before,
-.ad-section-header::after{
-    content:"";
-    position:absolute;
-    top:50%;
-    width:22%;
-    height:2px;
-    background:#25156E;
-    opacity:.25;
-    border-radius:10px;
-}
-
-.ad-section-header::before{
-    left:0;
-}
-
-.ad-section-header::after{
-    right:0;
-}
-
-/* =====================================
-   ADVERTISEMENT HEADER - MOBILE FIX
-===================================== */
-
-@media(max-width:500px){
-
-    .ad-section-header{
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        width:100%;
-        margin:14px 0 18px;
-        min-height:48px;
-        overflow:visible;
-    }
-
-    .ad-premium-title{
-        width:220px;
-        max-width:85%;
-        min-height:48px;
-        height:48px;
-
-        display:flex;
-        align-items:center;
-        justify-content:center;
-
-        padding:7px 12px 7px 34px;
-
-        font-size:17px;
-        line-height:1;
-        white-space:nowrap;
-
-        background:#25156E;
-        border-radius:50px;
-
-        box-sizing:border-box;
-        overflow:visible;
-    }
-
-    /* ICON BADGE */
-    .ad-megaphone-badge{
-        position:absolute;
-        left:-7px;
-        top:50%;
-        transform:translateY(-50%);
-
-        width:40px;
-        height:40px;
-
-        display:flex;
-        align-items:center;
-        justify-content:center;
-
-        border:3px solid #ffffff;
-        border-radius:50%;
-        background:#FFB000;
-
-        box-sizing:border-box;
-        z-index:5;
-    }
-
-    /* ICON */
-    .ad-megaphone-icon{
-        width:24px;
-        height:24px;
-        display:block;
-    }
-
-    /* TEXT */
-    .ad-title-word{
-        font-size:17px;
-        font-weight:900;
-        white-space:nowrap;
-        display:inline-block;
-        position:relative;
-        padding-bottom:5px;
-    }
-
-    /* UNDERLINE */
-    .ad-title-word::after{
-        width:85%;
-        left:7.5%;
-        bottom:0;
-        height:3px;
-        background:#FFB000;
-        border-radius:10px;
-    }
-
-    /* SIDE LINES */
-    .ad-section-header::before,
-    .ad-section-header::after{
-        width:8%;
-        height:2px;
-        top:50%;
-    }
-
-}
-  /* ==================================
-   MOBILE COMPACT OFFERS + ADS HEADER
-================================== */
-
-@media(max-width:500px){
-
-    /* OFFERS HEADER */
-    .offer-section-header{
-        margin:12px 0 16px;
-        min-height:45px;
-    }
-
-    .offers-heading{
-        min-width:unset;
-        width:155px;
-        height:46px;
-        padding:7px 20px 7px 34px;
-        border-radius:40px;
-    }
-
-    .offers-tag{
-        width:38px;
-        height:38px;
-        left:-7px;
-        font-size:19px;
-        border-width:3px;
-    }
-
-    .offers-title-text{
-        font-size:19px;
-        margin-left:7px;
-    }
-
-    .offers-title-text::after{
-        bottom:-4px;
-        height:3px;
-    }
-
-    .offer-count{
-        font-size:9px;
-        padding:5px 7px;
-        right:0;
-    }
-
-    .offer-section-header::before,
-    .offer-section-header::after{
-        width:8%;
-        height:1.5px;
-    }
-
-
-    /* ADVERTISEMENT HEADER */
-    .ad-section-header{
-        margin:12px 0 16px;
-        min-height:45px;
-    }
-
-    .ad-premium-title{
-        width:190px;
-        max-width:72%;
-        min-height:46px;
-        height:46px;
-        padding:7px 12px 7px 32px;
-        font-size:18px;
-        border-radius:40px;
-    }
-
-    .ad-megaphone-badge{
-        width:38px;
-        height:38px;
-        left:-7px;
-        border-width:3px;
-    }
-
-    .ad-megaphone-icon{
-        width:23px;
-        height:23px;
-    }
-
-    .ad-title-word{
-        padding-bottom:4px;
-    }
-
-    .ad-title-word::after{
-        height:3px;
-        bottom:0;
-    }
-
-    .ad-section-header::before,
-    .ad-section-header::after{
-        width:8%;
-        height:1.5px;
-    }
-
-}
-
-
-/* THE ADS - PREMIUM KNOW MORE BUTTON */
-
-.hero-know-more {
-  position: absolute;
-  right: 20px;
-  bottom: 60px;
-  z-index: 6;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-
-  min-height: 46px;
-  padding: 10px 22px;
-
-  background: linear-gradient(
-    145deg,
-    #7139E8,
-    #4315A8 65%,
-    #291078
-  );
-
-  color: #ffffff;
-
-  border: 1px solid rgba(255,255,255,.45);
-  border-radius: 50px;
-
-  font-family: Manrope, sans-serif;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: .4px;
-
-  text-decoration: none;
-  white-space: nowrap;
-
-  box-shadow:
-    0 4px 0 #211064,
-    0 7px 14px rgba(27,15,85,.30),
-    inset 0 1px 2px rgba(255,255,255,.30);
-
-  cursor: pointer;
-
-  transition:
-    transform .18s ease,
-    box-shadow .18s ease,
-    filter .18s ease;
-}
-
-/* HOVER EFFECT */
-
-.hero-know-more:hover {
-  filter: brightness(1.12);
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 6px 0 #211064,
-    0 10px 18px rgba(27,15,85,.32);
-}
-
-/* CLICK / PRESS EFFECT */
-
-.hero-know-more:active {
-  transform: translateY(3px);
-
-  box-shadow:
-    0 1px 0 #211064,
-    0 3px 7px rgba(27,15,85,.25);
-}
-
-/* KEYBOARD FOCUS */
-
-.hero-know-more:focus-visible {
-  outline: 3px solid #FFB400;
-  outline-offset: 3px;
-}
-
-</style>
-
-<!-- OFFERS -->
-
-<section class="offer-section" id="offers">
-
-<div class="offer-section-header">
-
-  <h2 class="offers-heading">
-    <span class="offers-tag">🏷️</span>
-    <span class="offers-title-text">Offers</span>
-  </h2>
-
-<span class="offer-count" id="offerCount">
-0 Offers
-</span>
-
-</div>
-
-<div class="offer-types" id="offerTypes">
-
-</div>
-
-<div class="poster-grid" id="offerGrid">
-
-<div class="empty-state">
-Offers will appear here.
-</div>
-
-</div>
-
-</section>
-
-<!-- ADVERTISEMENTS -->
-
-<!-- ADVERTISEMENTS -->
-
-<section class="ad-section" id="advertisements">
-
-    <!-- PREMIUM CENTER HEADER -->
-    <div class="ad-section-header">
-
-        <h2 class="ad-premium-title">
-
-            <span class="ad-megaphone-badge">
-
-                <svg class="ad-megaphone-icon"
-                     viewBox="0 0 64 64"
-                     aria-hidden="true">
-
-                    <path d="M8 24 L39 12 L39 46 L8 34 Z"
-                          fill="#FFD98A"
-                          stroke="#F59A32"
-                          stroke-width="2.5"
-                          stroke-linejoin="round"/>
-
-                    <rect x="5" y="23" width="13" height="13"
-                          rx="4"
-                          fill="#FFB000"/>
-
-                    <path d="M18 34 L25 52"
-                          stroke="#25156E"
-                          stroke-width="5"
-                          stroke-linecap="round"/>
-
-                    <path d="M44 20 L52 14"
-                          stroke="#FFB000"
-                          stroke-width="5"
-                          stroke-linecap="round"/>
-
-                    <path d="M46 30 L58 30"
-                          stroke="#FFB000"
-                          stroke-width="5"
-                          stroke-linecap="round"/>
-
-                    <path d="M44 40 L52 46"
-                          stroke="#FFB000"
-                          stroke-width="5"
-                          stroke-linecap="round"/>
-
-                </svg>
-
-            </span>
-
-            <span class="ad-title-word">
-                Advertisements
-            </span>
-
-        </h2>
-
-    </div>
-
-    <!-- ADVERTISEMENT POSTERS -->
-    <div class="poster-grid" id="adGrid">
-
-        <div class="empty-state">
-            Advertisements will appear here.
-        </div>
-
-    </div>
-
-</section>
-
-</div>
-
-
-</section>
-
-
-
-
-</footer>
-  <style>
-
-/* FLOATING UPLOAD */
-
-.floating-dock{
-position:fixed;
-left:0;
-right:0;
-bottom:0;
-z-index:30;
-display:flex;
-justify-content:center;
-padding:14px 12px calc(16px + env(safe-area-inset-bottom));
-pointer-events:none;
-}
-
-.upload-button{
-pointer-events:auto;
-background:var(--sun);
-color:var(--ink);
-font-weight:900;
-font-size:13px;
-padding:12px 19px;
-border-radius:24px;
-display:flex;
-align-items:center;
-justify-content:center;
-gap:7px;
-width:fit-content;
-max-width:90%;
-box-shadow:
-0 4px 0 #b57f00,
-0 10px 20px rgba(27,20,100,.22);
-animation:floatButton 2.5s ease-in-out infinite;
-}
-
-.upload-button:active{
-animation:none;
-transform:translateY(5px);
-box-shadow:0 1px 0 #b57f00;
-}
-
-@keyframes floatButton{
-50%{transform:translateY(-5px)}
-}
-
-/* MODAL */
-
-.overlay{
-position:fixed;
-inset:0;
-background:rgba(27,20,100,.6);
-z-index:40;
-display:none;
-}
-
-.overlay.active{
-display:block;
-}
-
-.bottom-sheet{
-position:fixed;
-left:0;
-right:0;
-bottom:0;
-z-index:41;
-background:white;
-border-radius:26px 26px 0 0;
-max-width:600px;
-margin:auto;
-padding:20px 18px calc(25px + env(safe-area-inset-bottom));
-max-height:90vh;
-overflow-y:auto;
-transform:translateY(105%);
-transition:transform .35s cubic-bezier(.2,.9,.3,1);
-}
-
-.bottom-sheet.active{
-transform:translateY(0);
-}
-
-.sheet-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:16px;
-}
-
-.sheet-header h3{
-font-size:23px;
-}
-
-.close-button{
-width:38px;
-height:38px;
-border-radius:50%;
-background:var(--paper);
-font-size:20px;
-}
-
-.upload-option{
-display:flex;
-align-items:center;
-gap:13px;
-width:100%;
-text-align:left;
-padding:15px;
-border:2px solid var(--ink);
-border-radius:17px;
-margin-bottom:12px;
-background:white;
-box-shadow:4px 4px 0 var(--ink);
-}
-
-.upload-option:active{
-transform:translate(3px,3px);
-box-shadow:1px 1px 0 var(--ink);
-}
-
-.option-icon{
-width:47px;
-height:47px;
-border-radius:14px;
-display:grid;
-place-items:center;
-font-size:24px;
-flex:none;
-}
-
-.upload-option strong{
-display:block;
-font-size:16px;
-}
-
-.upload-option small{
-display:block;
-font-size:12px;
-color:var(--mut);
-margin-top:4px;
-}
-
-.form-label{
-display:block;
-font-size:12px;
-font-weight:900;
-margin:9px 0 5px;
-}
-
-.form-input,
-.form-select,
-.form-textarea{
-width:100%;
-padding:12px;
-border:1.5px solid var(--line);
-border-radius:12px;
-background:white;
-margin-bottom:12px;
-outline:none;
-}
-
-.form-input:focus,
-.form-select:focus,
-.form-textarea:focus{
-border-color:var(--pink);
-}
-
-.form-textarea{
-min-height:75px;
-resize:vertical;
-}
-
-.upload-drop{
-display:grid;
-place-items:center;
-gap:7px;
-border:2px dashed var(--ink);
-border-radius:16px;
-padding:20px;
-text-align:center;
-font-size:13px;
-font-weight:800;
-cursor:pointer;
-margin-bottom:10px;
-overflow:hidden;
-}
-
-.upload-drop img{
-max-height:180px;
-border-radius:10px;
-}
-
-.submit-button{
-width:100%;
-background:var(--ink);
-color:white;
-font-weight:900;
-padding:15px;
-border-radius:14px;
-box-shadow:0 4px 0 #0a0640;
-}
-
-.submit-button:active{
-transform:translateY(3px);
-box-shadow:0 1px 0 #0a0640;
-}
-
-.form-error{
-color:var(--pink);
-font-size:12px;
-font-weight:800;
-min-height:20px;
-margin-bottom:7px;
-}
-
-/* ADMIN */
-
-.admin-container{
-background:var(--paper);
-border-radius:15px;
-padding:13px;
-margin-top:10px;
-}
-
-.admin-title{
-font-size:18px;
-margin-bottom:12px;
-}
-
-.admin-tab-row{
-display:flex;
-gap:7px;
-overflow-x:auto;
-margin-bottom:12px;
-}
-
-.admin-tab{
-flex:none;
-background:white;
-padding:9px 12px;
-border-radius:10px;
-font-size:12px;
-font-weight:900;
-}
-
-.admin-tab.active{
-background:var(--ink);
-color:white;
-}
-
-.admin-box{
-background:white;
-border:1px solid var(--line);
-border-radius:14px;
-padding:13px;
-margin-bottom:12px;
-}
-
-.admin-box h3{
-font-size:15px;
-margin-bottom:10px;
-}
-
-.admin-list{
-display:grid;
-gap:8px;
-}
-
-.admin-item{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-background:white;
-border:1px solid var(--line);
-padding:10px;
-border-radius:10px;
-font-size:12px;
-}
-
-.delete-button{
-background:#ffe4e6;
-color:#b42338;
-font-weight:900;
-padding:8px 10px;
-border-radius:8px;
-font-size:11px;
-}
-
-.admin-note{
-background:#e7f1e8;
-color:var(--leaf);
-padding:10px;
-border-radius:10px;
-font-size:11px;
-line-height:1.5;
-margin-bottom:10px;
-}
-
-/* TOAST */
-
-.toast{
-position:fixed;
-left:50%;
-bottom:105px;
-transform:translate(-50%,20px);
-background:var(--ink);
-color:white;
-padding:12px 18px;
-border-radius:14px;
-font-size:13px;
-font-weight:800;
-opacity:0;
-transition:.25s;
-z-index:60;
-pointer-events:none;
-white-space:nowrap;
-}
-
-.toast.show{
-opacity:1;
-transform:translate(-50%,0);
-}
-
-/* RESPONSIVE */
-
-@media(min-width:600px){
-
-.poster-grid{
-grid-template-columns:repeat(3,minmax(0,1fr));
-}
-
-.banner{
-width:65%;
-}
-
-}
-
-@media(min-width:850px){
-
-.poster-grid{
-grid-template-columns:repeat(4,minmax(0,1fr));
-}
-
-.video-card{
-grid-template-columns:1fr 350px;
-}
-
-.hero-title{
-font-size:110px;
-}
-
-}
-
-@media(max-width:400px){
-
-.hero{
-min-height:420px;
-}
-
-.hero-stamp{
-width:100px;
-height:100px;
-font-size:17px;
-}
-
-.video-card{
-grid-template-columns:1fr 38%;
-}
-
-.video-text h3{
-font-size:20px;
-}
-
-.promo-panels{
-grid-template-columns:1fr;
-}
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
-*{
-animation:none!important;
-transition:none!important;
-scroll-behavior:auto!important;
-}
-
-}
-
-    /* FEATURED WEBSITE PREMIUM REDESIGN */
-
-.featured-websites-section{
-  margin:20px 0;
-  padding:14px 10px;
-  background:linear-gradient(135deg,#F7F4FF,#EFEBFA);
-  border:1px solid #E5DDF5;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.featured-websites-section .section-mini-title{
-  color:#241568;
-  font-size:15px;
-  font-weight:900;
-  margin-bottom:13px;
-}
-
-.featured-websites-track{
-  display:flex !important;
-  flex-wrap:nowrap !important;
-  gap:8px;
-  width:max-content !important;
-  overflow:visible !important;
-}
-
-.featured-website-card{
-  flex:0 0 calc((100vw - 58px)/4) !important;
-  width:auto !important;
-  max-width:100px;
-  min-width:0;
-  box-sizing:border-box;
-  padding:10px 4px !important;
-  background:#fff;
-  border:1px solid #EAE5F4;
-  border-radius:15px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  text-decoration:none;
-  box-shadow:0 4px 12px rgba(40,25,90,.07);
-}
-
-.website-type-label{
-  font-size:8px !important;
-  font-weight:900;
-  color:#49318F;
-  background:#EEE9FF;
-  border-radius:20px;
-  padding:4px 6px;
-  margin-bottom:8px;
-}
-
-.featured-website-card img{
-  width:42px !important;
-  height:42px !important;
-  object-fit:contain;
-  margin:0 0 7px !important;
-}
-
-.featured-website-card h3{
-  font-size:10px !important;
-  line-height:1.3;
-  color:#241568;
-  font-weight:900;
-}
-
-.featured-website-card p{
-  display:none;
-}
-
-.website-visit-button{
-  display:block;
-  background:#302078;
-  color:white;
-  border-radius:20px;
-  padding:5px 7px;
-  margin-top:8px;
-  font-size:8px;
-  font-weight:900;
-  white-space:nowrap;
-}
-    
-/* IMAGE FULLSCREEN PREVIEW */
-.image-preview-modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  background:rgba(0,0,0,0.95);
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-}
-
-.image-preview-modal.active{
-  display:flex;
-}
-
-.image-preview-modal img{
-  max-width:100%;
-  max-height:90vh;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  border-radius:12px;
-}
-
-.image-preview-close{
-  position:absolute;
-  top:18px;
-  right:18px;
-  width:42px;
-  height:42px;
-  border:none;
-  border-radius:50%;
-  background:#fff;
-  color:#000;
-  font-size:26px;
-  cursor:pointer;
-  z-index:100000;
-}
-
-
-</style>
-
-<!-- FLOATING BUTTON -->
-
-<div class="floating-dock">
-
-<button class="upload-button" onclick="openUpload()">
-
-<span style="font-size:22px"></span>
-
-UPLOAD YOUR ADS NOW – IT’S FREE! 🚀
-
-</button>
-
-</div>
-
-<!-- MODAL BACKGROUND -->
-
-<div class="overlay" id="overlay" onclick="closeSheet()"></div>
-
-<!-- UPLOAD MODAL -->
-
-<div class="bottom-sheet" id="sheet">
-
-<div class="sheet-header">
-
-<h3 id="sheetTitle">
-What are you posting?
-</h3>
-
-<button class="close-button"
-onclick="closeSheet()">
-
-×
-</button>
-
-</div>
-
-<!-- CHOICE -->
-
-<div id="uploadChoice">
-
-<button class="upload-option"
-onclick="showUploadForm('advertisement')">
-
-<div class="option-icon"
-style="background:#E6F1FB">
-
-📢
-
-</div>
-
-<div>
-
-<strong>Advertisement</strong>
-
-<small>
-Promote your shop, product, service or business
-</small>
-
-</div>
-
-</button>
-
-<button class="upload-option"
-onclick="showUploadForm('offer')">
-
-<div class="option-icon"
-style="background:#FFF4D6">
-
-🔥
-
-</div>
-
-<div>
-
-<strong>Offers</strong>
-
-<small>
-50% off, Buy 1 Get 1, Flat deals, Combo offers
-</small>
-
-</div>
-
-</button>
-
-</div>
-
-<!-- UPLOAD FORM -->
-
-<div id="uploadForm" class="hidden">
-
-<label class="form-label">
-Business / Shop Name
-</label>
-
-<input class="form-input"
-id="businessName"
-placeholder="Enter your business name"
-maxlength="60">
-
-<label class="form-label">
-Category
-</label>
-
-<select class="form-select"
-id="postCategory">
-
-</select>
-
-<div id="offerTypeWrapper">
-
-<label class="form-label">
-Offer Type
-</label>
-
-<select class="form-select"
-id="postOfferType">
-
-<option value="">Select offer type</option>
-
-</select>
-
-</div>
-
-<label class="form-label">
-Poster Title
-</label>
-
-<input class="form-input"
-id="posterTitle"
-placeholder="Example: Grand opening sale"
-maxlength="80">
-
-<label class="form-label">
-Area / Location
-</label>
-
-<input class="form-input"
-id="businessArea"
-placeholder="Your area">
-
-<label class="form-label">Full Address</label>
-<textarea class="form-input" id="businessAddress" placeholder="Shop address / landmark" rows="2" maxlength="180"></textarea>
-
-<label class="form-label">WhatsApp Number (optional)</label>
-<input class="form-input" id="businessWhatsApp" placeholder="WhatsApp number">
-
-<label class="form-label">Instagram Link (optional)</label>
-<input class="form-input" id="businessInstagram" placeholder="https://instagram.com/yourpage">
-
-  <label class="form-label">Website Link (optional)</label>
-<input
-  class="form-input"
-  id="businessWebsite"
-  type="url"
-  placeholder="https://yourcompany.com">
-
-<label class="form-label">
-Contact / WhatsApp Number
-</label>
-
-<input class="form-input"
-id="businessContact"
-placeholder="Contact number">
-
-<label class="form-label">
-Valid Until
-</label>
-
-<input class="form-input"
-type="date"
-id="validUntil">
-
-<label class="upload-drop"
-for="posterFile"
-id="uploadDrop">
-
-<span style="font-size:28px">📷</span>
-
-<span id="uploadFileName">
-Choose your poster image
-</span>
-
-</label>
-
-<input type="file"
-id="posterFile"
-accept="image/*"
-hidden>
-
-<div id="uploadError"
-class="form-error">
-
-</div>
-
-<button class="submit-button"
-onclick="submitPoster()">
-
-PUBLISH
-
-</button>
-
-<button class="pill"
-style="margin-top:12px;background:var(--paper);color:var(--ink)"
-onclick="backToUploadChoice()">
-
-← Back
-
-</button>
-
-</div>
-
-<!-- ADMIN STUDIO -->
-
-<div id="adminPanel" class="hidden">
-
-<div class="admin-note">
-
-Admin prototype: Homepage content and posters are stored locally in this browser. This version is a front-end prototype.
-
-</div>
-
-<div class="admin-tab-row">
-
-<button class="admin-tab active"
-onclick="adminTab('homepage',this)">
-
-Homepage Media
-
-</button>
-
-<button class="admin-tab"
-onclick="adminTab('posts',this)">
-
-Posts
-
-</button>
-
-<button class="admin-tab"
-onclick="adminTab('settings',this)">
-
-Settings
-
-</button>
-
-</div>
-
-<div id="adminContent">
-
-</div>
-
-</div>
-
-</div>
-
-<div class="toast" id="toast">
-
-</div>
-  <script>
-
-/* =====================================================
-AREAONE MAIN DATA
-===================================================== */
-
-const $ = selector => document.querySelector(selector);
-
-const STORE_KEY = "AREAONE_COMPLETE_V1";
-
-const CATEGORIES = [
-
-["Fashion & Clothing","👗"],
-["Footwear","👟"],
-["Jewellery & Accessories","💎"],
-["Beauty & Personal Care","💄"],
-["Electronics & Gadgets","📱"],
-["Home Appliances","🔌"],
-["Kitchen & Home Utilities","🍳"],
-["Furniture & Home Decor","🛋️"],
-["Kids & Baby","🧸"],
-["Grocery & Supermarket","🛒"],
-["Food & Restaurants","🍔"],
-["Automobile","🚗"],
-["Tools & Hardware","🔧"],
-["Sports & Fitness","🏋️"],
-["Books & Stationery","📚"],
-["Medical & Healthcare","🏥"],
-["Travel & Hospitality","✈️"],
-["Real Estate","🏠"],
-["Home & Professional Services","🧰"],
-["Education & Courses","🎓"],
-["Events & Entertainment","🎉"],
-["Pets & Animals","🐶"],
-["Agriculture & Gardening","🌱"],
-["Industrial & Business Supplies","🏭"],
-["New Shop Openings","🏪"],
-["Others","✨"]
-
-];
-
-const OFFER_TYPES = [
-
-"50% OFF",
-"Buy 1 Get 1",
-"Flat Discount",
-"Combo Offer",
-"Shop Opening",
-"Weekend Offer",
-"Festival Sale",
-"Clearance Sale",
-"Free Gift",
-"Free Delivery",
-"Today Only",
-"Exchange Offer",
-"Cashback",
-"Special Offer"
-
-];
-
-const SPECIAL_OFFERS = {
-
-0:["End of Season Sale","Exchange Offer","Buy 2 Get 1"],
-1:["End of Season Sale","Exchange Offer"],
-2:["Making Charges Off","Exchange Offer"],
-3:["Beauty Package","Free Trial","Combo Kit"],
-4:["Exchange Offer","No Cost EMI","Cashback"],
-5:["Exchange Offer","Free Installation"],
-6:["Combo Set","Free Delivery"],
-7:["Combo Set","Furniture Sale"],
-8:["Newborn Kit","Kids Combo"],
-9:["Monthly Pack","Daily Deals"],
-10:["Combo Meal","Family Pack","Lunch Special"],
-11:["Free Service Checkup","Spares Discount"],
-12:["Bulk Order Discount","Trade Price"],
-13:["Membership Offer","Free Trial"],
-14:["Back to School","Bulk Discount"],
-15:["Health Camp","Medicine Discount"],
-16:["Package Deals","Early Booking"],
-17:["Booking Offer","No Brokerage"],
-18:["Free Inspection","First Time Customer"],
-19:["Early Bird","Free Demo"],
-20:["Early Bird Tickets","Group Discount"],
-21:["Free Grooming","Vaccination Camp"],
-22:["Seasonal Offer","Bulk Purchase"],
-23:["Bulk Order Discount","Trade Price"],
-24:["Grand Opening","Opening Day Gift"],
-25:["Special Offer"]
-
-};
-
-/* =====================================================
-DEFAULT DATA
-===================================================== */
-
-function defaultData(){
-
-return {
-
-hero:[],
-
-video:"",
-
-videoTitle:"Your business deserves attention.",
-
-videoDescription:"Discover local brands, shops, products and services through AREAONE.",
-
-ticker:"📢 Promote your business on AREAONE · Discover local offers · Advertise your brand · ",
-
-banners:[],
-
-logos:[],
-
-featuredBrands:[],
-
-ads:[],
-
-offers:[]
-
-};
-
-}
-
-let data;
-
-try{
-
-data=JSON.parse(localStorage.getItem(STORE_KEY));
-
-if(!data)data=defaultData();
-
-}catch(e){
-
-data=defaultData();
-
-}
-
-let selectedCategory=-1;
-let selectedOffer="";
-let heroIndex=0;
-let heroTimer=null;
-let uploadMode="advertisement";
-let selectedPosterImage=null;
-let activeAdminTab="homepage";
-
-/* =====================================================
-SAVE
-===================================================== */
-
-function saveData(){
-
-try{
-
-localStorage.setItem(STORE_KEY,JSON.stringify(data));
-
-}catch(e){
-
-toast("Storage full. Image may be too large.");
-
-}
-
-}
-
-/* =====================================================
-HELPERS
-===================================================== */
-
-function escapeHTML(value){
-
-return String(value||"").replace(/[&<>"']/g,function(c){
-
-return {
-
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-
-}[c];
-
-});
-
-}
-
-function toast(message){
-
-const element=$("#toast");
-
-element.textContent=message;
-
-element.classList.add("show");
-
-clearTimeout(element._timer);
-
-element._timer=setTimeout(()=>{
-
-element.classList.remove("show");
-
-},2500);
-
-}
-
-function scrollToOffers(){
-
-$("#offers").scrollIntoView({
-
-behavior:"smooth"
-
-});
-
-}
-
-function scrollToAds(){
-
-$("#advertisements").scrollIntoView({
-
-behavior:"smooth"
-
-});
-
-}
-
-/* =====================================================
-CATEGORY
-===================================================== */
-
-function renderCategories(){
-
-const html=`
-
-<button class="category ${selectedCategory===-1?'active':''}"
-onclick="selectCategory(-1)">
-
-<div class="category-icon">✨</div>
-
-All
-
-</button>
-
-`+CATEGORIES.map((category,index)=>`
-
-<button class="category ${selectedCategory===index?'active':''}"
-onclick="selectCategory(${index})">
-
-<div class="category-icon">
-
-${category[1]}
-
-</div>
-
-${escapeHTML(category[0].split(" & ")[0])}
-
-</button>
-
-`).join("");
-
-$("#categoryTrack").innerHTML=html;
-
-}
-
-function selectCategory(index){
-
-selectedCategory=index;
-
-selectedOffer="";
-
-renderCategories();
-
-renderOfferTypes();
-
-renderOffers();
-
-renderAdvertisements();
-
-}
-
-/* =====================================================
-OFFER FILTERS
-===================================================== */
-
-function renderOfferTypes(){
-
-let types=[];
-
-if(selectedCategory>=0){
-
-types=[...(SPECIAL_OFFERS[selectedCategory]||[]),...OFFER_TYPES];
-
-}else{
-
-types=OFFER_TYPES;
-
-}
-
-types=[...new Set(types)];
-
-$("#offerTypes").innerHTML=`
-
-<button class="offer-chip ${selectedOffer===""?'active':''}"
-
-onclick="selectOfferType('')">
-
-All Offers
-
-</button>
-
-`+types.map(type=>`
-
-<button class="offer-chip ${selectedOffer===type?'active':''}"
-
-onclick="selectOfferType('${escapeHTML(type)}')">
-
-${escapeHTML(type)}
-
-</button>
-
-`).join("");
-
-}
-
-function selectOfferType(type){
-
-selectedOffer=type;
-
-renderOfferTypes();
-
-renderOffers();
-
-}
-
-/* =====================================================
-POSTER DESIGN
-===================================================== */
-
-function getCategoryName(index){
-
-return index>=0&&CATEGORIES[index]
-
-?CATEGORIES[index][0]
-
-:"Others";
-
-}
-
-function getCategoryEmoji(index){
-
-return index>=0&&CATEGORIES[index]
-
-?CATEGORIES[index][1]
-
-:"✨";
-
-}
-
-function posterCard(item,isOffer){
-const categoryName=getCategoryName(item.category);
-const image=item.image||"";
-const title=item.title||item.offerType||categoryName;
-const business=item.business||"Local Business";
-const area=item.area||categoryName;
-const address=item.address||area;
-const contact=String(item.contact||"").replace(/[^0-9+]/g,"");
-const whatsapp=String(item.whatsapp||item.contact||"").replace(/[^0-9]/g,"");
-const instagram=item.instagram||"";
-  const websiteUrl=String(item.websiteUrl||"").trim();
-
-const websiteLink=/^https?:\/\//i.test(websiteUrl)
-? `<a class="poster-action" href="${escapeHTML(websiteUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">OPEN WEBSITE↗</a>`
-: "";
-const posterFront=image
-?`<img class="poster-image" src="${image}" alt="${escapeHTML(title)} poster" loading="lazy">`
-:`<div class="poster-card"><div class="poster-placeholder">${escapeHTML(isOffer?(item.offerType||"SPECIAL OFFER"):categoryName)}<br><small>${escapeHTML(business)}</small></div></div>`;
-const callLink=contact?`<a class="poster-action" href="tel:${contact}" onclick="event.stopPropagation()">📞 Call ${escapeHTML(item.contact)}</a>`:"";
-const waLink=whatsapp?`<a class="poster-action whatsapp" target="_blank" rel="noopener" href="https://wa.me/${whatsapp}" onclick="event.stopPropagation()">💬 WhatsApp</a>`:"";
-const instaLink=instagram?`<a class="poster-action" target="_blank" rel="noopener" href="${escapeHTML(instagram)}" onclick="event.stopPropagation()">📷 Instagram</a>`:"";
-return `
-<div class="poster-flip-wrap" onclick="flipPosterCard(this)" role="button" tabindex="0" aria-label="Tap to view business details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipPosterCard(this)}">
-<div class="poster-flip-inner">
-<div class="poster-face poster-front">${posterFront}${item.fresh?`<div class="poster-new">NEW</div>`:''}<div class="poster-flip-hint">↻ DETAILS</div></div>
-<div class="poster-face poster-back">
-<div class="poster-back-title">${escapeHTML(business)}</div>
-<div class="poster-back-offer">${escapeHTML(title)}</div>
-<div class="poster-detail">🏷️ <span>${escapeHTML(categoryName)}</span></div>
-<div class="poster-detail">📍 <span>${escapeHTML(area)}${address&&address!==area?" · "+escapeHTML(address):""}</span></div>
-${item.validUntil?`<div class="poster-detail">📅 <span>Valid until ${escapeHTML(item.validUntil)}</span></div>`:''}
-<div class="poster-back-actions">${callLink}${waLink}${instaLink}${websiteLink}<div class="poster-action" style="background:#5d5a82" onclick="event.stopPropagation();flipPosterCard(this.closest('.poster-flip-wrap'))">↩ Back to Poster</div></div>
-</div></div></div>`;
-}
-function flipPosterCard(card){if(card)card.classList.toggle('flipped');}
-
-/* =====================================================
-RENDER OFFERS
-===================================================== */
-
-function renderOffers(){
-
-let filtered=data.offers.filter(item=>{
-
-let categoryMatch=
-
-selectedCategory===-1||
-
-Number(item.category)===selectedCategory;
-
-let offerMatch=
-
-!selectedOffer||
-
-item.offerType===selectedOffer;
-
-return categoryMatch&&offerMatch;
-
-});
-
-$("#offerCount").textContent=
-
-filtered.length+" Offers";
-
-if(!filtered.length){
-
-$("#offerGrid").innerHTML=`
-
-<div class="empty-state">
-
-No offers available in this category yet.
-
-Be the first business to post!
-
-</div>
-
-`;
-
-return;
-
-}
-
-$("#offerGrid").innerHTML=
-
-filtered.map(item=>posterCard(item,true)).join("");
-
-}
-
-/* =====================================================
-RENDER ADVERTISEMENTS
-===================================================== */
-
-function renderAdvertisements(){
-
-let filtered=data.ads.filter(item=>{
-
-return selectedCategory===-1||
-
-Number(item.category)===selectedCategory;
-
-});
-
-if(!filtered.length){
-
-$("#adGrid").innerHTML=`
-
-<div class="empty-state">
-
-No advertisements in this category yet.
-
-</div>
-
-`;
-
-return;
-
-}
-
-$("#adGrid").innerHTML=
-
-filtered.map(item=>posterCard(item,false)).join("");
-
-}
-
-/* =====================================================
-INITIAL RENDER
-===================================================== */
-
-function renderAll(){
-
-renderCategories();
-
-renderOfferTypes();
-
-renderOffers();
-
-renderAdvertisements();
-
-renderHomepageMedia();
-
-}
-    /* =====================================================
-HERO SLIDER
-===================================================== */
-
-function renderHero(){
-
-const hero=$("#hero");
-
-if(!data.hero.length){
-
-hero.innerHTML=`
-
-<div class="hero-slide active">
-
-<div class="hero-empty">
-
-<div class="hero-content">
-
-<div class="hero-stamp">
-AREAONE<br>ADS
-</div>
-
-<p style="font-size:12px;font-weight:800;letter-spacing:1px;margin-bottom:14px;opacity:.8">SPONSORED</p>
-<h1 class="hero-title">
-Your Area.<br>Your Offers.
-</h1>
-
-<p class="hero-description">
-
-Discover offers, advertisements, local businesses and promotions.
-
-</p>
-
-
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-return;
-
-}
-
-hero.innerHTML=
-
-data.hero.map((item,index)=>`
-
-<div class="hero-slide ${index===heroIndex?'active':''}">
-
-<div class="hero-background">
-
-<img src="${item.image}" alt="AREAONE promotion">
-
-</div>
-
-<div class="hero-overlay"></div>
-
-<div class="hero-content wrap">
-
-${item.text?`
-
-<h1 class="hero-title">
-
-${escapeHTML(item.text)}
-
-</h1>
-
-`:''}
-
-
-
-</div>
-
-${item.link?`<a class="hero-know-more" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">OPEN WEBSITE ↗</a>`:''}
-
-</div>
-
-`).join("")+
-
-`
-
-<div class="hero-controls">
-
-${data.hero.map((item,index)=>`
-
-<div class="hero-bar ${index===heroIndex?'active':''}"
-
-onclick="changeHero(${index})">
-
-<i></i>
-
-</div>
-
-`).join("")}
-
-</div>
-
-`;
-
-}
-
-function changeHero(index){
-
-heroIndex=index;
-
-renderHero();
-
-}
-
-function startHeroSlider(){
-
-clearInterval(heroTimer);
-
-heroTimer=setInterval(()=>{
-
-if(data.hero.length>1){
-
-heroIndex=(heroIndex+1)%data.hero.length;
-
-renderHero();
-
-}
-
-},5000);
-
-}
-
-/* =====================================================
-VIDEO
-===================================================== */
-
-function renderVideo(){
-  const videoArea=$("#videoArea");
-  if(!videoArea)return;
-
-  if(data.video){
-    videoArea.innerHTML=`
-      <video controls playsinline src="${data.video}"></video>
-    `;
-  }else{
-    videoArea.innerHTML=`
-      <div class="video-placeholder">
-        <div class="play-button">▶</div>
-        <p style="margin-top:8px;font-weight:800;font-size:11px">AREAONE VIDEO</p>
+  categories = data || [];
+
+  select.innerHTML =
+    '<option value="">Select Main Category</option>' +
+    categories.map(category => `
+      <option value="${escapeHTML(category.id)}">
+        ${escapeHTML(category.name)}
+      </option>
+    `).join("");
+
+  renderCategoryGrids();
+}
+
+/* =========================================
+   3. CATEGORY CARD & HOMEPAGE GRID
+========================================= */
+
+function categoryCard(category) {
+  const image = category.image_url || "";
+  const icon = category.icon || "✦";
+
+  const categoryUrl =
+    "category.html?id=" + encodeURIComponent(category.id);
+
+  return `
+    <a class="category-card"
+       href="${categoryUrl}"
+       aria-label="Explore ${escapeHTML(category.name)}">
+
+      ${
+        image
+          ? `<img
+               src="${escapeHTML(image)}"
+               alt="${escapeHTML(category.name)}"
+               loading="lazy"
+               onerror="this.style.display='none'">`
+          : `<div class="category-image-placeholder">
+               <span>${escapeHTML(icon)}</span>
+             </div>`
+      }
+
+      <div class="category-card-label">
+        <span>${escapeHTML(category.name)}</span>
       </div>
-    `;
-  }
 
-  // The old promotion text nodes were removed when Featured Brands moved
-  // into the left panel. Keep these optional so they cannot stop CMS rendering.
-  const videoTitle=$("#videoTitle");
-  const videoDescription=$("#videoDescription");
-  if(videoTitle)videoTitle.textContent=data.videoTitle||"Your business deserves attention.";
-  if(videoDescription)videoDescription.textContent=data.videoDescription||"Discover local brands, shops, products and services through AREAONE.";
+    </a>
+  `;
 }
 
-/* =====================================================
-TICKER
-===================================================== */
+function renderCategoryGrids() {
+  const first = categories.slice(0,6);
+  const second = categories.slice(6,16);
+  const third = categories.slice(16,26);
 
-function renderTicker(){
+  $("categoryGridOne").innerHTML = first.length
+    ? first.map(categoryCard).join("")
+    : '<div class="category-empty">No categories available.</div>';
 
-let text=data.ticker||"Promote your business on AREAONE · Discover local offers · ";
+  $("categoryGridTwo").innerHTML =
+    second.map(categoryCard).join("");
 
-$("#tickerTrack").innerHTML=
+  $("categoryGridThree").innerHTML =
+    third.map(categoryCard).join("");
 
-`<span>${escapeHTML(text)}</span>`
+  $("middleCategorySection").style.display =
+    second.length ? "block" : "none";
 
-.repeat(4);
-
+  $("lastCategorySection").style.display =
+    third.length ? "block" : "none";
 }
 
-/* =====================================================
-BANNERS
-===================================================== */
+/* =========================================
+   4. LOAD SUBCATEGORIES
+========================================= */
 
-let bannerIndex=0;
-let bannerTimer=null;
-let bannerTouchStartX=0;
+async function loadSubcategories(categoryId) {
+  const select = $("subcategorySelect");
 
-function showBannerSlide(index,animate=true){
-  const viewport=$("#bannerTrack");
-  const inner=$("#bannerCarouselTrack");
-  if(!viewport||!inner)return;
-  const count=inner.children.length;
-  if(!count)return;
-  bannerIndex=(index+count)%count;
-  inner.style.transition=animate?"transform .55s ease":"none";
-  // Use actual viewport pixels to avoid percentage-width/overflow inconsistencies.
-  inner.style.transform=`translateX(-${bannerIndex*viewport.clientWidth}px)`;
-}
+  select.disabled = true;
 
-function startBannerCarousel(){
-  clearInterval(bannerTimer);
-  const viewport=$("#bannerTrack");
-  const inner=$("#bannerCarouselTrack");
-  if(!viewport||!inner||inner.children.length<2)return;
-  showBannerSlide(bannerIndex,false);
-  bannerTimer=setInterval(()=>showBannerSlide(bannerIndex+1),4000);
-  viewport.ontouchstart=e=>{bannerTouchStartX=e.changedTouches[0].clientX;};
-  viewport.ontouchend=e=>{
-    const dx=e.changedTouches[0].clientX-bannerTouchStartX;
-    if(Math.abs(dx)>40){
-      showBannerSlide(bannerIndex+(dx<0?1:-1));
-      clearInterval(bannerTimer);
-      bannerTimer=setInterval(()=>showBannerSlide(bannerIndex+1),4000);
-    }
-  };
-}
+  select.innerHTML =
+    '<option value="">Loading subcategories...</option>';
 
-function renderBanners(){
-  const viewport=$("#bannerTrack");
-  if(!viewport)return;
-  clearInterval(bannerTimer);
-  bannerIndex=0;
-  viewport.ontouchstart=null;
-  viewport.ontouchend=null;
-  const banners=(data.banners||[]).filter(item=>item&&item.image);
-  if(!banners.length){
-    viewport.innerHTML=`<div class="banner"><div class="banner-text">YOUR BANNER HERE</div></div>`;
+  if (!categoryId) {
+    select.innerHTML =
+      '<option value="">Select category first</option>';
     return;
   }
-  viewport.innerHTML=`<div class="banner-carousel-track" id="bannerCarouselTrack">`+
-  banners.map(item=>`
-    <div class="banner">
-      <img src="${item.image}" alt="Promotion Banner" loading="eager">
-      ${item.text?`<div class="banner-overlay"></div><div class="banner-text">${escapeHTML(item.text)}</div>`:''}
-      ${item.link?`<a class="poster-action" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">OPEN WEBSITE ↗</a>`:''}
-    </div>
-  `).join("")+`</div>`;
-  // Reposition on orientation/viewport change so the current slide stays aligned.
-  showBannerSlide(0,false);
-  startBannerCarousel();
-}
 
-/* =====================================================
-LOGOS
-===================================================== */
+  const {data,error} = await db
+    .from("ads_subcategories")
+    .select("id,name,slug,icon,display_order")
+    .eq("category_id",categoryId)
+    .eq("is_active",true)
+    .order("display_order",{ascending:true});
 
-function renderLogos(){
-  // Only the dedicated brand_logo records belong in the logo marquee.
-  const list=(data.logos||[]).filter(x=>x&&x.image);
-  let html=list.map(item=>`<div class="logo-item"><img src="${item.image}" alt="${escapeHTML(item.text||"Brand")}" loading="lazy"></div>`).join("");
-  if(!html){html=`<div class="logo-item">AREAONE</div><div class="logo-item">YOUR BRAND</div><div class="logo-item">LOCAL SHOP</div><div class="logo-item">BUSINESS</div>`;}
-  const track=$("#logoTrack");
-  track.innerHTML=html+html;
-  const count=Math.max(list.length,4);
-  track.style.setProperty("--logo-duration",Math.max(18, count*7)+"s");
-}
-
-function renderFeaturedBrands(){
-  const section=$("#featuredBrandSection"),track=$("#featuredBrandTrack");
-  const brands=(data.featuredBrands||[]).filter(x=>x&&x.image);
-  section.style.display="block";
-  if(!brands.length){
-    track.innerHTML=`<article class="featured-brand-card featured-brand-empty"><div class="brand-meta"><h3>Discover Featured Brands</h3><p>Local brands will appear here.</p></div></article>`;
+  if (error) {
+    console.error(error);
+    select.innerHTML =
+      '<option value="">Unable to load subcategories</option>';
     return;
   }
-  track.innerHTML=brands.map(b=>`<article class="featured-brand-card">
-    <img src="${b.image}" alt="${escapeHTML(b.name||"Featured brand")}" loading="lazy">
-    <div class="brand-meta"><h3>${escapeHTML(b.name||"Featured Brand")}</h3>
-    ${b.category?`<p>${escapeHTML(b.category)}</p>`:""}
-    ${b.location?`<p>📍 ${escapeHTML(b.location)}</p>`:""}
-   ${b.link?`<a href="${escapeHTML(b.link)}" target="_blank" rel="noopener">OPEN WEBSITE ↗</a>`:`<p>Featured on AREAONE</p>`}</div>
-  </article>`).join("");
+
+  subcategories = data || [];
+
+  select.innerHTML =
+    '<option value="">Select Subcategory</option>' +
+    subcategories.map(sub => `
+      <option value="${escapeHTML(sub.id)}">
+        ${escapeHTML(sub.icon || "")}
+        ${escapeHTML(sub.name)}
+      </option>
+    `).join("");
+
+  select.disabled = !subcategories.length;
 }
-    /* =====================================
-   FEATURED WEBSITES
-===================================== */
 
-function renderFeaturedWebsites(){
+$("categorySelect").addEventListener("change",event => {
+  loadSubcategories(event.target.value);
+});
 
-  const section = document.getElementById("featuredWebsitesSection");
-  const track = document.getElementById("featuredWebsitesTrack");
+/* =========================================
+   5. LOAD HOMEPAGE MEDIA
+========================================= */
 
-  if(!section || !track) return;
+async function loadHomepageMedia() {
+  const {data,error} = await db
+    .from(HOME_MEDIA_TABLE)
+    .select("*")
+    .eq("is_active",true)
+    .order("display_order",{ascending:true});
 
-  const websites = (data.featuredWebsites || [])
-    .filter(w => w && w.image && w.link);
+  if (error) {
+    console.error("Homepage media:",error);
+    return;
+  }
 
-  if(!websites.length){
+  const items = data || [];
+
+  homeBanners = items.filter(
+    item => item.section_key === "top"
+  );
+
+  bottomBanners = items.filter(
+    item => item.section_key === "bottom"
+  );
+
+  hotDeals = items.filter(item =>
+    [
+      "hot_deal_1",
+      "hot_deal_2",
+      "hot_deal_3",
+      "hot_deal_4"
+    ].includes(item.section_key)
+  );
+
+  renderBanners();
+  renderBottomBanners();
+  renderHotDeals();
+}
+
+/* =========================================
+   6. TOP BANNER SLIDER
+========================================= */
+
+function renderBanners() {
+  const track = $("homeBannerTrack");
+  const dots = $("bannerDots");
+  const section = $("topBannerSection");
+
+  if (!homeBanners.length) {
     section.style.display = "none";
     track.innerHTML = "";
+    dots.innerHTML = "";
+
+    if (bannerTimer) clearInterval(bannerTimer);
     return;
   }
 
   section.style.display = "block";
 
-  const cards = websites.map(w => `
-    <a class="featured-website-card"
-       href="${escapeHTML(w.link)}"
-       target="_blank"
-       rel="noopener noreferrer">
+  activeBannerIndex = Math.min(
+    activeBannerIndex,
+    homeBanners.length - 1
+  );
 
-      <span class="website-type-label">
-  ${escapeHTML(w.category || "GENERAL")}
+  track.innerHTML = homeBanners.map(banner => `
+    <div class="home-banner-slide">
+      <img
+        src="${escapeHTML(banner.media_url)}"
+        alt="${escapeHTML(banner.title || "Promotion")}"
+        loading="lazy">
+
+      ${
+        banner.title
+          ? `<div class="banner-caption">
+               ${escapeHTML(banner.title)}
+             </div>`
+          : ""
+      }
+    </div>
+  `).join("");
+
+  dots.innerHTML = homeBanners.map((banner,index) => `
+    <button
+      class="banner-dot ${index === activeBannerIndex ? "active" : ""}"
+      aria-label="Go to banner ${index+1}"
+      onclick="goToBanner(${index})">
+    </button>
+  `).join("");
+
+  updateBannerPosition();
+
+  if (bannerTimer) clearInterval(bannerTimer);
+
+  if (homeBanners.length > 1) {
+    bannerTimer = setInterval(() => {
+      activeBannerIndex =
+        (activeBannerIndex + 1) % homeBanners.length;
+
+      updateBannerPosition();
+    },4500);
+  }
+}
+
+function updateBannerPosition() {
+  $("homeBannerTrack").style.transform =
+    `translateX(-${activeBannerIndex*100}%)`;
+
+  document.querySelectorAll(
+    "#bannerDots .banner-dot"
+  ).forEach((dot,index) => {
+    dot.classList.toggle(
+      "active",
+      index === activeBannerIndex
+    );
+  });
+}
+
+function goToBanner(index) {
+  activeBannerIndex = index;
+  updateBannerPosition();
+}
+
+function moveBanner(direction) {
+  if (!homeBanners.length) return;
+
+  activeBannerIndex =
+    (activeBannerIndex + direction + homeBanners.length)
+    % homeBanners.length;
+
+  updateBannerPosition();
+}
+
+/* =========================================
+   7. BOTTOM BANNER SLIDER
+========================================= */
+
+function renderBottomBanners() {
+  const section = $("bottomBannerSection");
+  const track = $("bottomBannerTrack");
+  const dots = $("bottomBannerDots");
+
+  if (!bottomBanners.length) {
+    section.style.display = "none";
+
+    if (bottomBannerTimer) {
+      clearInterval(bottomBannerTimer);
+    }
+
+    return;
+  }
+
+  section.style.display = "block";
+
+  activeBottomBannerIndex = Math.min(
+    activeBottomBannerIndex,
+    bottomBanners.length - 1
+  );
+
+  track.innerHTML = bottomBanners.map(banner => `
+    <div class="bottom-banner-slide">
+      <img
+        src="${escapeHTML(banner.media_url)}"
+        alt="${escapeHTML(banner.title || "Promotion")}"
+        loading="lazy">
+    </div>
+  `).join("");
+
+  dots.innerHTML = bottomBanners.map((banner,index) => `
+    <button
+      class="banner-dot ${
+        index === activeBottomBannerIndex ? "active" : ""
+      }"
+      onclick="goToBottomBanner(${index})"
+      aria-label="Bottom banner ${index+1}">
+    </button>
+  `).join("");
+
+  updateBottomBannerPosition();
+
+  if (bottomBannerTimer) {
+    clearInterval(bottomBannerTimer);
+  }
+
+  if (bottomBanners.length > 1) {
+    bottomBannerTimer = setInterval(() => {
+      activeBottomBannerIndex =
+        (activeBottomBannerIndex + 1) % bottomBanners.length;
+
+      updateBottomBannerPosition();
+    },4800);
+  }
+}
+
+function updateBottomBannerPosition() {
+  $("bottomBannerTrack").style.transform =
+    `translateX(-${activeBottomBannerIndex*100}%)`;
+
+  document.querySelectorAll(
+    "#bottomBannerDots .banner-dot"
+  ).forEach((dot,index) => {
+    dot.classList.toggle(
+      "active",
+      index === activeBottomBannerIndex
+    );
+  });
+}
+
+function goToBottomBanner(index) {
+  activeBottomBannerIndex = index;
+  updateBottomBannerPosition();
+}
+
+function moveBottomBanner(direction) {
+  if (!bottomBanners.length) return;
+
+  activeBottomBannerIndex =
+    (activeBottomBannerIndex + direction + bottomBanners.length)
+    % bottomBanners.length;
+
+  updateBottomBannerPosition();
+}
+
+/* =========================================
+   8. FOUR HOT DEAL BANNERS
+========================================= */
+
+function renderHotDeals() {
+  const render = (elementId,sectionKey) => {
+    const element = $(elementId);
+
+    const item = hotDeals.find(
+      deal => deal.section_key === sectionKey
+    );
+
+    if (!item) {
+      element.hidden = true;
+      element.innerHTML = "";
+      return false;
+    }
+
+    element.hidden = false;
+
+    element.innerHTML = `
+      <img
+        src="${escapeHTML(item.media_url)}"
+        alt="${escapeHTML(item.title || "Hot Deal")}"
+        loading="lazy">
+    `;
+
+    return true;
+  };
+
+  const firstHas =
+    render("hotDealOne","hot_deal_1") |
+    render("hotDealTwo","hot_deal_2");
+
+  const secondHas =
+    render("hotDealThree","hot_deal_3") |
+    render("hotDealFour","hot_deal_4");
+
+  $("hotDealsSectionOne").style.display =
+    firstHas ? "block" : "none";
+
+  $("hotDealsSectionTwo").style.display =
+    secondHas ? "block" : "none";
+}
+
+/* =========================================
+   9. LOAD OFFERS
+========================================= */
+
+async function loadOffers(
+  searchText = currentSearchText,
+  quiet = false
+) {
+  const grid = $("offerGrid");
+
+  currentSearchText = searchText;
+
+  if (!quiet) {
+    grid.innerHTML =
+      '<div class="loading">Loading offers...</div>';
+  }
+
+  const {data,error} = await db.rpc(
+    "ads_search_offers",
+    {
+      search_text:currentSearchText.trim()
+    }
+  );  if (error) {
+    console.error("Offer loading error:",error);
+
+    if (!quiet) {
+      grid.innerHTML =
+        '<div class="empty">Unable to load offers. Please try again.</div>';
+    }
+
+    return;
+  }
+
+  currentOffers = data || [];
+
+  renderOffers();
+}
+
+/* =========================================
+   10. RENDER OFFER CARDS
+========================================= */
+
+function renderOffers() {
+  const grid = $("offerGrid");
+
+  $("offerCount").textContent =
+    currentOffers.length + " offers";
+
+  if (!currentOffers.length) {
+    grid.innerHTML =
+      '<div class="empty">No offers found.</div>';
+    return;
+  }
+
+  grid.innerHTML = currentOffers.map((offer,index) => {
+    const price = Number(offer.offer_price);
+    const oldPrice = Number(offer.original_price);
+
+    let priceHTML = "";
+
+    if (
+      offer.offer_price !== null &&
+      offer.offer_price !== undefined
+    ) {
+      priceHTML += `
+        <span class="offer-price">
+          ₹${price.toLocaleString("en-IN")}
+        </span>
+      `;
+    }
+
+    if (oldPrice > 0) {
+      priceHTML += `
+        <span class="old-price">
+          ₹${oldPrice.toLocaleString("en-IN")}
+        </span>
+      `;
+    }
+
+    if (oldPrice > price && price > 0) {
+      const discount = Math.round(
+        ((oldPrice-price)/oldPrice)*100
+      );
+
+      priceHTML += `
+        <span class="discount">${discount}% OFF</span>
+      `;
+    }
+
+    return `
+      <article
+        class="offer-card"
+        onclick="openOfferDetails(${index})">
+
+        <img
+          src="${escapeHTML(offer.poster_url || "")}"
+          alt="${escapeHTML(offer.offer_title || "Offer")}"
+          loading="lazy">
+
+        <div class="card-info">
+
+          <div class="shop-name">
+            ${escapeHTML(offer.shop_name || "")}
+          </div>
+
+          <div class="offer-title">
+            ${escapeHTML(offer.offer_title || "")}
+          </div>
+
+          <div class="price-line">
+            ${priceHTML}
+          </div>
+
+          <div class="area">
+            📍 ${escapeHTML(offer.area || "")}
+          </div>
+
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* =========================================
+   11. OFFER DETAILS MODAL
+========================================= */
+
+function openOfferDetails(index) {
+  const offer = currentOffers[index];
+
+  if (!offer) return;
+
+  const phone = cleanPhone(offer.phone);
+
+  const whatsapp = cleanPhone(
+    offer.whatsapp || offer.phone
+  );
+
+  const instagram = validURL(offer.instagram);
+  const website = validURL(offer.website_url);
+
+  const price = Number(offer.offer_price);
+  const oldPrice = Number(offer.original_price);
+
+  let priceHTML = "";
+
+  if (
+    offer.offer_price !== null &&
+    offer.offer_price !== undefined
+  ) {
+    priceHTML += `
+      <span class="detail-price">
+        ₹${price.toLocaleString("en-IN")}
+      </span>
+    `;
+  }
+
+  if (oldPrice > 0) {
+    priceHTML += `
+      <span class="detail-old">
+        ₹${oldPrice.toLocaleString("en-IN")}
+      </span>
+    `;
+  }
+
+  $("detailContent").innerHTML = `
+    <img
+      class="detail-image"
+      src="${escapeHTML(offer.poster_url || "")}"
+      alt="${escapeHTML(offer.offer_title || "Offer")}">
+
+    <div class="detail-content">
+
+      <div class="detail-shop">
+        ${escapeHTML(offer.shop_name || "")}
+      </div>
+
+      <div class="detail-title">
+        ${escapeHTML(offer.offer_title || "")}
+      </div>
+
+      <div>${priceHTML}</div>
+
+      ${
+        offer.description
+          ? `<div class="detail-description">
+               ${escapeHTML(offer.description)}
+             </div>`
+          : ""
+      }
+
+      <div class="detail-area">
+        📍 ${escapeHTML(offer.area || "")}
+      </div>
+
+      ${
+        offer.valid_until
+          ? `<div class="detail-area">
+               Valid until: ${escapeHTML(offer.valid_until)}
+             </div>`
+          : ""
+      }
+
+      <div class="action-row">
+
+        <a
+          class="action-btn ${phone ? "" : "disabled"}"
+          href="${phone ? "tel:"+phone : "#"}">
+          Call
+        </a>
+
+        <a
+          class="action-btn whatsapp ${whatsapp ? "" : "disabled"}"
+          href="${
+            whatsapp
+              ? "https://wa.me/"+whatsapp
+              : "#"
+          }"
+          target="_blank"
+          rel="noopener">
+          WhatsApp
+        </a>
+
+        <a
+          class="action-btn ${instagram ? "" : "disabled"}"
+          href="${instagram || "#"}"
+          target="_blank"
+          rel="noopener">
+          Instagram
+        </a>
+
+        <a
+          class="action-btn ${website ? "" : "disabled"}"
+          href="${website || "#"}"
+          target="_blank"
+          rel="noopener">
+          Website
+        </a>
+
+      </div>
+    </div>
+  `;
+
+  $("detailModal").classList.add("show");
+}
+
+/* SMART CATEGORY SEARCH */
+
+const categoryKeywords = {
+  "automobile": [
+    "car","cars","auto","automobile",
+    "suv","sedan","hatchback","used car",
+    "bike","bikes","scooter","motorcycle"
+  ],
+
+  "home-appliances": [
+    "tv","led tv","smart tv","television",
+    "fridge","refrigerator","ac",
+    "air conditioner","washing machine",
+    "microwave","mixer","grinder"
+  ],
+
+  "furniture": [
+    "sofa","bed","cot","chair",
+    "dining table","wardrobe","mattress"
+  ],
+
+  "home-interior": [
+    "interior","modular kitchen",
+    "false ceiling","wall design",
+    "curtain","home decor"
+  ],
+
+  "electronics-technology": [
+    "laptop","computer","desktop",
+    "printer","headphones","camera",
+    "keyboard","mouse"
+  ],
+
+  "construction-building": [
+    "cement","bricks","steel",
+    "sand","building materials",
+    "construction","pipes"
+  ],
+
+  "tiles-granite-marble": [
+    "tiles","granite","marble",
+    "floor tiles","wall tiles"
+  ],
+
+  "electricals-lighting": [
+    "light","lights","led light",
+    "fan","switch","wire",
+    "electrical"
+  ],
+
+  "jewellery": [
+    "gold","silver","diamond",
+    "jewellery","chain","ring"
+  ],
+
+  "mobile-accessories": [
+    "mobile","phone","smartphone",
+    "iphone","android","charger",
+    "mobile cover"
+  ],
+
+  "clothing-fashion": [
+    "shirt","tshirt","dress",
+    "saree","jeans","clothing",
+    "fashion"
+  ],
+
+  "footwear": [
+    "shoes","slippers","sandals",
+    "sneakers"
+  ],
+
+  "beauty-cosmetics": [
+    "makeup","cosmetics","beauty",
+    "perfume","skincare"
+  ],
+
+  "health-wellness": [
+    "health","wellness","fitness",
+    "medical","healthcare"
+  ],
+
+  "grocery-supermarkets": [
+    "grocery","rice","oil",
+    "provisions","supermarket"
+  ],
+
+  "food-restaurants": [
+    "food","restaurant","hotel",
+    "pizza","burger","cafe"
+  ],
+
+  "sports-fitness": [
+    "gym","sports","cricket",
+    "football","fitness equipment"
+  ],
+
+  "kids-baby-products": [
+    "baby","kids","toys",
+    "diapers","baby products"
+  ],
+
+  "home-kitchen": [
+    "kitchen","cookware",
+    "utensils","pressure cooker"
+  ],
+
+  "hardware-tools": [
+    "tools","hardware","drill",
+    "paint","locks"
+  ],
+
+  "automobile-services": [
+    "car service","bike service",
+    "car wash","mechanic",
+    "vehicle service"
+  ],
+
+  "travel-tourism": [
+    "travel","tourism","hotel booking",
+    "tour package","flight"
+  ],
+
+  "education-books": [
+    "school","college","books",
+    "tuition","courses"
+  ],
+
+  "gifts-lifestyle": [
+    "gifts","gift items",
+    "watches","lifestyle"
+  ],
+
+  "agriculture-farming": [
+    "agriculture","farming",
+    "seeds","fertilizer"
+  ],
+
+  "services-others": [
+    "services","repair",
+    "consultancy","other services"
+  ]
+};
+
+function findMatchingCategories(keyword){
+
+  const q = keyword.trim().toLowerCase();
+
+  if(!q) return [];
+
+  return categories.filter(category => {
+
+    const slug = category.slug;
+
+    const aliases = categoryKeywords[slug] || [];
+
+    return category.name.toLowerCase().includes(q) ||
+      aliases.some(word =>
+        word.toLowerCase().includes(q) ||
+        q.includes(word.toLowerCase())
+      );
+  });
+}
+
+function showCategorySuggestions(keyword){
+
+  const box = $("searchSuggestions");
+
+  if(!box) return;
+
+  const matches = findMatchingCategories(keyword);
+
+  if(!keyword.trim() || !matches.length){
+    box.classList.remove("show");
+    box.innerHTML = "";
+    return;
+  }
+
+  box.innerHTML = matches.map(category => `
+    <a class="search-suggestion"
+       href="category.html?id=${encodeURIComponent(category.id)}">
+
+      <span class="search-suggestion-icon">
+  ${
+    category.image_url
+    ? `<img src="${escapeHTML(category.image_url)}"
+         alt="${escapeHTML(category.name)}">`
+    : escapeHTML(category.icon || "✦")
+  }
 </span>
 
-      <img src="${escapeHTML(w.image)}"
-           alt="${escapeHTML(w.name || "Website")}"
-           loading="lazy">
-
-      <h3>${escapeHTML(w.name || "Website")}</h3>
-
-      <p>${escapeHTML(w.description || "Visit official website")}</p>
-
-      <span class="website-visit-button">
-        OPEN WEBSITE ↗
+      <span>
+        <strong>${escapeHTML(category.name)}</strong>
+        <small>Explore category offers</small>
       </span>
+
+      <span style="margin-left:auto">›</span>
 
     </a>
   `).join("");
 
-  track.innerHTML = cards + cards;
+  box.classList.add("show");
 }
-/* =====================================================
-HOMEPAGE MEDIA
-===================================================== */
-
-function renderHomepageMedia(){
-
-renderHero();
-
-renderVideo();
-
-renderTicker();
-
-renderBanners();
-
-renderLogos();
-
-renderFeaturedBrands();
-
-renderFeaturedWebsites();
-
-startHeroSlider();
-
-}
-
-/* =====================================================
-UPLOAD MODAL
-===================================================== */
-
-function openUpload(){
-
-$("#overlay").classList.add("active");
-
-$("#sheet").classList.add("active");
-
-$("#uploadChoice").classList.remove("hidden");
-
-$("#uploadForm").classList.add("hidden");
-
-$("#adminPanel").classList.add("hidden");
-
-$("#sheetTitle").textContent="What are you posting?";
-
-}
-
-function closeSheet(){
-
-$("#overlay").classList.remove("active");
-
-$("#sheet").classList.remove("active");
-
-}
-
-function backToUploadChoice(){
-
-$("#uploadChoice").classList.remove("hidden");
-
-$("#uploadForm").classList.add("hidden");
-
-$("#sheetTitle").textContent="What are you posting?";
-
-}
-
-/* =====================================================
-UPLOAD FORM
-===================================================== */
-
-function showUploadForm(mode){
-
-uploadMode=mode;
-
-selectedPosterImage=null;
-
-$("#uploadChoice").classList.add("hidden");
-
-$("#uploadForm").classList.remove("hidden");
-
-$("#sheetTitle").textContent=
-
-mode==="offer"
-
-?"Post an Offer"
-
-:"Post an Advertisement";
-
-$("#postCategory").innerHTML=
-
-`<option value="">Select category</option>`+
-
-CATEGORIES.map((category,index)=>`
-
-<option value="${index}">
-
-${category[1]} ${escapeHTML(category[0])}
-
-</option>
-
-`).join("");
-
-$("#postOfferType").innerHTML=
-
-`<option value="">Select offer type</option>`+
-
-OFFER_TYPES.map(type=>`
-
-<option value="${escapeHTML(type)}">
-
-${escapeHTML(type)}
-
-</option>
-
-`).join("");
-
-$("#offerTypeWrapper").style.display=
-
-mode==="offer"?"block":"none";
-
-$("#businessName").value="";
-
-$("#posterTitle").value="";
-
-$("#businessArea").value="";
-
-$("#businessContact").value="";
-
-$("#businessAddress").value="";
-$("#businessWhatsApp").value="";
-$("#businessInstagram").value="";
-  $("#businessWebsite").value="";
-
-$("#validUntil").value="";
-
-$("#posterFile").value="";
-
-$("#uploadFileName").textContent="Choose your poster image";
-
-$("#uploadDrop").querySelector("img")?.remove();
-
-$("#uploadError").textContent="";
-
-}
-
-/* =====================================================
-AUTO IMAGE COMPRESSION — MAX 500 KB
-===================================================== */
-async function compressImageTo500KB(file,maxBytes=500*1024){
-if(!file||!file.type.startsWith("image/"))return file;
-const image=await new Promise((resolve,reject)=>{
-const url=URL.createObjectURL(file);const img=new Image();
-img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
-img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Unable to read image"))};img.src=url;
-});
-let width=image.naturalWidth,height=image.naturalHeight;
-const maxDimension=2200;
-if(Math.max(width,height)>maxDimension){const scale=maxDimension/Math.max(width,height);width=Math.round(width*scale);height=Math.round(height*scale)}
-const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
-const ctx=canvas.getContext("2d");ctx.drawImage(image,0,0,width,height);
-let quality=.88,blob=await new Promise(r=>canvas.toBlob(r,"image/webp",quality));
-while(blob&&blob.size>maxBytes&&quality>.35){quality-=.08;blob=await new Promise(r=>canvas.toBlob(r,"image/webp",quality))}
-while(blob&&blob.size>maxBytes&&Math.max(canvas.width,canvas.height)>700){const scale=.85;canvas.width=Math.round(canvas.width*scale);canvas.height=Math.round(canvas.height*scale);ctx.drawImage(image,0,0,canvas.width,canvas.height);blob=await new Promise(r=>canvas.toBlob(r,"image/webp",quality))}
-if(!blob)throw new Error("Compression not supported");
-return new File([blob],file.name.replace(/\.[^.]+$/i,"")+".webp",{type:"image/webp",lastModified:Date.now()});
-}
-
-/* =====================================================
-IMAGE UPLOAD PREVIEW
-===================================================== */
-
-$("#posterFile").addEventListener("change",function(event){
-
-const file=event.target.files[0];
-
-if(!file)return;
-
-if(!file.type.startsWith("image/")){
-
-$("#uploadError").textContent="Please select an image file.";
-
-return;
-
-}
-
-compressImageTo500KB(file).then(compressed=>{
-const reader=new FileReader();
-reader.onload=function(){
-selectedPosterImage=reader.result;
-$("#uploadFileName").textContent=file.name+" · compressed to "+Math.round(compressed.size/1024)+" KB";
-$("#uploadDrop").querySelector("img")?.remove();
-const image=document.createElement("img");
-image.src=selectedPosterImage;
-image.alt="Poster Preview";
-$("#uploadDrop").appendChild(image);
-};
-reader.readAsDataURL(compressed);
-}).catch(err=>{
-$("#uploadError").textContent="Image compression failed. Please choose another image.";
-console.error(err);
-});
-
-});
-
-/* =====================================================
-SUBMIT POST
-===================================================== */
-
-/* =====================================================
-AREAONE PUBLIC SUPABASE POSTS — CLOUD UPLOAD + PUBLIC DISPLAY
-===================================================== */
-const AREAONE_POSTS_TABLE = "areaone_posts";
-const AREAONE_POSTS_BUCKET = "areaone-posters";
-
-function areaOneHeaders(extra={}){
-  return {
-    "apikey":AREAONE_SUPABASE_PUBLISHABLE_KEY,
-    "Authorization":"Bearer "+AREAONE_SUPABASE_PUBLISHABLE_KEY,
-    ...extra
-  };
-}
-
-function dataUrlToBlob(dataUrl){
-  const parts=dataUrl.split(",");
-  const mime=(parts[0].match(/:(.*?);/)||[])[1]||"image/webp";
-  const binary=atob(parts[1]);
-  const bytes=new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
-  return new Blob([bytes],{type:mime});
-}
-
-async function uploadAreaOnePosterPublic(dataUrl){
-  const blob=dataUrlToBlob(dataUrl);
-  if(blob.size>500*1024)throw new Error("Compressed poster exceeds 500 KB. Please choose another image.");
-  const fileName="posters/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+".webp";
-  const uploadUrl=AREAONE_SUPABASE_URL+"/storage/v1/object/"+AREAONE_POSTS_BUCKET+"/"+fileName;
-  const response=await fetch(uploadUrl,{
-    method:"POST",
-    headers:areaOneHeaders({"Content-Type":"image/webp","x-upsert":"false"}),
-    body:blob
-  });
-  if(!response.ok){const detail=await response.text();throw new Error("Poster upload failed: "+detail);}
-  return AREAONE_SUPABASE_URL+"/storage/v1/object/public/"+AREAONE_POSTS_BUCKET+"/"+fileName;
-}
-
-async function submitPoster(){
-  const business=$("#businessName").value.trim();
-  const category=$("#postCategory").value;
-  const title=$("#posterTitle").value.trim();
-  const area=$("#businessArea").value.trim();
-  const contact=$("#businessContact").value.trim();
-  const address=$("#businessAddress").value.trim();
-  const whatsapp=$("#businessWhatsApp").value.trim();
-  const instagram=$("#businessInstagram").value.trim();
-  const website=$( "#businessWebsite" ).value.trim();
-  const offerType=$("#postOfferType").value;
-  const validUntil=$("#validUntil").value;
-  const error=$("#uploadError");
-  error.textContent="";
-
-  if(!business){error.textContent="Enter your business name.";return;}
-  if(category===""){error.textContent="Select your category.";return;}
-  if(uploadMode==="offer"&&!offerType){error.textContent="Select offer type.";return;}
-  if(!selectedPosterImage){error.textContent="Choose your poster image.";return;}
-
-  const submitButton=document.querySelector("button[onclick='submitPoster()']");
-  if(submitButton){submitButton.disabled=true;submitButton.textContent="Uploading...";}
-
-  try{
-    const publicImageUrl=await uploadAreaOnePosterPublic(selectedPosterImage);
-    const payload={
-      post_type:uploadMode==="offer"?"offer":"advertisement",
-      business,
-      category:Number(category),
-      title,
-      area,
-      address,
-      contact,
-      whatsapp,
-      instagram,
-      website_url:website,
-      image_url:publicImageUrl,
-      offer_type:uploadMode==="offer"?offerType:"",
-      valid_until:validUntil||"",
-      fresh:true,
-      is_active:true
-    };
-    const response=await fetch(AREAONE_SUPABASE_URL+"/rest/v1/"+AREAONE_POSTS_TABLE,{
-      method:"POST",
-      headers:areaOneHeaders({"Content-Type":"application/json","Prefer":"return=representation"}),
-      body:JSON.stringify(payload)
-    });
-    if(!response.ok){const detail=await response.text();throw new Error("Post save failed: "+detail);}
-    const rows=await response.json();
-    const row=rows[0]||{};
-    const item={
-      cloudId:row.id,
-      business:row.business||business,
-      category:Number(row.category??category),
-      title:row.title||title,
-      area:row.area||area,
-      address:row.address||address,
-      contact:row.contact||contact,
-      whatsapp:row.whatsapp||whatsapp,
-      instagram:row.instagram||instagram,
-      websiteUrl:row.website_url||website,
-      image:row.image_url||publicImageUrl,
-      offerType:row.offer_type||offerType,
-      validUntil:row.valid_until||validUntil,
-      fresh:true,
-      createdAt:row.created_at?new Date(row.created_at).getTime():Date.now(),
-    };
-    if(uploadMode==="offer")data.offers.unshift(item);else data.ads.unshift(item);
-    saveData();
-    renderOffers();renderAdvertisements();
-    closeSheet();
-    toast(uploadMode==="offer"?"Offer published publicly!":"Advertisement published publicly!");
-  }catch(err){
-    console.error(err);
-    error.textContent=err.message||"Upload failed. Please try again.";
-  }finally{
-    if(submitButton){submitButton.disabled=false;submitButton.textContent="Publish Poster";}
-  }
-}
-
-/* =====================================================
-AREAONE PUBLIC POSTS SYNC - FIXED
-SUPABASE IS THE SOURCE OF TRUTH
-===================================================== */
-
-async function syncAreaOnePublicPosts(){
-
-  try{
-
-  const endpoint =
-  AREAONE_SUPABASE_URL +
-  "/rest/v1/" +
-  AREAONE_POSTS_TABLE +
-  "?select=*&is_active=eq.true&order=created_at.desc";
-
-    const response = await fetch(endpoint,{
-      method:"GET",
-      headers:areaOneHeaders({
-        "Accept":"application/json"
-      })
-    });
-
-    if(!response.ok){
-
-      throw new Error(
-        "Public posts fetch failed ("+
-        response.status+
-        ")"
-      );
-
-    }
-
-    const rows = await response.json();
-
-    if(!Array.isArray(rows)){
-
-      throw new Error("Invalid Supabase response");
-
-    }
-
-    /* =========================================
-       CLOUD OFFERS
-    ========================================= */
-
-    const cloudOffers = rows
-      .filter(r => r.post_type === "offer")
-      .map(r => ({
-
-        cloudId:r.id,
-
-        business:r.business,
-
-        category:Number(r.category),
-
-        title:r.title || "",
-
-        area:r.area || "",
-
-        address:r.address || "",
-
-        contact:r.contact || "",
-
-        whatsapp:r.whatsapp || "",
-
-        instagram:r.instagram || "",
-
-        websiteUrl:r.website_url||"",
-
-        image:r.image_url,
-
-        offerType:r.offer_type || "",
-
-        validUntil:r.valid_until || "",
-
-        fresh:r.fresh !== false,
-
-        createdAt:r.created_at
-          ? new Date(r.created_at).getTime()
-          : Date.now(),
-
-      }));
-
-
-    /* =========================================
-       CLOUD ADVERTISEMENTS
-    ========================================= */
-
-    const cloudAds = rows
-      .filter(r => r.post_type === "advertisement")
-      .map(r => ({
-
-        cloudId:r.id,
-
-        business:r.business,
-
-        category:Number(r.category),
-
-        title:r.title || "",
-
-        area:r.area || "",
-
-        address:r.address || "",
-
-        contact:r.contact || "",
-
-        whatsapp:r.whatsapp || "",
-
-        instagram:r.instagram || "",
-
-        websiteUrl:r.website_url || "",
-
-        image:r.image_url,
-
-        offerType:r.offer_type || "",
-
-        validUntil:r.valid_until || "",
-
-        fresh:r.fresh !== false,
-
-        createdAt:r.created_at
-          ? new Date(r.created_at).getTime()
-          : Date.now(),
-
-      }));
-
-
-    /* =========================================
-       IMPORTANT FIX
-
-       SUPABASE = SOURCE OF TRUTH
-
-       Deleted posts will not come back from
-       localStorage.
-
-       No deleted advertisement will remain
-       as a local-only post.
-    ========================================= */
-
-    data.offers = cloudOffers;
-
-    data.ads = cloudAds;
-
-
-    /* =========================================
-       SAVE CLOUD DATA TO LOCAL CACHE
-    ========================================= */
-
-    saveData();
-
-
-    /* =========================================
-       REFRESH HOMEPAGE
-    ========================================= */
-
-    renderOffers();
-
-    renderAdvertisements();
-
-
-    console.log(
-      "AREAONE SYNC SUCCESS",
-      {
-        offers:cloudOffers.length,
-        advertisements:cloudAds.length
-      }
-    );
-
-
-  }catch(err){
-
-    /* =========================================
-       OFFLINE FALLBACK
-
-       If Supabase fails, existing local data
-       remains available.
-    ========================================= */
-
-    console.warn(
-      "AREAONE public posts sync failed:",
-      err
-    );
-
-  }
-
-}
-/* =====================================================
-CONTACT
-===================================================== */
-
-function contactBusiness(number){
-
-if(!number)return;
-
-const clean=String(number).replace(/\D/g,"");
-
-if(clean.length>=10){
-
-window.open("https://wa.me/"+clean,"_blank");
-
-}else{
-
-toast("Contact: "+number);
-
-}
-
-}
-
-/* =====================================================
-ADMIN PANEL
-===================================================== */
-
-function openAdmin(){
-
-$("#overlay").classList.add("active");
-
-$("#sheet").classList.add("active");
-
-$("#uploadChoice").classList.add("hidden");
-
-$("#uploadForm").classList.add("hidden");
-
-$("#adminPanel").classList.remove("hidden");
-
-$("#sheetTitle").textContent="AREAONE Admin Studio";
-
-activeAdminTab="homepage";
-
-renderAdminContent();
-
-}
-
-/* =====================================================
-ADMIN TABS
-===================================================== */
-
-function adminTab(tab,button){
-
-activeAdminTab=tab;
-
-document.querySelectorAll(".admin-tab").forEach(btn=>{
-
-btn.classList.remove("active");
-
-});
-
-button.classList.add("active");
-
-renderAdminContent();
-
-}
-
-/* =====================================================
-ADMIN CONTENT
-===================================================== */
-
-function renderAdminContent(){
-
-const container=$("#adminContent");
-
-if(activeAdminTab==="homepage"){
-
-container.innerHTML=`
-
-<div class="admin-container">
-
-<h3 class="admin-title">
-
-Homepage Media Upload
-
-</h3>
-
-<div class="admin-box">
-
-<h3>Upload Hero Poster</h3>
-
-<form onsubmit="adminUpload(event,'hero')">
-
-<label class="form-label">
-Poster Title / Text
-</label>
-
-<input class="form-input"
-name="text"
-placeholder="Optional hero text">
-
-<label class="form-label">
-Hero Image
-</label>
-
-<input class="form-input"
-type="file"
-name="file"
-accept="image/*"
-required>
-
-<button class="submit-button">
-
-Publish Hero
-
-</button>
-
-</form>
-
-</div>
-
-<div class="admin-box">
-
-<h3>Upload Video</h3>
-
-<form onsubmit="adminUpload(event,'video')">
-
-<label class="form-label">
-Video Title
-</label>
-
-<input class="form-input"
-name="title"
-placeholder="Your video title">
-
-<label class="form-label">
-Description
-</label>
-
-<input class="form-input"
-name="description"
-placeholder="Video description">
-
-<label class="form-label">
-Video File
-</label>
-
-<input class="form-input"
-type="file"
-name="file"
-accept="video/*"
-required>
-
-<button class="submit-button">
-
-Publish Video
-
-</button>
-
-</form>
-
-</div>
-
-<div class="admin-box">
-
-<h3>Scrolling Text</h3>
-
-<form onsubmit="adminUpload(event,'ticker')">
-
-<textarea class="form-textarea"
-name="text"
-placeholder="Enter scrolling text"
-required></textarea>
-
-<button class="submit-button">
-
-Update Scrolling Text
-
-</button>
-
-</form>
-
-</div>
-
-<div class="admin-box">
-
-<h3>Upload Banner</h3>
-
-<form onsubmit="adminUpload(event,'banner')">
-
-<input class="form-input"
-name="text"
-placeholder="Banner caption">
-
-<input class="form-input"
-type="file"
-name="file"
-accept="image/*"
-required>
-
-<button class="submit-button">
-
-Publish Banner
-
-</button>
-
-</form>
-
-</div>
-
-<div class="admin-box">
-
-<h3>Upload Brand Logo</h3>
-
-<form onsubmit="adminUpload(event,'logo')">
-
-<input class="form-input"
-name="text"
-placeholder="Brand name">
-
-<input class="form-input"
-type="file"
-name="file"
-accept="image/*"
-required>
-
-<button class="submit-button">
-
-Publish Logo
-
-</button>
-
-</form>
-
-</div>
-
-<div class="admin-box">
-
-<h3>Existing Homepage Media</h3>
-
-<div class="admin-list" id="adminMediaList">
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-renderAdminMediaList();
-
-}
-
-else if(activeAdminTab==="posts"){
-
-container.innerHTML=`
-
-<div class="admin-container">
-
-<div class="admin-box">
-
-<h3>Advertisements</h3>
-
-<div class="admin-list">
-
-${data.ads.length
-
-?data.ads.map((item,index)=>`
-
-<div class="admin-item">
-
-<span>
-
-${escapeHTML(item.business)}
-
-· ${escapeHTML(item.title||"Advertisement")}
-
-</span>
-
-<button class="delete-button"
-
-onclick="deletePost('ads',${index})">
-
-Delete
-
-</button>
-
-</div>
-
-`).join("")
-
-:"No advertisements"}
-
-</div>
-
-</div>
-
-<div class="admin-box">
-
-<h3>Offers</h3>
-
-<div class="admin-list">
-
-${data.offers.length
-
-?data.offers.map((item,index)=>`
-
-<div class="admin-item">
-
-<span>
-
-${escapeHTML(item.business)}
-
-· ${escapeHTML(item.offerType)}
-
-</span>
-
-<button class="delete-button"
-
-onclick="deletePost('offers',${index})">
-
-Delete
-
-</button>
-
-</div>
-
-`).join("")
-
-:"No offers"}
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-}
-
-else{
-
-container.innerHTML=`
-
-<div class="admin-container">
-
-<div class="admin-box">
-
-<h3>Prototype Information</h3>
-
-<p style="font-size:12px;line-height:1.7">
-
-This version uses browser localStorage.
-
-Homepage media and uploaded posters remain in this browser.
-
-For a live multi-user website, connect Supabase Storage and database.
-
-</p>
-
-</div>
-
-<div class="admin-box">
-
-<h3>Data Management</h3>
-
-<button class="submit-button"
-
-onclick="clearPrototypeData()">
-
-Reset Prototype Data
-
-</button>
-
-</div>
-
-</div>
-
-`;
-
-}
-
-}
-
-/* =====================================================
-ADMIN MEDIA LIST
-===================================================== */
-
-function renderAdminMediaList(){
-
-const element=$("#adminMediaList");
-
-if(!element)return;
-
-let list=[];
-
-data.hero.forEach((item,index)=>{
-
-list.push({
-
-type:"hero",
-
-index:index,
-
-name:"Hero Poster "+(index+1)
-
-});
-
-});
-
-data.banners.forEach((item,index)=>{
-
-list.push({
-
-type:"banner",
-
-index:index,
-
-name:"Banner "+(index+1)
-
-});
-
-});
-
-data.logos.forEach((item,index)=>{
-
-list.push({
-
-type:"logo",
-
-index:index,
-
-name:"Logo "+(index+1)
-
-});
-
-});
-
-if(data.video){
-
-list.push({
-
-type:"video",
-
-index:0,
-
-name:"Homepage Video"
-
-});
-
-}
-
-if(data.ticker){
-
-list.push({
-
-type:"ticker",
-
-index:0,
-
-name:"Scrolling Text"
-
-});
-
-}
-
-element.innerHTML=list.length
-
-?list.map(item=>`
-
-<div class="admin-item">
-
-<span>${escapeHTML(item.name)}</span>
-
-<button class="delete-button"
-
-onclick="deleteMedia('${item.type}',${item.index})">
-
-Delete
-
-</button>
-
-</div>
-
-`).join("")
-
-:"No uploaded media yet.";
-
-}
-
-/* =====================================================
-ADMIN UPLOAD
-===================================================== */
-
-function adminUpload(event,type){
-
-event.preventDefault();
-
-const form=event.target;
-
-const file=form.querySelector('[name="file"]')?.files[0];
-
-const text=form.querySelector('[name="text"]')?.value||"";
-
-const title=form.querySelector('[name="title"]')?.value||"";
-
-const description=form.querySelector('[name="description"]')?.value||"";
-
-if(type==="ticker"){
-
-data.ticker=text;
-
-saveData();
-
-renderHomepageMedia();
-
-renderAdminContent();
-
-toast("Scrolling text updated!");
-
-return;
-
-}
-
-if(!file){
-
-toast("Choose a file first.");
-
-return;
-
-}
-
-const reader=new FileReader();
-
-reader.onload=function(){
-
-const imageOrVideo=reader.result;
-
-if(type==="hero"){
-
-data.hero.unshift({
-
-image:imageOrVideo,
-
-text:text
-
-});
-
-heroIndex=0;
-
-}
-
-if(type==="video"){
-
-data.video=imageOrVideo;
-
-data.videoTitle=title||"Your business deserves attention.";
-
-data.videoDescription=description||"Discover local brands, shops, products and services through AREAONE.";
-
-}
-
-if(type==="banner"){
-
-data.banners.unshift({
-
-image:imageOrVideo,
-
-text:text
-
-});
-
-}
-
-if(type==="logo"){
-
-data.logos.unshift({
-
-image:imageOrVideo,
-
-text:text
-
-});
-
-}
-
-saveData();
-
-renderHomepageMedia();
-
-renderAdminContent();
-
-toast(type+" published successfully!");
-
-};
-
-reader.readAsDataURL(file);
-
-}
-
-/* =====================================================
-DELETE MEDIA
-===================================================== */
-
-function deleteMedia(type,index){
-
-if(type==="hero"){
-
-data.hero.splice(index,1);
-
-}
-
-if(type==="banner"){
-
-data.banners.splice(index,1);
-
-}
-
-if(type==="logo"){
-
-data.logos.splice(index,1);
-
-}
-
-if(type==="video"){
-
-data.video="";
-
-}
-
-if(type==="ticker"){
-
-data.ticker="";
-
-}
-
-saveData();
-
-renderHomepageMedia();
-
-renderAdminContent();
-
-toast("Media deleted");
-
-}
-
-/* =====================================================
-DELETE POST
-===================================================== */
-
-function deletePost(type,index){
-
-if(!confirm("Delete this post?"))return;
-
-data[type].splice(index,1);
-
-saveData();
-
-renderOffers();
-
-renderAdvertisements();
-
-renderAdminContent();
-
-toast("Post deleted");
-
-}
-
-/* =====================================================
-RESET
-===================================================== */
-
-function clearPrototypeData(){
-
-if(!confirm("Reset all AREAONE prototype data?"))return;
-
-data=defaultData();
-
-saveData();
-
-renderAll();
-
-renderAdminContent();
-
-toast("Prototype reset");
-
-}
-
-/* =====================================================
-START
-===================================================== */
-
-renderAll();
-
-/* =====================================================
-AREAONE SUPABASE HOMEPAGE CMS SYNC (ADDITIVE)
-- Pulls published homepage content from Supabase.
-- Keeps existing local offers/ads and Admin Studio data intact.
-- If Supabase is unavailable, the existing local homepage remains.
-===================================================== */
-const AREAONE_SUPABASE_URL = "https://rnqpknjsqusfcjvvwrhy.supabase.co";
-const AREAONE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-nZYVR2zSuPZo9IL_PZV9g_VHRo5H9a";
-const AREAONE_CMS_TABLE = "areaone_homepage_content";
-
-async function syncAreaOneHomepageFromSupabase(){
-  try{
-    const endpoint = AREAONE_SUPABASE_URL + "/rest/v1/" + AREAONE_CMS_TABLE +
-      "?select=*&is_active=eq.true&order=display_order.asc,created_at.desc";
-    const response = await fetch(endpoint, {
-      method:"GET",
-      headers:{
-        "apikey":AREAONE_SUPABASE_PUBLISHABLE_KEY,
-        "Authorization":"Bearer " + AREAONE_SUPABASE_PUBLISHABLE_KEY,
-        "Accept":"application/json",
-        "Cache-Control":"no-cache"
-      }
-    });
-    if(!response.ok) throw new Error("Supabase CMS request failed ("+response.status+"): "+await response.text());
-    const rows = await response.json();
-    if(!Array.isArray(rows)) throw new Error("Unexpected CMS response");
-
-    // A successful CMS response is authoritative for all managed homepage content.
-    // Empty CMS lists clear stale localStorage content instead of resurrecting deleted media.
-    const heroes = rows.filter(r=>r.content_type==="hero" && r.media_url);
-    const videos = rows.filter(r=>r.content_type==="video" && r.media_url);
-    const ticker = rows.find(r=>r.content_type==="scrolling_text" && r.content_text);
-    const banners = rows.filter(r=>r.content_type==="banner" && r.media_url);
-    const logos = rows.filter(r=>r.content_type==="brand_logo" && r.media_url);
-    const featured = rows.filter(r=>r.content_type==="featured_brand" && r.media_url);
-    const websites = rows.filter(r=>r.content_type==="featured_website" && r.media_url);
-
-    data.hero=heroes.map(r=>({image:r.media_url,text:r.content_text||r.title||"",title:r.title||"",link:r.target_url||""}));
-    heroIndex=0;
-    const v=videos[0];
-    data.video=v?.media_url||"";
-    data.videoTitle=v?.title||"Your business deserves attention.";
-    data.videoDescription=v?.content_text||"Discover local brands, shops, products and services through AREAONE.";
-    data.ticker=ticker?.content_text||"";
-    data.banners=banners.map(r=>({image:r.media_url,text:r.title||"",link:r.target_url||""}));
-    data.logos=logos.map(r=>({image:r.media_url,text:r.title||"Brand",link:r.target_url||"",metadata:r.metadata||{}}));
-    data.featuredBrands=featured.map(r=>({image:r.media_url,name:r.title||"Featured Brand",link:r.target_url||"",category:r.metadata?.category||"",location:r.metadata?.location||"",description:r.metadata?.description||"",whatsapp:r.metadata?.whatsapp||""}));
-    data.featuredWebsites=websites.map(r=>({
-  image:r.media_url,
-  name:r.title||"Website",
-  link:r.target_url||"",
-  description:r.content_text||"",
-  category:r.metadata?.category||""
-}));
-    saveData();
-    renderHomepageMedia();
-    console.info("AREAONE: Supabase homepage CMS synced",rows.length,"active row(s)");
-  }catch(error){
-    // On network/API failure keep cached content; only a successful response can clear it.
-    console.warn("AREAONE: Supabase CMS sync skipped; cached homepage content remains.",error);
-  }
-}
-
-// Cloud offers/advertisements and homepage CMS sync run after the initial local render.
-syncAreaOnePublicPosts();
-syncAreaOneHomepageFromSupabase();
-
-</script>
-
-<script>
   
-/* THE ADS LOADER CONTROL */
+/* =========================================
+   12. SEARCH
+========================================= */
 
-(function () {
+$("searchInput").addEventListener("input",event => {
 
-  const loader = document.getElementById("theads-loader");
+  const value = event.target.value;
 
-  if (!loader) return;
+  showCategorySuggestions(value);
 
-  let minimumTimePassed = false;
-  let pageLoaded = document.readyState === "complete";
+  clearTimeout(searchTimer);
 
-  function hideLoader() {
-    if (minimumTimePassed && pageLoaded) {
-      loader.classList.add("hide");
+  searchTimer = setTimeout(() => {
+    loadOffers(value);
+  },350);
 
-      setTimeout(function () {
-        loader.remove();
-      }, 600);
-    }
-  }
+});
 
-  setTimeout(function () {
-    minimumTimePassed = true;
-    hideLoader();
-  }, 3000);
+$("searchInput").addEventListener("keydown",event => {
 
-  window.addEventListener("load", function () {
-    pageLoaded = true;
-    hideLoader();
-  });
+  if(event.key === "Enter"){
 
-})();
+    clearTimeout(searchTimer);
 
-  </script>
-
-<script>
-
-(function () {
-
-  const modal = document.createElement("div");
-  modal.className = "image-preview-modal";
-
-  modal.innerHTML = `
-    <button class="image-preview-close" aria-label="Close">&times;</button>
-
-    <button class="image-preview-prev" aria-label="Previous poster">&#10094;</button>
-
-    <div class="image-preview-stage">
-      <img src="" alt="Full image preview">
-    </div>
-
-    <button class="image-preview-next" aria-label="Next poster">&#10095;</button>
-
-    <div class="image-preview-count"></div>
-  `;
-
-  document.body.appendChild(modal);
-
-  const previewImage = modal.querySelector("img");
-  const prevButton = modal.querySelector(".image-preview-prev");
-  const nextButton = modal.querySelector(".image-preview-next");
-  const countLabel = modal.querySelector(".image-preview-count");
-  const stage = modal.querySelector(".image-preview-stage");
-
-  let gallery = [];
-  let currentIndex = 0;
-  let touchStartX = 0;
-  let touchStartY = 0;
-
-  const style = document.createElement("style");
-
-  style.textContent = `
-    .image-preview-modal {
-      touch-action: pan-y;
-    }
-
-    .image-preview-stage {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      touch-action: pan-y;
-    }
-
-    .image-preview-stage img {
-      max-width: 92%;
-      max-height: 85%;
-      object-fit: contain;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .image-preview-prev,
-    .image-preview-next {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 100002;
-      width: 42px;
-      height: 52px;
-      border-radius: 12px;
-      background: rgba(255,255,255,.18);
-      color: white;
-      font-size: 25px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .image-preview-prev {
-      left: 12px;
-    }
-
-    .image-preview-next {
-      right: 12px;
-    }
-
-    .image-preview-count {
-      position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: white;
-      background: rgba(0,0,0,.45);
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      z-index: 100002;
-    }
-
-    .image-preview-modal.single-image .image-preview-prev,
-    .image-preview-modal.single-image .image-preview-next,
-    .image-preview-modal.single-image .image-preview-count {
-      display: none;
-    }
-  `;
-
-  document.head.appendChild(style);
-
-  function updatePreview() {
-
-    if (!gallery.length) return;
-
-    previewImage.src = gallery[currentIndex];
-
-    countLabel.textContent =
-      (currentIndex + 1) + " / " + gallery.length;
-
-    modal.classList.toggle("single-image", gallery.length <= 1);
-  }
-
-  function openGallery(images, selectedIndex) {
-
-    gallery = images.filter(Boolean);
-
-    if (!gallery.length) return;
-
-    currentIndex = Math.max(
-      0,
-      Math.min(selectedIndex || 0, gallery.length - 1)
+    const matches = findMatchingCategories(
+      event.target.value
     );
 
-    updatePreview();
-
-    modal.classList.add("active");
-
-    document.body.style.overflow = "hidden";
-  }
-
-  function closePreview() {
-
-    modal.classList.remove("active");
-
-    previewImage.src = "";
-
-    gallery = [];
-
-    document.body.style.overflow = "";
-
-  }
-
-  function showNext() {
-
-    if (gallery.length <= 1) return;
-
-    currentIndex = (currentIndex + 1) % gallery.length;
-
-    updatePreview();
-
-  }
-
-  function showPrevious() {
-
-    if (gallery.length <= 1) return;
-
-    currentIndex =
-      (currentIndex - 1 + gallery.length) % gallery.length;
-
-    updatePreview();
-
-  }
-
-  prevButton.addEventListener("click", function (e) {
-    e.stopPropagation();
-    showPrevious();
-  });
-
-  nextButton.addEventListener("click", function (e) {
-    e.stopPropagation();
-    showNext();
-  });
-
-  document.addEventListener("click", function (e) {
-
-    if (e.target.closest("a, .hero-controls")) return;
-
-    const heroSlide = e.target.closest("#hero .hero-slide");
-
-    if (heroSlide) {
-
-      const images = Array.from(
-        document.querySelectorAll("#hero .hero-slide .hero-background img")
-      ).map(img => img.src);
-
-      const index = Array.from(
-        document.querySelectorAll("#hero .hero-slide")
-      ).indexOf(heroSlide);
-
-      openGallery(images, index);
-
+    if(matches.length === 1){
+      window.location.href =
+        "category.html?id=" +
+        encodeURIComponent(matches[0].id);
       return;
     }
 
-    const banner = e.target.closest("#bannerTrack .banner");
+    loadOffers(event.target.value);
+  }
 
-    if (banner) {
+});
 
-      const images = Array.from(
-        document.querySelectorAll("#bannerTrack .banner img")
-      ).map(img => img.src);
+document.addEventListener("click",event => {
 
-      const index = Array.from(
-        document.querySelectorAll("#bannerTrack .banner")
-      ).indexOf(banner);
+  if(!event.target.closest(".searchbox")){
+    $("searchSuggestions").classList.remove("show");
+  }
 
-      openGallery(images, index);
+});
 
-    }
+/* =========================================
+   13. IMAGE EDITOR
+========================================= */
 
+const canvas = $("imageCanvas");
+const ctx = canvas.getContext("2d");
+
+function resetImageEditor() {
+  rotation = 0;
+  flipHorizontal = false;
+  flipVertical = false;
+  drawImagePreview();
+}
+
+function drawImagePreview() {
+  if (!currentImage) return;
+
+  const originalWidth = currentImage.width;
+  const originalHeight = currentImage.height;
+
+  const isSideways = Math.abs(rotation % 180) === 90;
+
+  const outputWidth = isSideways
+    ? originalHeight
+    : originalWidth;
+
+  const outputHeight = isSideways
+    ? originalWidth
+    : originalHeight;
+
+  const maxDimension = 1200;
+
+  const scale = Math.min(
+    1,
+    maxDimension / Math.max(outputWidth,outputHeight)
+  );
+
+  canvas.width = Math.round(outputWidth * scale);
+  canvas.height = Math.round(outputHeight * scale);
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  ctx.save();
+
+  ctx.translate(
+    canvas.width/2,
+    canvas.height/2
+  );
+
+  ctx.rotate(rotation*Math.PI/180);
+
+  ctx.scale(
+    flipHorizontal ? -1 : 1,
+    flipVertical ? -1 : 1
+  );
+
+  ctx.drawImage(
+    currentImage,
+    -originalWidth*scale/2,
+    -originalHeight*scale/2,
+    originalWidth*scale,
+    originalHeight*scale
+  );
+
+  ctx.restore();
+
+  canvas.style.display = "block";
+  $("previewPlaceholder").style.display = "none";
+
+  $("imageStatus").textContent =
+    "Image ready. Maximum upload size: 500 KB.";
+}
+
+$("posterFile").addEventListener("change",event => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    showMessage("Please select JPG, PNG or WEBP image.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const img = new Image();
+
+    img.onload = function() {
+      currentImage = img;
+      resetImageEditor();
+    };
+
+    img.onerror = function() {
+      showMessage("Unable to read this image.");
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+$("rotateLeft").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  rotation = (rotation - 90 + 360) % 360;
+  drawImagePreview();
+});
+
+$("rotateRight").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  rotation = (rotation + 90) % 360;
+  drawImagePreview();
+});
+
+$("flipH").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  flipHorizontal = !flipHorizontal;
+  drawImagePreview();
+});
+
+$("flipV").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  flipVertical = !flipVertical;
+  drawImagePreview();
+});
+
+$("resetImage").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  resetImageEditor();
+});
+
+/* =========================================
+   14. COMPRESS POSTER IMAGE
+========================================= */
+
+function canvasToBlob(canvasElement,type,quality) {
+  return new Promise(resolve => {
+    canvasElement.toBlob(
+      blob => resolve(blob),
+      type,
+      quality
+    );
   });
+}
 
-  stage.addEventListener("touchstart", function (e) {
+async function compressPoster() {
+  if (!currentImage) {
+    throw new Error("Please select an offer poster.");
+  }
 
-    touchStartX = e.changedTouches[0].screenX;
-    touchStartY = e.changedTouches[0].screenY;
+  const formats = ["image/webp","image/jpeg"];
 
-  }, { passive: true });
+  for (const format of formats) {
+    for (let quality = 0.85; quality >= 0.30; quality -= 0.10) {
+      const blob = await canvasToBlob(
+        canvas,
+        format,
+        quality
+      );
 
-  stage.addEventListener("touchend", function (e) {
-
-    const diffX = e.changedTouches[0].screenX - touchStartX;
-    const diffY = e.changedTouches[0].screenY - touchStartY;
-
-    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
-
-      if (diffX < 0) {
-        showNext();
-      } else {
-        showPrevious();
+      if (blob && blob.size <= 500*1024) {
+        return blob;
       }
+    }
+  }
 
+  throw new Error(
+    "Image is larger than 500 KB. Please choose another image."
+  );
+}
+
+/* =========================================
+   15. UPLOAD POSTER TO SUPABASE
+========================================= */
+
+async function uploadPoster(blob) {
+  const extension =
+    blob.type === "image/webp" ? "webp" : "jpg";
+
+  const fileName =
+    "offer-" +
+    Date.now() +
+    "-" +
+    Math.random().toString(36).slice(2,8) +
+    "." +
+    extension;
+
+  const {data,error} = await db.storage
+    .from(STORAGE_BUCKET)
+    .upload(fileName,blob,{
+      contentType:blob.type,
+      cacheControl:"3600",
+      upsert:false
+    });
+
+  if (error) {
+    throw error;
+  }
+
+  const {data:publicData} = db.storage
+    .from(STORAGE_BUCKET)
+    .getPublicUrl(data.path);
+
+  return publicData.publicUrl;
+}
+
+/* =========================================
+   PART 3 END
+========================================= *//* =========================================
+   16. PUBLISH OFFER
+========================================= */
+
+$("offerForm").addEventListener("submit",async event => {
+  event.preventDefault();
+
+  const submitButton = $("submitOffer");
+
+  if (submitButton.disabled) return;
+
+  const shopName = $("shopName").value.trim();
+  const categoryId = $("categorySelect").value;
+  const subcategoryId = $("subcategorySelect").value;
+  const offerTitle = $("offerTitle").value.trim();
+  const originalPrice = $("originalPrice").value;
+  const offerPrice = $("offerPrice").value;
+  const area = $("area").value.trim();
+  const phone = $("phone").value.trim();
+  const whatsapp = $("whatsapp").value.trim();
+  const instagram = $("instagram").value.trim();
+  const website = $("website").value.trim();
+  const description = $("description").value.trim();
+  const validUntil = $("validUntil").value;
+
+  if (!shopName || !categoryId || !subcategoryId ||
+      !offerTitle || !area || !phone || !validUntil) {
+    showMessage("Please fill all required fields.");
+    return;
+  }
+
+  if (!currentImage) {
+    showMessage("Please select an offer poster.");
+    return;
+  }
+
+  if (new Date(validUntil + "T23:59:59") < new Date()) {
+    showMessage("Please select a valid future date.");
+    return;
+  }
+
+  if (originalPrice && Number(originalPrice) < 0) {
+    showMessage("Original price cannot be negative.");
+    return;
+  }
+
+  if (offerPrice && Number(offerPrice) < 0) {
+    showMessage("Offer price cannot be negative.");
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "UPLOADING...";
+
+  try {
+    /* Compress image */
+    $("imageStatus").textContent =
+      "Compressing poster image...";
+
+    const posterBlob = await compressPoster();
+
+    /* Upload image */
+    $("imageStatus").textContent =
+      "Uploading poster to server...";
+
+    const posterURL = await uploadPoster(posterBlob);
+
+    /* Save offer */
+    submitButton.textContent = "PUBLISHING...";
+
+    const offerData = {
+      shop_name:shopName,
+      category:categories.find(
+        c => String(c.id) === String(categoryId)
+      )?.name || "",
+      area:area,
+      phone:phone,
+      whatsapp:whatsapp || null,
+      instagram:instagram || null,
+      website_url:website || null,
+      offer_title:offerTitle,
+      poster_url:posterURL,
+      valid_until:validUntil,
+      is_active:true,
+      post_type:"offer",
+      offer_type:"offer",
+      description:description || null,
+      category_id:categoryId,
+      subcategory_id:subcategoryId,
+      original_price:originalPrice
+        ? Number(originalPrice)
+        : null,
+      offer_price:offerPrice
+        ? Number(offerPrice)
+        : null,
+      search_keywords:[
+  shopName,
+  offerTitle,
+  area
+].filter(Boolean)
+    };
+
+    const {data,error} = await db
+      .from("offers")
+      .insert(offerData)
+      .select()
+      .single();
+
+    if (error) {
+      console.error("Offer insert error:",error);
+      throw error;
     }
 
-  }, { passive: true });
+    showMessage("Your offer has been published successfully!");
 
-  modal.querySelector(".image-preview-close")
-    .addEventListener("click", closePreview);
+    $("offerForm").reset();
 
-  modal.addEventListener("click", function (e) {
+    currentImage = null;
+    rotation = 0;
+    flipHorizontal = false;
+    flipVertical = false;
 
-    if (e.target === modal) {
-      closePreview();
-    }
+    canvas.style.display = "none";
 
-  });
+    $("previewPlaceholder").style.display = "block";
 
-  document.addEventListener("keydown", function (e) {
+    $("imageStatus").textContent =
+      "Final upload maximum 500 KB.";
 
-    if (!modal.classList.contains("active")) return;
+    $("subcategorySelect").innerHTML =
+      '<option value="">Select category first</option>';
 
-    if (e.key === "Escape") closePreview();
+    $("subcategorySelect").disabled = true;
 
-    if (e.key === "ArrowRight") showNext();
+    closeModal("postModal");
 
-    if (e.key === "ArrowLeft") showPrevious();
+    await loadOffers("",false);
 
-  });
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
 
-})();
+  } catch(error) {
+    console.error(error);
+
+    showMessage(
+      "Unable to publish offer: " +
+      (error.message || "Please try again.")
+    );
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "PUBLISH OFFER";
+  }
+});
+
+/* =========================================
+   17. INITIALIZE HOMEPAGE
+========================================= */
+
+async function initializeHomepage() {
+  await Promise.allSettled([
+    loadCategories(),
+    loadHomepageMedia(),
+    loadOffers("")
+  ]);
+}
+
+/* =========================================
+   18. AUTO REFRESH
+========================================= */
+
+function startAutoRefresh() {
+  if (offerRefreshTimer) {
+    clearInterval(offerRefreshTimer);
+  }
+
+  offerRefreshTimer = setInterval(() => {
+    loadOffers(currentSearchText,true);
+  },60000);
+}
+
+/* =========================================
+   19. START WEBSITE
+========================================= */
+
+document.addEventListener("DOMContentLoaded",async () => {
+
+  await initializeHomepage();
+
+  startAutoRefresh();
+
+});
+
+/* =========================================
+   END OF 59 MINS SALES STORE INDEX
+========================================= */
 
 </script>
-
-  
 
 </body>
 </html>

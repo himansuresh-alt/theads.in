@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+
+<title>Category Offers | 59 Mins Sales Store</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --bg:#f5f6f8;
+  --white:#ffffff;
+  --ink:#172b4d;
+  --muted:#778294;
+  --orange:#ff7a1a;
+  --line:#e7eaf0;
+  --green:#159b62;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+button,input{
+  font:inherit;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#fff;
+  padding:12px 16px;
+  border-bottom:1px solid var(--line);
+}
+
+.topline{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.back{
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:50%;
+  background:#f0f3f7;
+  color:var(--ink);
+  font-size:25px;
+}
+
+.brand{
+  font-size:22px;
+  font-weight:950;
+  letter-spacing:-1px;
+}
+
+.brand span{
+  color:var(--orange);
+}
+
+.tagline{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 14px 45px;
+}
+
+.category-hero{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  margin-bottom:18px;
+}
+
+.category-cover{
+  height:145px;
+  background:linear-gradient(120deg,#172b4d,#365b8b);
+  position:relative;
+  overflow:hidden;
+}
+
+.category-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.category-cover:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#172b4d88,transparent);
+  pointer-events:none;
+}
+
+.category-info{
+  padding:15px;
+}
+
+.category-title{
+  font-size:23px;
+  font-weight:950;
+  margin:0 0 6px;
+}
+
+.category-description{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.searchbox{
+  position:relative;
+  margin-top:14px;
+}
+
+.searchbox input{
+  width:100%;
+  height:46px;
+  border:1px solid var(--line);
+  border-radius:25px;
+  padding:0 45px 0 17px;
+  background:#f7f9fc;
+  outline:none;
+  font-size:13px;
+}
+
+.searchbox input:focus{
+  border-color:var(--orange);
+}
+
+.searchbox span{
+  position:absolute;
+  right:16px;
+  top:12px;
+  font-size:20px;
+}
+
+.filter-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:19px 2px 13px;
+}
+
+.feed-title{
+  font-size:17px;
+  font-weight:950;
+}
+
+.offer-count{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.offer-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.offer-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  cursor:pointer;
+  min-width:0;
+  transition:transform .15s;
+}
+
+.offer-card:active{
+  transform:scale(.98);
+}
+
+.offer-card img{
+  width:100%;
+  aspect-ratio:1/1.05;
+  object-fit:contain;
+  background:#f3f4f6;
+  display:block;
+}
+
+.card-info{
+  padding:9px;
+}
+
+.shop-name{
+  font-size:10px;
+  color:#315b9a;
+  font-weight:850;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.offer-title{
+  font-size:12px;
+  font-weight:850;
+  line-height:1.4;
+  margin:6px 0;
+  min-height:32px;
+}
+
+.price-line{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+}
+
+.offer-price{
+  font-size:14px;
+  font-weight:950;
+}
+
+.old-price{
+  font-size:10px;
+  color:#999;
+  text-decoration:line-through;
+}
+
+.discount{
+  font-size:9px;
+  color:#d75c08;
+  background:#fff0e5;
+  padding:4px;
+  border-radius:5px;
+  font-weight:800;
+}
+
+.area{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.loading,
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+  font-size:12px;
+  background:#fff;
+  border-radius:12px;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#101a2acc;
+  z-index:50;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modal-box{
+  width:100%;
+  max-width:500px;
+  max-height:94vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:16px;
+}
+
+.modal-head{
+  position:sticky;
+  top:0;
+  background:#fff;
+  padding:14px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:900;
+  z-index:2;
+}
+
+.close-btn{
+  border:0;
+  border-radius:50%;
+  width:32px;
+  height:32px;
+  font-size:20px;
+}
+
+.detail-image{
+  width:100%;
+  max-height:400px;
+  object-fit:contain;
+  background:#f4f5f6;
+}
+
+.detail-content{
+  padding:15px;
+}
+
+.detail-shop{
+  font-size:11px;
+  color:#315b9a;
+  font-weight:900;
+}
+
+.detail-title{
+  font-size:21px;
+  font-weight:900;
+  margin:8px 0;
+}
+
+.detail-price{
+  font-size:22px;
+  font-weight:950;
+}
+
+.detail-old{
+  font-size:12px;
+  text-decoration:line-through;
+  color:#999;
+  margin-left:8px;
+}
+
+.detail-description{
+  font-size:13px;
+  line-height:1.6;
+  color:#687386;
+  margin:12px 0;
+}
+
+.detail-area{
+  font-size:12px;
+  color:var(--muted);
+  margin:10px 0;
+}
+
+.action-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:15px;
+}
+
+.action-btn{
+  padding:13px 8px;
+  text-align:center;
+  text-decoration:none;
+  background:var(--ink);
+  color:#fff;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.action-btn.whatsapp{
+  background:var(--green);
+}
+
+.action-btn.disabled{
+  opacity:.4;
+  pointer-events:none;
+}
+
+.home-link{
+  display:block;
+  text-align:center;
+  padding:16px;
+  margin-top:25px;
+  color:var(--orange);
+  font-size:12px;
+  font-weight:900;
+  text-decoration:none;
+}
+
+@media(min-width:700px){
+  main{
+    padding-left:22px;
+    padding-right:22px;
+  }
+
+  .offer-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:14px;
+  }
+
+  .category-cover{
+    height:220px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topline">
+
+    <button class="back"
+      onclick="goHome()"
+      aria-label="Back to homepage">
+      ‹
+    </button>
+
+    <div>
+      <div class="brand">
+        59 Mins <span>Sales Store</span>
+      </div>
+
+      <div class="tagline">
+        DISCOVER · SAVE · SHOP SMART
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- CATEGORY HEADER -->
+
+  <section class="category-hero">
+
+    <div class="category-cover" id="categoryCover">
+      <img id="categoryImage"
+        src=""
+        alt=""
+        style="display:none">
+    </div>
+
+    <div class="category-info">
+
+      <h1 class="category-title" id="categoryTitle">
+        Loading category...
+      </h1>
+
+      <div class="category-description"
+        id="categoryDescription">
+        Explore the latest offers and promotions.
+      </div>
+
+      <div class="searchbox">
+        <input
+          id="categorySearch"
+          type="search"
+          placeholder="Search offers in this category..."
+          autocomplete="off">
+
+        <span>⌕</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- OFFER LIST -->
+
+  <div class="filter-row">
+
+    <div class="feed-title">
+      Latest Offers
+    </div>
+
+    <div class="offer-count" id="offerCount">
+      Loading...
+    </div>
+
+  </div>
+
+  <section id="offerGrid" class="offer-grid">
+
+    <div class="loading">
+      Loading offers...
+    </div>
+
+  </section>
+
+  <a class="home-link" href="index.html">
+    ← BACK TO 59 MINS SALES STORE
+  </a>
+
+</main>
+
+<!-- OFFER DETAILS -->
+
+<div class="modal"
+  id="detailModal"
+  onclick="backdropClose(event)">
+
+  <div class="modal-box">
+
+    <div class="modal-head">
+      <span>Offer Details</span>
+
+      <button class="close-btn"
+        onclick="closeDetails()">
+        ×
+      </button>
+    </div>
+
+    <div id="detailContent"></div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* =========================================
+   SUPABASE CONFIGURATION
+========================================= */
+
+const SUPABASE_URL =
+"https://rnqpknjsqusfcjvvwrhy.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_-nZYVR2zSuPZo9IL_PZV9g_VHRo5H9a";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+const params = new URLSearchParams(
+  window.location.search
+);
+
+const categoryId = params.get("id");
+
+let categoryData = null;
+let allOffers = [];
+let visibleOffers = [];
+let searchTimer = null;
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function escapeHTML(value){
+
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char])
+  );
+
+}
+
+function cleanPhone(value){
+
+  return String(value || "").replace(/\D/g,"");
+
+}
+
+function validURL(value){
+
+  if(!value) return "";
+
+  try{
+
+    const url = new URL(value);
+
+    return ["http:","https:"].includes(url.protocol)
+      ? url.href
+      : "";
+
+  }catch{
+
+    return "";
+
+  }
+
+}
+
+function goHome(){
+
+  window.location.href = "index.html";
+
+}
+
+function closeDetails(){
+
+  $("detailModal").classList.remove("show");
+
+}
+
+function backdropClose(event){
+
+  if(event.target.id === "detailModal"){
+    closeDetails();
+  }
+
+}
+
+/* =========================================
+   LOAD CATEGORY
+========================================= */
+
+async function loadCategory(){
+
+  if(!categoryId){
+
+    $("categoryTitle").textContent =
+      "Category not found";
+
+    $("offerGrid").innerHTML =
+      '<div class="empty">Please select a category from the homepage.</div>';
+
+    $("offerCount").textContent = "0 offers";
+
+    return false;
+
+  }
+
+  const {data,error} = await db
+    .from("ads_categories")
+    .select("id,name,slug,description,image_url")
+    .eq("id",categoryId)
+    .eq("is_active",true)
+    .maybeSingle();
+
+  if(error){
+
+    console.error("Category error:",error);
+
+    $("categoryTitle").textContent =
+      "Unable to load category";
+
+    $("offerGrid").innerHTML =
+      '<div class="empty">Unable to load category. Please try again.</div>';
+
+    $("offerCount").textContent = "0 offers";
+
+    return false;
+
+  }
+
+  if(!data){
+
+    $("categoryTitle").textContent =
+      "Category unavailable";
+
+    $("offerGrid").innerHTML =
+      '<div class="empty">This category is unavailable.</div>';
+
+    $("offerCount").textContent = "0 offers";
+
+    return false;
+
+  }
+
+  categoryData = data;
+
+  $("categoryTitle").textContent = data.name;
+
+  $("categoryDescription").textContent =
+    data.description ||
+    "Explore the latest offers and promotions in " +
+    data.name + ".";
+
+  if(data.image_url){
+
+    $("categoryImage").src = data.image_url;
+    $("categoryImage").alt = data.name;
+    $("categoryImage").style.display = "block";
+
+  }else{
+
+    $("categoryImage").style.display = "none";
+
+  }
+
+  document.title =
+    data.name + " Offers | 59 Mins Sales Store";
+
+  return true;
+
+}
+
+/* =========================================
+   LOAD CATEGORY OFFERS
+========================================= */
+
+async function loadCategoryOffers(){
+
+  $("offerGrid").innerHTML =
+    '<div class="loading">Loading offers...</div>';
+
+  const {data,error} = await db
+    .from("offers")
+    .select("*")
+    .eq("category_id",categoryId)
+    .eq("is_active",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+
+    console.error("Offer loading error:",error);
+
+    $("offerGrid").innerHTML =
+      '<div class="empty">Unable to load offers. Please try again.</div>';
+
+    $("offerCount").textContent = "0 offers";
+
+    return;
+
+  }
+
+  allOffers = data || [];
+
+  filterOffers($("categorySearch").value);
+
+}
+
+/* =========================================
+   CATEGORY SEARCH
+========================================= */
+
+function filterOffers(query){
+
+  const q = String(query || "")
+    .trim()
+    .toLowerCase();
+
+  visibleOffers = !q
+    ? allOffers
+    : allOffers.filter(offer => {
+
+        const searchContent = [
+          offer.shop_name,
+          offer.offer_title,
+          offer.area,
+          offer.description,
+          offer.search_keywords
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+        return searchContent.includes(q);
+
+      });
+
+  renderOffers();
+
+}
+
+/* =========================================
+   RENDER OFFER CARDS
+========================================= */
+
+function renderOffers(){
+
+  $("offerCount").textContent =
+    visibleOffers.length + " offers";
+
+  if(!visibleOffers.length){
+
+    $("offerGrid").innerHTML =
+      '<div class="empty">No offers found in this category.</div>';
+
+    return;
+
+  }
+
+  $("offerGrid").innerHTML =
+    visibleOffers.map((offer,index) => {
+
+      const price = Number(offer.offer_price);
+      const oldPrice = Number(offer.original_price);
+
+      let priceHTML = "";
+
+      if(
+        offer.offer_price !== null &&
+        offer.offer_price !== undefined
+      ){
+
+        priceHTML += `
+          <span class="offer-price">
+            ₹${price.toLocaleString("en-IN")}
+          </span>
+        `;
+
+      }
+
+      if(oldPrice > 0){
+
+        priceHTML += `
+          <span class="old-price">
+            ₹${oldPrice.toLocaleString("en-IN")}
+          </span>
+        `;
+
+      }
+
+      if(oldPrice > price && price > 0){
+
+        const discount = Math.round(
+          ((oldPrice-price)/oldPrice)*100
+        );
+
+        priceHTML += `
+          <span class="discount">
+            ${discount}% OFF
+          </span>
+        `;
+
+      }
+
+      return `
+
+        <article
+          class="offer-card"
+          onclick="openOffer(${index})">
+
+          <img
+            src="${escapeHTML(offer.poster_url || "")}"
+            alt="${escapeHTML(offer.offer_title || "Offer")}"
+            loading="lazy">
+
+          <div class="card-info">
+
+            <div class="shop-name">
+              ${escapeHTML(offer.shop_name || "")}
+            </div>
+
+            <div class="offer-title">
+              ${escapeHTML(offer.offer_title || "")}
+            </div>
+
+            <div class="price-line">
+              ${priceHTML}
+            </div>
+
+            <div class="area">
+              📍 ${escapeHTML(offer.area || "")}
+            </div>
+
+          </div>
+
+        </article>
+
+      `;
+
+    }).join("");
+
+}
+
+/* =========================================
+   OFFER DETAILS
+========================================= */
+
+function openOffer(index){
+
+  const offer = visibleOffers[index];
+
+  if(!offer) return;
+
+  const phone = cleanPhone(offer.phone);
+
+  const whatsapp = cleanPhone(
+    offer.whatsapp || offer.phone
+  );
+
+  const instagram = validURL(offer.instagram);
+
+  const website = validURL(offer.website_url);
+
+  const price = Number(offer.offer_price);
+
+  const oldPrice = Number(offer.original_price);
+
+  let priceHTML = "";
+
+  if(
+    offer.offer_price !== null &&
+    offer.offer_price !== undefined
+  ){
+
+    priceHTML += `
+      <span class="detail-price">
+        ₹${price.toLocaleString("en-IN")}
+      </span>
+    `;
+
+  }
+
+  if(oldPrice > 0){
+
+    priceHTML += `
+      <span class="detail-old">
+        ₹${oldPrice.toLocaleString("en-IN")}
+      </span>
+    `;
+
+  }
+
+  $("detailContent").innerHTML = `
+
+    <img
+      class="detail-image"
+      src="${escapeHTML(offer.poster_url || "")}"
+      alt="${escapeHTML(offer.offer_title || "Offer")}">
+
+    <div class="detail-content">
+
+      <div class="detail-shop">
+        ${escapeHTML(offer.shop_name || "")}
+      </div>
+
+      <div class="detail-title">
+        ${escapeHTML(offer.offer_title || "")}
+      </div>
+
+      <div>${priceHTML}</div>
+
+      ${
+        offer.description
+          ? `<div class="detail-description">
+               ${escapeHTML(offer.description)}
+             </div>`
+          : ""
+      }
+
+      <div class="detail-area">
+        📍 ${escapeHTML(offer.area || "")}
+      </div>
+
+      ${
+        offer.valid_until
+          ? `<div class="detail-area">
+               Valid until: ${escapeHTML(offer.valid_until)}
+             </div>`
+          : ""
+      }
+
+      <div class="action-row">
+
+        <a
+          class="action-btn ${phone ? "" : "disabled"}"
+          href="${phone ? "tel:"+phone : "#"}">
+          Call
+        </a>
+
+        <a
+          class="action-btn whatsapp ${whatsapp ? "" : "disabled"}"
+          href="${
+            whatsapp
+              ? "https://wa.me/"+whatsapp
+              : "#"
+          }"
+          target="_blank"
+          rel="noopener">
+          WhatsApp
+        </a>
+
+        <a
+          class="action-btn ${instagram ? "" : "disabled"}"
+          href="${instagram || "#"}"
+          target="_blank"
+          rel="noopener">
+          Instagram
+        </a>
+
+        <a
+          class="action-btn ${website ? "" : "disabled"}"
+          href="${website || "#"}"
+          target="_blank"
+          rel="noopener">
+          Website
+        </a>
+
+      </div>
+
+    </div>
+
+  `;
+
+  $("detailModal").classList.add("show");
+
+}
+
+/* =========================================
+   SEARCH EVENT
+========================================= */
+
+$("categorySearch").addEventListener(
+  "input",
+  () => {
+
+    clearTimeout(searchTimer);
+
+    searchTimer = setTimeout(() => {
+
+      filterOffers(
+        $("categorySearch").value
+      );
+
+    },200);
+
+  }
+);
+
+/* =========================================
+   INITIALIZE CATEGORY PAGE
+========================================= */
+
+async function initializeCategoryPage(){
+
+  const categoryLoaded = await loadCategory();
+
+  if(!categoryLoaded) return;
+
+  await loadCategoryOffers();
+
+}
+
+initializeCategoryPage();
+
+</script>
+
+</body>
+</html>
