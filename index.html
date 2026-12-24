@@ -612,15 +612,15 @@ main {
 }
 
 #topBannerSection {
-    margin-top: 1 !important;
+    margin-top: 12px !important;
     margin-bottom: 2px !important;
 }
 
 /* KEEP END BANNER CLOSE */
 
 #bottomBannerSection {
-    margin-top: 6px !important;
-    margin-bottom: 8px !important;
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
 }
   /* COMPACT EXPLORE CATEGORIES */
 
@@ -685,6 +685,31 @@ main {
   .offer-title{font-size:10px;min-height:26px}
   .offer-card-btn{font-size:8px;min-height:30px}
 }
+
+/* ===== PREMIUM LATEST OFFERS ===== */
+.feed-panel{background:transparent;border:0;padding:0;margin-top:18px}
+.feed-heading{font-size:19px;letter-spacing:-.4px;margin:0 0 14px}
+.feed-heading > span:before{content:"";display:inline-block;width:5px;height:22px;margin-right:9px;border-radius:8px;background:linear-gradient(#ff7a1a,#ffc52e);vertical-align:-5px}
+.feed-heading small{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-weight:700}
+.offer-grid{gap:10px}
+.offer-card{display:flex;flex-direction:column;border:1px solid #e9ecf2;border-radius:18px;box-shadow:0 2px 6px #172b4d0a,0 10px 24px #172b4d12}
+.offer-image-wrap{margin:6px 6px 0;border-radius:13px;background:linear-gradient(160deg,#fafbfd,#eef1f6)}
+.offer-card img{aspect-ratio:1/1;object-fit:contain;background:transparent;padding:6px;transition:transform .35s ease}
+.offer-discount-tag{left:7px;top:7px;border-radius:20px;background:linear-gradient(135deg,#ff5a1f,#ff9a1a);padding:5px 9px}
+.offer-view-chip{position:absolute;right:7px;bottom:7px;background:#ffffffe8;color:#172b4d;border-radius:20px;padding:5px 9px;font-size:9px;font-weight:800;box-shadow:0 2px 8px #172b4d20}
+.card-info{display:flex;flex-direction:column;flex:1;padding:10px 10px 11px}
+.shop-name{text-transform:uppercase;letter-spacing:.6px;color:#7b8598;font-size:9px}
+.offer-title{font-size:12px;font-weight:700;min-height:31px}
+.offer-price{font-size:18px}
+.old-price{font-size:10px}
+.save-line{align-self:flex-start;margin-top:5px;padding:3px 7px;border-radius:6px;background:#e8f7f0;color:#12714f;font-size:9px;font-weight:900}
+.area{border-top:1px dashed #e6e9ef;margin-top:8px;padding-top:7px}
+.offer-card-actions,.offer-card-actions.two-actions{grid-template-columns:1fr;gap:6px;margin-top:auto;padding-top:9px}
+.offer-card-btn{min-height:36px;border-radius:11px;font-size:11px}
+.offer-card-btn.cart{background:linear-gradient(135deg,#ff6a1a,#ff9420);box-shadow:0 4px 10px #ff7a1a40}
+.offer-card-btn.website{background:#fff;color:#172b4d;border:1.5px solid #172b4d}
+@media(hover:hover){.offer-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #172b4d22}.offer-card:hover img{transform:scale(1.05)}}
+@media(min-width:700px){.offer-grid{gap:16px}.offer-title{font-size:13px}.offer-price{font-size:19px}}
 
 </style>
 </head>
@@ -886,10 +911,10 @@ main {
      </select>
     </div>
     <div class="field">
-     <label>Subcategory *</label>
-     <select id="subcategorySelect" disabled>
-      <option value="">Select category first</option>
-     </>
+     <label>Subcategory</label>
+     <select id="subcategorySelect">
+  <option value="">Select category first</option>
+     </select>
     </div>
    </div>
 
@@ -998,6 +1023,7 @@ let rotation = 0;
 let flipHorizontal = false;
 let flipVertical = false;
 let searchTimer = null;
+let offerRequestId = 0;
 let currentSearchText = "";
 let homeBanners = [];
 let bottomBanners = [];
@@ -1472,6 +1498,7 @@ async function loadOffers(
   const grid = $("offerGrid");
 
   currentSearchText = searchText;
+  const requestId = ++offerRequestId;
 
   if (!quiet) {
     grid.innerHTML =
@@ -1483,7 +1510,12 @@ async function loadOffers(
     {
       search_text:currentSearchText.trim()
     }
-  );  if (error) {
+  );
+
+  // A newer search has started, so ignore this older result.
+  if (requestId !== offerRequestId) return;
+
+  if (error) {
     console.error("Offer loading error:",error);
 
     if (!quiet) {
@@ -1552,7 +1584,7 @@ function renderOffers() {
     const offerName = offer.offer_title || "Latest offer";
     const shopName = offer.shop_name || "Local seller";
     const priceText = hasPrice ? ` | Offer price: ₹${price.toLocaleString("en-IN")}` : "";
-    const message = `Hi ${shopName}, I'm interested in ${offerName}${priceText}. Please share more details.\\n${pageLink}`;
+    const message = `Hi ${shopName}, I'm interested in ${offerName}${priceText}. Please share more details.\n${pageLink}`;
     const whatsappURL = whatsapp
       ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
       : "";
@@ -1587,12 +1619,16 @@ function renderOffers() {
             alt="${escapeHTML(offer.offer_title || "Offer")}"
             loading="lazy">
           ${discountHTML}
+          <span class="offer-view-chip">Quick View</span>
         </div>
 
         <div class="card-info">
           <div class="shop-name">${escapeHTML(shopName)}</div>
           <div class="offer-title">${escapeHTML(offerName)}</div>
           <div class="price-line">${priceHTML}</div>
+          ${hasPrice && price > 0 && oldPrice > price
+            ? `<div class="save-line">You save ₹${(oldPrice - price).toLocaleString("en-IN")}</div>`
+            : ""}
           <div class="area">📍 ${escapeHTML(offer.area || "Location not specified")}</div>
           ${actionsHTML}
         </div>
@@ -1884,10 +1920,12 @@ function findMatchingCategories(keyword){
     const aliases = categoryKeywords[slug] || [];
 
     return category.name.toLowerCase().includes(q) ||
-      aliases.some(word =>
-        word.toLowerCase().includes(q) ||
-        q.includes(word.toLowerCase())
-      );
+      aliases.some(word => {
+        const alias = word.toLowerCase();
+        // Partial typing: "sof" -> "sofa". Full words only inside longer text.
+        return (q.length >= 2 && alias.startsWith(q)) ||
+          ` ${q} `.includes(` ${alias} `);
+      });
   });
 }
 
@@ -2282,7 +2320,7 @@ $("offerForm").addEventListener("submit",async event => {
       offer_type:"offer",
       description:description || null,
       category_id:categoryId,
-      subcategory_id:subcategoryId,
+      subcategory_id:subcategoryId || null,
       original_price:originalPrice
         ? Number(originalPrice)
         : null,
