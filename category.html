@@ -4,696 +4,403 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172b4d">
-
 <title>Category Offers | 59 Mins Sales Store</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+/* ===== BASE ===== */
 :root{
-  --bg:#f5f6f8;
-  --white:#ffffff;
-  --ink:#172b4d;
-  --muted:#778294;
+  --navy:#172b4d;
   --orange:#ff7a1a;
+  --soft:#fff4ea;
+  --muted:#6e7888;
   --line:#e7eaf0;
-  --green:#159b62;
+  --green:#0c8a4a;
 }
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:#eef1f6;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+main{max-width:1200px;margin:auto;padding:0 10px 96px}
 
-*{
-  box-sizing:border-box;
-}
+/* ===== HEADER ===== */
+.topbar{position:sticky;top:0;z-index:30;background:var(--navy);padding:11px 12px 12px;border-radius:0 0 18px 18px;box-shadow:0 5px 18px #172b4d30}
+.topline{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:#fff}
+.icon-btn{position:relative;flex:0 0 38px;height:38px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;font-size:20px}
+.head-title{flex:1;min-width:0}
+.head-title h1{margin:0;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head-title small{font-size:11px;color:#ffb070;font-weight:700}
+.searchbox input{width:100%;height:46px;border:0;border-radius:14px;padding:0 16px;background:#fff;color:var(--navy);outline:none;font-size:14px}
 
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Arial,Helvetica,sans-serif;
-}
+/* ===== HERO + CHIPS ===== */
+.hero{position:relative;margin-top:10px;height:130px;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#172b4d,#365b8b)}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:13px;background:linear-gradient(transparent 20%,#0b1730d9);color:#fff}
+.hero b{font-size:20px}
+.hero span{font-size:11px;opacity:.9;margin-top:3px}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0 0}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #d5dbe6;background:#fff;border-radius:10px;padding:8px 12px;font-size:11px;font-weight:800}
+.chip.on{background:var(--soft);border-color:var(--orange);color:#c2560a}
 
-button,input{
-  font:inherit;
-}
+/* ===== TOP DEALS ===== */
+.deals{margin:12px -10px 0;padding:14px 10px;background:linear-gradient(135deg,#172b4d,#2b4675)}
+.deals h2{margin:0;color:#fff;font-size:17px}
+.mini{flex:0 0 116px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;text-align:center}
+.mini img{width:100%;height:94px;object-fit:contain}
+.mini b{display:block;color:var(--green);font-size:13px;margin-top:4px}
+.mini span{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.topbar{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#fff;
-  padding:12px 16px;
-  border-bottom:1px solid var(--line);
-}
+/* ===== TOOLBAR + GRID ===== */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px}
+.toolbar h2{margin:0;font-size:17px}
+.toolbar small{color:var(--muted);font-size:11px}
+.tools{display:flex;gap:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card{display:flex;flex-direction:column;min-width:0;background:#fff;border-radius:14px;box-shadow:0 1px 5px #0b1a3a18;cursor:pointer}
+.pic{position:relative;margin-bottom:13px;border-radius:14px 14px 0 0;background:#f5f7fb}
+.pic > img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;padding:8px}
+.wish{position:absolute;right:7px;top:7px;width:31px;height:31px;border:0;border-radius:50%;background:#fff;color:#8a93a5;font-size:18px;box-shadow:0 2px 7px #0002}
+.wish.on{color:#e5335a}
+.badge{position:absolute;left:7px;top:9px;background:var(--soft);color:#b84b0b;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:900}
+.add,.stepper{position:absolute;right:8px;bottom:-13px;height:32px;border-radius:9px;box-shadow:0 3px 8px #0002}
+.add{min-width:70px;border:1.5px solid var(--orange);background:#fff;color:var(--orange);font-weight:900;font-size:13px}
+.stepper{display:flex;align-items:center;background:var(--orange);color:#fff}
+.stepper button{width:29px;height:100%;border:0;background:transparent;color:#fff;font-size:18px}
+.stepper b{min-width:18px;text-align:center;font-size:13px}
+.stepper.static{position:static;height:30px;flex:0 0 auto}
+.info{display:flex;flex-direction:column;flex:1;padding:0 9px 8px}
+.prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px}
+.price{font-size:16px;font-weight:900}
+.old{font-size:10px;color:#8b93a1;text-decoration:line-through}
+.off{font-size:10px;font-weight:900;color:var(--green)}
+.title{margin:2px 0 5px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop{padding:6px 8px;background:var(--soft);border-left:3px solid var(--orange);border-radius:8px}
+.shop b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop a{display:block;margin-top:1px;color:#c2560a;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{display:block;margin-top:auto;padding:7px 6px;border-radius:9px;background:var(--navy);color:#fff;text-align:center;text-decoration:none;font-size:11px;font-weight:900}
+.shop:has(+ .site){margin-bottom:6px}
 
-.topline{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+/* List view */
+.grid.list{grid-template-columns:1fr}
+.grid.list .card{flex-direction:row}
+.grid.list .pic{flex:0 0 42%;margin:0;border-radius:14px 0 0 14px}
+.grid.list .pic > img{height:100%}
+.grid.list .add,.grid.list .stepper{bottom:8px}
+.grid.list .info{min-width:0;padding:10px}
+.grid.list .title{white-space:normal}
 
-.back{
-  width:38px;
-  height:38px;
-  border:0;
-  border-radius:50%;
-  background:#f0f3f7;
-  color:var(--ink);
-  font-size:25px;
-}
+/* ===== STATES ===== */
+.empty{grid-column:1/-1;background:#fff;border-radius:14px;padding:35px 15px;text-align:center;color:var(--muted);font-size:13px}
+.empty button{display:block;margin:14px auto 0}
+.skeleton{background:#fff;border-radius:14px;padding:10px}
+.skeleton i,.skeleton b{display:block;border-radius:8px;background:linear-gradient(90deg,#eef1f6 25%,#f8f9fc 50%,#eef1f6 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.skeleton i{aspect-ratio:1}
+.skeleton b{height:11px;margin-top:9px}
+@keyframes shimmer{to{background-position:-200% 0}}
+.more{display:block;width:100%;margin-top:12px;padding:13px;border:1.5px solid var(--navy);border-radius:12px;background:#fff;font-weight:900;font-size:12px}
 
-.brand{
-  font-size:22px;
-  font-weight:950;
-  letter-spacing:-1px;
-}
+/* ===== BOTTOM NAV ===== */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:6px 0 8px}
+.nav button,.nav a{position:relative;border:0;background:transparent;color:#4d566b;text-decoration:none;text-align:center;font-size:10px;font-weight:800}
+.nav i{display:block;font-style:normal;font-size:20px;line-height:24px}
+.nav em{position:absolute;top:-2px;left:calc(50% + 6px);min-width:17px;padding:2px 4px;border-radius:20px;background:var(--orange);color:#fff;font-style:normal}
+.up{position:fixed;right:14px;bottom:76px;z-index:35;width:42px;height:42px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:20px;box-shadow:0 5px 15px #0003}
+.toast{position:fixed;left:50%;bottom:78px;z-index:100;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:var(--navy);color:#fff;border-radius:30px;padding:11px 18px;font-size:12px;font-weight:800;white-space:nowrap;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-.brand span{
-  color:var(--orange);
-}
-
-.tagline{
-  font-size:10px;
-  color:var(--muted);
-  margin-top:3px;
-}
-
-main{
-  max-width:1200px;
-  margin:auto;
-  padding:16px 14px 45px;
-}
-
-.category-hero{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:16px;
-  overflow:hidden;
-  margin-bottom:18px;
-}
-
-.category-cover{
-  height:145px;
-  background:linear-gradient(120deg,#172b4d,#365b8b);
-  position:relative;
-  overflow:hidden;
-}
-
-.category-cover img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
-.category-cover:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,#172b4d88,transparent);
-  pointer-events:none;
-}
-
-.category-info{
-  padding:15px;
-}
-
-.category-title{
-  font-size:23px;
-  font-weight:950;
-  margin:0 0 6px;
-}
-
-.category-description{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.5;
-}
-
-.searchbox{
-  position:relative;
-  margin-top:14px;
-}
-
-.searchbox input{
-  width:100%;
-  height:46px;
-  border:1px solid var(--line);
-  border-radius:25px;
-  padding:0 45px 0 17px;
-  background:#f7f9fc;
-  outline:none;
-  font-size:13px;
-}
-
-.searchbox input:focus{
-  border-color:var(--orange);
-}
-
-.searchbox span{
-  position:absolute;
-  right:16px;
-  top:12px;
-  font-size:20px;
-}
-
-.filter-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin:19px 2px 13px;
-}
-
-.feed-title{
-  font-size:17px;
-  font-weight:950;
-}
-
-.offer-count{
-  font-size:11px;
-  color:var(--muted);
-}
-
-.offer-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-
-.offer-card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:13px;
-  overflow:hidden;
-  cursor:pointer;
-  min-width:0;
-  transition:transform .15s;
-}
-
-.offer-card:active{
-  transform:scale(.98);
-}
-
-.offer-card img{
-  width:100%;
-  aspect-ratio:1/1.05;
-  object-fit:contain;
-  background:#f3f4f6;
-  display:block;
-}
-
-.card-info{
-  padding:9px;
-}
-
-.shop-name{
-  font-size:10px;
-  color:#315b9a;
-  font-weight:850;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.offer-title{
-  font-size:12px;
-  font-weight:850;
-  line-height:1.4;
-  margin:6px 0;
-  min-height:32px;
-}
-
-.price-line{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  flex-wrap:wrap;
-}
-
-.offer-price{
-  font-size:14px;
-  font-weight:950;
-}
-
-.old-price{
-  font-size:10px;
-  color:#999;
-  text-decoration:line-through;
-}
-
-.discount{
-  font-size:9px;
-  color:#d75c08;
-  background:#fff0e5;
-  padding:4px;
-  border-radius:5px;
-  font-weight:800;
-}
-
-.area{
-  font-size:10px;
-  color:var(--muted);
-  margin-top:8px;
-}
-
-.loading,
-.empty{
-  grid-column:1/-1;
-  text-align:center;
-  padding:35px 10px;
-  color:var(--muted);
-  font-size:12px;
-  background:#fff;
-  border-radius:12px;
-}
-
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#101a2acc;
-  z-index:50;
-  align-items:center;
-  justify-content:center;
-  padding:12px;
-}
-
-.modal.show{
-  display:flex;
-}
-
-.modal-box{
-  width:100%;
-  max-width:500px;
-  max-height:94vh;
-  overflow:auto;
-  background:#fff;
-  border-radius:16px;
-}
-
-.modal-head{
-  position:sticky;
-  top:0;
-  background:#fff;
-  padding:14px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-weight:900;
-  z-index:2;
-}
-
-.close-btn{
-  border:0;
-  border-radius:50%;
-  width:32px;
-  height:32px;
-  font-size:20px;
-}
-
-.detail-image{
-  width:100%;
-  max-height:400px;
-  object-fit:contain;
-  background:#f4f5f6;
-}
-
-.detail-content{
-  padding:15px;
-}
-
-.detail-shop{
-  font-size:11px;
-  color:#315b9a;
-  font-weight:900;
-}
-
-.detail-title{
-  font-size:21px;
-  font-weight:900;
-  margin:8px 0;
-}
-
-.detail-price{
-  font-size:22px;
-  font-weight:950;
-}
-
-.detail-old{
-  font-size:12px;
-  text-decoration:line-through;
-  color:#999;
-  margin-left:8px;
-}
-
-.detail-description{
-  font-size:13px;
-  line-height:1.6;
-  color:#687386;
-  margin:12px 0;
-}
-
-.detail-area{
-  font-size:12px;
-  color:var(--muted);
-  margin:10px 0;
-}
-
-.action-row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-top:15px;
-}
-
-.action-btn{
-  padding:13px 8px;
-  text-align:center;
-  text-decoration:none;
-  background:var(--ink);
-  color:#fff;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:800;
-}
-
-.action-btn.whatsapp{
-  background:var(--green);
-}
-
-.action-btn.disabled{
-  opacity:.4;
-  pointer-events:none;
-}
-
-.home-link{
-  display:block;
-  text-align:center;
-  padding:16px;
-  margin-top:25px;
-  color:var(--orange);
-  font-size:12px;
-  font-weight:900;
-  text-decoration:none;
-}
+/* ===== BOTTOM SHEETS ===== */
+.modal{display:none;position:fixed;inset:0;z-index:60;align-items:flex-end;justify-content:center;background:#101a2acc}
+.modal.show{display:flex}
+.box{width:100%;max-width:500px;max-height:92vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;animation:up .25s ease}
+@keyframes up{from{translate:0 40px;opacity:0}}
+.box-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px;background:#fff;border-bottom:1px solid var(--line);font-weight:900}
+.close{width:32px;height:32px;border:0;border-radius:50%;background:#f0f2f6;font-size:19px}
+.pad{padding:14px}
+.detail-img{display:block;width:100%;max-height:380px;object-fit:contain;background:#f5f7fb;cursor:zoom-in}
+.pad h3{margin:0 0 8px;font-size:20px}
+.pad .price{font-size:23px}
+.pad .shop{margin:12px 0;padding:11px 13px}
+.pad .shop b{font-size:16px}
+.pad .shop a{font-size:13px}
+.desc{font-size:13px;line-height:1.6;color:var(--muted);white-space:pre-line}
+.outline{width:100%;margin-top:8px;padding:11px;border:1px solid #d5dbe6;border-radius:11px;background:#fff;font-size:12px;font-weight:800}
+.actions{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0 2px;background:#fff}
+.action{display:block;padding:13px 6px;border:0;border-radius:11px;background:var(--navy);color:#fff;text-align:center;text-decoration:none;font-size:12px;font-weight:900}
+.action.orange{background:var(--orange)}
+.action.green{background:var(--green)}
+.field{display:block;margin-bottom:14px;font-size:12px;font-weight:900}
+.field select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.check{display:flex;align-items:center;gap:9px;margin-bottom:14px;font-size:13px;font-weight:700}
+.check input{width:18px;height:18px;accent-color:var(--orange)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cats a{text-align:center;text-decoration:none;color:inherit;font-size:11px;font-weight:800}
+.cats a span{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 6px;border-radius:20px;background:var(--soft);font-size:27px;overflow:hidden}
+.cats img{width:100%;height:100%;object-fit:cover}
+.cart-shop{margin-bottom:12px;padding:11px;border:1px solid var(--line);border-radius:14px}
+.cart-shop h4{margin:0 0 9px}
+.cart-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px}
+.cart-row img{width:52px;height:52px;object-fit:contain;background:#f5f7fb;border-radius:9px}
+.cart-row > div:nth-child(2){flex:1;min-width:0}
+.cart-row p{margin:0 0 3px}
+.total{display:flex;justify-content:space-between;padding:9px 0;border-top:1px dashed #d5dbe6}
+#zoom{align-items:center;background:#000e}
+#zoom img{max-width:100%;max-height:100%}
 
 @media(min-width:700px){
-  main{
-    padding-left:22px;
-    padding-right:22px;
-  }
-
-  .offer-grid{
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    gap:14px;
-  }
-
-  .category-cover{
-    height:220px;
-  }
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .grid.list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{height:210px}
+  .modal{align-items:center;padding:12px}
+  .box{border-radius:20px}
 }
 </style>
 </head>
 
 <body>
 
+<header class="topbar">
+  <div class="topline">
+    <button class="icon-btn" onclick="location.href='index.html'" aria-label="Back to home">‹</button>
+    <div class="head-title">
+      <h1 id="pageTitle">Loading...</h1>
+      <small id="headCount">59 Mins Sales Store</small>
+    </div>
+    <button class="icon-btn" onclick="sharePage()" aria-label="Share this category">↗</button>
+  </div>
+  <div class="searchbox">
+    <input id="search" type="search" placeholder="Search in this category..." autocomplete="off">
+  </div>
+</header>
+
 <main>
-
-  <!-- CATEGORY HEADER -->
-
-  <section class="category-hero">
-
-    <div class="category-cover" id="categoryCover">
-      <img id="categoryImage"
-        src=""
-        alt=""
-        style="display:none">
+  <section class="hero">
+    <img id="heroImage" alt="" hidden>
+    <div>
+      <b id="heroTitle"></b>
+      <span id="heroText"></span>
     </div>
-
-    <div class="category-info">
-
-      <h1 class="category-title" id="categoryTitle">
-        Loading category...
-      </h1>
-
-      <div class="category-description"
-        id="categoryDescription">
-        Explore the latest offers and promotions.
-      </div>
-
-      <div class="searchbox">
-        <input
-          id="categorySearch"
-          type="search"
-          placeholder="Search offers in this category..."
-          autocomplete="off">
-
-        <span>⌕</span>
-      </div>
-
-    </div>
-
   </section>
 
-  <!-- OFFER LIST -->
+  <div class="rail" id="subRail"></div>
 
-  <div class="filter-row">
+  <section class="deals" id="dealSection" hidden>
+    <h2>Top Deals</h2>
+    <div class="rail" id="dealRail"></div>
+  </section>
 
-    <div class="feed-title">
-      Latest Offers
-    </div>
-
-    <div class="offer-count" id="offerCount">
-      Loading...
-    </div>
-
+  <div class="rail">
+    <button class="chip" onclick="openSheet('filterModal')">☰ Filters <span id="filterCount"></span></button>
+    <button class="chip" data-sort="new" onclick="setSort('new')">Newest</button>
+    <button class="chip" data-sort="deal" onclick="setSort('deal')">Best Discount</button>
+    <button class="chip" data-sort="low" onclick="setSort('low')">Price: Low</button>
+    <button class="chip" data-sort="high" onclick="setSort('high')">Price: High</button>
   </div>
 
-  <section id="offerGrid" class="offer-grid">
-
-    <div class="loading">
-      Loading offers...
+  <div class="toolbar">
+    <div>
+      <h2>All Offers</h2>
+      <small id="resultCount">Loading...</small>
     </div>
+    <div class="tools">
+      <button class="chip" id="viewButton" onclick="toggleView()">☷ List</button>
+    </div>
+  </div>
 
+  <section class="grid" id="grid"></section>
+  <button class="more" id="loadMore" onclick="showMore()" hidden>Show More Offers</button>
+
+  <section id="recentSection" hidden>
+    <div class="toolbar"><h2>Recently Viewed</h2></div>
+    <div class="rail" id="recentRail"></div>
   </section>
-
-  <a class="home-link" href="index.html">
-    ← BACK TO 59 MINS SALES STORE
-  </a>
-
 </main>
 
-<!-- OFFER DETAILS -->
+<button class="up" id="upButton" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Go to top" hidden>↑</button>
+<div class="toast" id="toast" role="status"></div>
 
-<div class="modal"
-  id="detailModal"
-  onclick="backdropClose(event)">
+<nav class="nav">
+  <a href="index.html"><i>⌂</i>Home</a>
+  <button onclick="openSheet('categoryModal')"><i>▦</i>Categories</button>
+  <button id="savedButton" onclick="toggleSaved()"><i>♡</i>Saved</button>
+  <button onclick="openCart()"><i>🛒</i>Cart<em id="cartBadge" hidden></em></button>
+</nav>
 
-  <div class="modal-box">
-
-    <div class="modal-head">
-      <span>Offer Details</span>
-
-      <button class="close-btn"
-        onclick="closeDetails()">
-        ×
-      </button>
-    </div>
-
-    <div id="detailContent"></div>
-
+<div class="modal" id="detailModal" onclick="backdrop(event)">
+  <div class="box">
+    <div class="box-head"><span>Offer Details</span><button class="close" onclick="closeSheet('detailModal')">×</button></div>
+    <div id="detail"></div>
   </div>
+</div>
 
+<div class="modal" id="cartModal" onclick="backdrop(event)">
+  <div class="box">
+    <div class="box-head"><span>My Cart</span><button class="close" onclick="closeSheet('cartModal')">×</button></div>
+    <div class="pad" id="cartContent"></div>
+  </div>
+</div>
+
+<div class="modal" id="filterModal" onclick="backdrop(event)">
+  <div class="box">
+    <div class="box-head"><span>Filters</span><button class="close" onclick="closeSheet('filterModal')">×</button></div>
+    <div class="pad">
+      <label class="field">Area
+        <select id="areaFilter" onchange="applyFilters()"></select>
+      </label>
+      <label class="field">Store
+        <select id="shopFilter" onchange="applyFilters()"></select>
+      </label>
+      <label class="field">Price
+        <select id="priceFilter" onchange="applyFilters()">
+          <option value="">Any price</option>
+          <option value="500">Under ₹500</option>
+          <option value="1000">Under ₹1,000</option>
+          <option value="5000">Under ₹5,000</option>
+          <option value="20000">Under ₹20,000</option>
+          <option value="100000">Under ₹1,00,000</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="discountFilter" onchange="applyFilters()">Discount offers only</label>
+      <div class="actions">
+        <button class="action" onclick="clearFilters()">Clear All</button>
+        <button class="action orange" onclick="closeSheet('filterModal')">Show Results</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="categoryModal" onclick="backdrop(event)">
+  <div class="box">
+    <div class="box-head"><span>All Categories</span><button class="close" onclick="closeSheet('categoryModal')">×</button></div>
+    <div class="pad cats" id="categoryList"></div>
+  </div>
+</div>
+
+<div class="modal" id="zoom" onclick="closeSheet('zoom')">
+  <img id="zoomImage" alt="Offer poster">
 </div>
 
 <script>
-
 /* =========================================
-   SUPABASE CONFIGURATION
+   SETUP
 ========================================= */
-
-const SUPABASE_URL =
-"https://rnqpknjsqusfcjvvwrhy.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_-nZYVR2zSuPZo9IL_PZV9g_VHRo5H9a";
-
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+  "https://rnqpknjsqusfcjvvwrhy.supabase.co",
+  "sb_publishable_-nZYVR2zSuPZo9IL_PZV9g_VHRo5H9a"
 );
 
 const $ = id => document.getElementById(id);
+const categoryId = new URLSearchParams(location.search).get("id");
+const PAGE_SIZE = 20;
 
-const params = new URLSearchParams(
-  window.location.search
-);
+let offers = [];
+let sortMode = "new";
+let subId = "";
+let savedOnly = false;
+let limit = PAGE_SIZE;
 
-const categoryId = params.get("id");
-
-let categoryData = null;
-let allOffers = [];
-let visibleOffers = [];
-let searchTimer = null;
+/* Same storage names as index.html, so cart and saved items are shared */
+function readStore(name) {
+  try { return JSON.parse(localStorage.getItem(name)) || []; }
+  catch { return []; }
+}
+function writeStore(name,value) {
+  try { localStorage.setItem(name,JSON.stringify(value)); } catch {}
+}
+let cart = readStore("ss_cart");
+let wishlist = readStore("ss_wishlist");
+let recent = readStore("ss_recent");
 
 /* =========================================
    HELPERS
 ========================================= */
-
-function escapeHTML(value){
-
-  return String(value ?? "").replace(
-    /[&<>"']/g,
-    char => ({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[char])
-  );
-
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
-
-function cleanPhone(value){
-
+function cleanPhone(value) {
   return String(value || "").replace(/\D/g,"");
-
 }
-
-function validURL(value){
-
-  if(!value) return "";
-
-  try{
-
+function validURL(value) {
+  if (!value) return "";
+  try {
     const url = new URL(value);
-
-    return ["http:","https:"].includes(url.protocol)
-      ? url.href
-      : "";
-
-  }catch{
-
-    return "";
-
-  }
-
+    return ["http:","https:"].includes(url.protocol) ? url.href : "";
+  } catch { return ""; }
+}
+function money(value) {
+  return "₹" + Number(value).toLocaleString("en-IN");
+}
+function hasPrice(o) {
+  return o.offer_price !== null && o.offer_price !== undefined && o.offer_price !== "";
+}
+function discountOf(o) {
+  const price = Number(o.offer_price), old = Number(o.original_price);
+  return price > 0 && old > price ? Math.round((old-price)/old*100) : 0;
+}
+function offerKey(o) {
+  return String(o.id ?? (o.shop_name + "|" + o.offer_title));
+}
+function daysLeft(o) {
+  if (!o.valid_until) return null;
+  const end = new Date(String(o.valid_until).slice(0,10) + "T23:59:59");
+  return Math.floor((end - new Date()) / 86400000);
 }
 
-function goHome(){
-
-  window.location.href = "index.html";
-
-}
-
-function closeDetails(){
-
-  $("detailModal").classList.remove("show");
-
-}
-
-function backdropClose(event){
-
-  if(event.target.id === "detailModal"){
-    closeDetails();
-  }
-
+let toastTimer = null;
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"),1800);
 }
 
 /* =========================================
-   LOAD CATEGORY
+   LOAD DATA
 ========================================= */
+function showMessage(text) {
+  $("grid").innerHTML = `<div class="empty">${esc(text)}<a href="index.html" class="site">Go to Home</a></div>`;
+  $("resultCount").textContent = "0 offers";
+}
 
-async function loadCategory(){
+async function loadPage() {
+  $("grid").innerHTML = '<div class="skeleton"><i></i><b></b><b></b></div>'.repeat(4);
+  loadCategoryList();
 
-  if(!categoryId){
-
-    $("categoryTitle").textContent =
-      "Category not found";
-
-    $("offerGrid").innerHTML =
-      '<div class="empty">Please select a category from the homepage.</div>';
-
-    $("offerCount").textContent = "0 offers";
-
-    return false;
-
+  if (!categoryId) {
+    $("pageTitle").textContent = "Category not found";
+    showMessage("Please select a category from the homepage.");
+    return;
   }
 
-  const {data,error} = await db
+  const {data:category,error} = await db
     .from("ads_categories")
-    .select("id,name,slug,description,image_url")
+    .select("id,name,description,image_url")
     .eq("id",categoryId)
     .eq("is_active",true)
     .maybeSingle();
 
-  if(error){
-
-    console.error("Category error:",error);
-
-    $("categoryTitle").textContent =
-      "Unable to load category";
-
-    $("offerGrid").innerHTML =
-      '<div class="empty">Unable to load category. Please try again.</div>';
-
-    $("offerCount").textContent = "0 offers";
-
-    return false;
-
+  if (error || !category) {
+    if (error) console.error("Category error:",error);
+    $("pageTitle").textContent = "Category unavailable";
+    showMessage("Unable to load this category.");
+    return;
   }
 
-  if(!data){
-
-    $("categoryTitle").textContent =
-      "Category unavailable";
-
-    $("offerGrid").innerHTML =
-      '<div class="empty">This category is unavailable.</div>';
-
-    $("offerCount").textContent = "0 offers";
-
-    return false;
-
+  document.title = category.name + " Offers | 59 Mins Sales Store";
+  $("pageTitle").textContent = category.name;
+  $("heroTitle").textContent = category.name;
+  $("heroText").textContent = category.description || "Latest offers in " + category.name;
+  if (category.image_url) {
+    $("heroImage").src = category.image_url;
+    $("heroImage").hidden = false;
   }
 
-  categoryData = data;
-
-  $("categoryTitle").textContent = data.name;
-
-  $("categoryDescription").textContent =
-    data.description ||
-    "Explore the latest offers and promotions in " +
-    data.name + ".";
-
-  if(data.image_url){
-
-    $("categoryImage").src = data.image_url;
-    $("categoryImage").alt = data.name;
-    $("categoryImage").style.display = "block";
-
-  }else{
-
-    $("categoryImage").style.display = "none";
-
-  }
-
-  document.title =
-    data.name + " Offers | 59 Mins Sales Store";
-
-  return true;
-
+  await Promise.all([loadOffers(),loadSubcategories()]);
 }
 
-/* =========================================
-   LOAD CATEGORY OFFERS
-========================================= */
-
-async function loadCategoryOffers(){
-
-  $("offerGrid").innerHTML =
-    '<div class="loading">Loading offers...</div>';
-
+async function loadOffers() {
   const {data,error} = await db
     .from("offers")
     .select("*")
@@ -701,331 +408,436 @@ async function loadCategoryOffers(){
     .eq("is_active",true)
     .order("created_at",{ascending:false});
 
-  if(error){
-
+  if (error) {
     console.error("Offer loading error:",error);
-
-    $("offerGrid").innerHTML =
-      '<div class="empty">Unable to load offers. Please try again.</div>';
-
-    $("offerCount").textContent = "0 offers";
-
+    showMessage("Unable to load offers. Please try again.");
     return;
-
   }
 
-  allOffers = data || [];
+  /* Expired offers are hidden */
+  offers = (data || []).filter(o => !(daysLeft(o) < 0));
 
-  filterOffers($("categorySearch").value);
-
+  fillSelect("areaFilter","All areas",offers.map(o => o.area));
+  fillSelect("shopFilter","All stores",offers.map(o => o.shop_name));
+  $("headCount").textContent = offers.length + " offers available";
+  renderDeals();
+  render();
 }
 
-/* =========================================
-   CATEGORY SEARCH
-========================================= */
+async function loadSubcategories() {
+  const {data,error} = await db
+    .from("ads_subcategories")
+    .select("id,name,icon")
+    .eq("category_id",categoryId)
+    .eq("is_active",true)
+    .order("display_order",{ascending:true});
 
-function filterOffers(query){
-
-  const q = String(query || "")
-    .trim()
-    .toLowerCase();
-
-  visibleOffers = !q
-    ? allOffers
-    : allOffers.filter(offer => {
-
-        const searchContent = [
-          offer.shop_name,
-          offer.offer_title,
-          offer.area,
-          offer.description,
-          offer.search_keywords
-        ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-
-        return searchContent.includes(q);
-
-      });
-
-  renderOffers();
-
-}
-
-/* =========================================
-   RENDER OFFER CARDS
-========================================= */
-
-function renderOffers(){
-
-  $("offerCount").textContent =
-    visibleOffers.length + " offers";
-
-  if(!visibleOffers.length){
-
-    $("offerGrid").innerHTML =
-      '<div class="empty">No offers found in this category.</div>';
-
+  if (error) {
+    console.error("Subcategory error:",error);
     return;
-
   }
 
-  $("offerGrid").innerHTML =
-    visibleOffers.map((offer,index) => {
+  const list = [{id:"",name:"All"},...(data || [])];
+  $("subRail").innerHTML = list.length > 1
+    ? list.map(s => `<button class="chip ${s.id === "" ? "on" : ""}" data-sub="${esc(s.id)}"
+        onclick="setSub(this.dataset.sub)">${esc(s.icon || "")} ${esc(s.name)}</button>`).join("")
+    : "";
+}
 
-      const price = Number(offer.offer_price);
-      const oldPrice = Number(offer.original_price);
+async function loadCategoryList() {
+  const {data,error} = await db
+    .from("ads_categories")
+    .select("id,name,icon,image_url")
+    .eq("is_active",true)
+    .order("display_order",{ascending:true});
 
-      let priceHTML = "";
+  if (error) return;
 
-      if(
-        offer.offer_price !== null &&
-        offer.offer_price !== undefined
-      ){
+  $("categoryList").innerHTML = (data || []).map(c => `
+    <a href="category.html?id=${encodeURIComponent(c.id)}">
+      <span>${c.image_url ? `<img src="${esc(c.image_url)}" alt="" loading="lazy">` : esc(c.icon || "✦")}</span>
+      ${esc(c.name)}
+    </a>`).join("");
+}
 
-        priceHTML += `
-          <span class="offer-price">
-            ₹${price.toLocaleString("en-IN")}
-          </span>
-        `;
-
-      }
-
-      if(oldPrice > 0){
-
-        priceHTML += `
-          <span class="old-price">
-            ₹${oldPrice.toLocaleString("en-IN")}
-          </span>
-        `;
-
-      }
-
-      if(oldPrice > price && price > 0){
-
-        const discount = Math.round(
-          ((oldPrice-price)/oldPrice)*100
-        );
-
-        priceHTML += `
-          <span class="discount">
-            ${discount}% OFF
-          </span>
-        `;
-
-      }
-
-      return `
-
-        <article
-          class="offer-card"
-          onclick="openOffer(${index})">
-
-          <img
-            src="${escapeHTML(offer.poster_url || "")}"
-            alt="${escapeHTML(offer.offer_title || "Offer")}"
-            loading="lazy">
-
-          <div class="card-info">
-
-            <div class="shop-name">
-              ${escapeHTML(offer.shop_name || "")}
-            </div>
-
-            <div class="offer-title">
-              ${escapeHTML(offer.offer_title || "")}
-            </div>
-
-            <div class="price-line">
-              ${priceHTML}
-            </div>
-
-            <div class="area">
-              📍 ${escapeHTML(offer.area || "")}
-            </div>
-
-          </div>
-
-        </article>
-
-      `;
-
-    }).join("");
-
+function fillSelect(id,label,values) {
+  const unique = [...new Set(values.map(v => (v || "").trim()).filter(Boolean))].sort();
+  $(id).innerHTML = `<option value="">${label}</option>` +
+    unique.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
 }
 
 /* =========================================
-   OFFER DETAILS
+   FILTER, SORT, RENDER
 ========================================= */
+function filtered() {
+  const q = $("search").value.trim().toLowerCase();
+  const area = $("areaFilter").value;
+  const shop = $("shopFilter").value;
+  const max = Number($("priceFilter").value);
+  const onlyDiscount = $("discountFilter").checked;
 
-function openOffer(index){
-
-  const offer = visibleOffers[index];
-
-  if(!offer) return;
-
-  const phone = cleanPhone(offer.phone);
-
-  const whatsapp = cleanPhone(
-    offer.whatsapp || offer.phone
+  const list = offers.filter(o =>
+    (!q || [o.shop_name,o.offer_title,o.area,o.description,o.search_keywords]
+      .filter(Boolean).join(" ").toLowerCase().includes(q)) &&
+    (!subId || String(o.subcategory_id) === subId) &&
+    (!area || (o.area || "").trim() === area) &&
+    (!shop || (o.shop_name || "").trim() === shop) &&
+    (!max || (hasPrice(o) && Number(o.offer_price) <= max)) &&
+    (!onlyDiscount || discountOf(o) > 0) &&
+    (!savedOnly || wishlist.includes(offerKey(o)))
   );
 
-  const instagram = validURL(offer.instagram);
+  if (sortMode === "low") list.sort((a,b) => (hasPrice(a) ? a.offer_price : Infinity) - (hasPrice(b) ? b.offer_price : Infinity));
+  if (sortMode === "high") list.sort((a,b) => (hasPrice(b) ? b.offer_price : -1) - (hasPrice(a) ? a.offer_price : -1));
+  if (sortMode === "deal") list.sort((a,b) => discountOf(b) - discountOf(a));
+  return list;
+}
 
-  const website = validURL(offer.website_url);
+function render() {
+  const list = filtered();
 
-  const price = Number(offer.offer_price);
+  $("resultCount").textContent = list.length + " offers";
+  $("grid").innerHTML = list.length
+    ? list.slice(0,limit).map(card).join("")
+    : `<div class="empty">${savedOnly ? "No saved offers in this category." : "No offers found."}
+         <button class="chip" onclick="clearFilters()">Clear filters</button></div>`;
+  $("loadMore").hidden = list.length <= limit;
 
-  const oldPrice = Number(offer.original_price);
+  document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("on",b.dataset.sort === sortMode));
+  document.querySelectorAll("[data-sub]").forEach(b => b.classList.toggle("on",b.dataset.sub === subId));
 
-  let priceHTML = "";
+  const active = ["areaFilter","shopFilter","priceFilter"].filter(id => $(id).value).length +
+    ($("discountFilter").checked ? 1 : 0);
+  $("filterCount").textContent = active ? "(" + active + ")" : "";
+  $("savedButton").style.color = savedOnly ? "#e5335a" : "";
 
-  if(
-    offer.offer_price !== null &&
-    offer.offer_price !== undefined
-  ){
+  renderRecent();
+  renderCartBadge();
+}
 
-    priceHTML += `
-      <span class="detail-price">
-        ₹${price.toLocaleString("en-IN")}
-      </span>
-    `;
+function shopBlock(o) {
+  const map = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent((o.shop_name || "") + " " + (o.area || ""));
+  return `
+    <div class="shop">
+      <b>${esc(o.shop_name || "Local seller")}</b>
+      ${o.area ? `<a href="${esc(map)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(o.area)}</a>` : ""}
+    </div>`;
+}
 
-  }
+function card(o) {
+  const i = offers.indexOf(o);
+  const off = discountOf(o);
+  const days = daysLeft(o);
+  const saved = wishlist.includes(offerKey(o));
+  const qty = cart.find(x => x.key === offerKey(o))?.qty || 0;
+  const website = validURL(o.website_url);
 
-  if(oldPrice > 0){
-
-    priceHTML += `
-      <span class="detail-old">
-        ₹${oldPrice.toLocaleString("en-IN")}
-      </span>
-    `;
-
-  }
-
-  $("detailContent").innerHTML = `
-
-    <img
-      class="detail-image"
-      src="${escapeHTML(offer.poster_url || "")}"
-      alt="${escapeHTML(offer.offer_title || "Offer")}">
-
-    <div class="detail-content">
-
-      <div class="detail-shop">
-        ${escapeHTML(offer.shop_name || "")}
-      </div>
-
-      <div class="detail-title">
-        ${escapeHTML(offer.offer_title || "")}
-      </div>
-
-      <div>${priceHTML}</div>
-
-      ${
-        offer.description
-          ? `<div class="detail-description">
-               ${escapeHTML(offer.description)}
+  return `
+    <article class="card" onclick="openOffer(${i})">
+      <div class="pic">
+        <img src="${esc(o.poster_url || "")}" alt="${esc(o.offer_title || "Offer")}" loading="lazy">
+        ${days !== null && days <= 7
+          ? `<span class="badge">${days === 0 ? "Last day" : days === 1 ? "1 day left" : days + " days left"}</span>`
+          : ""}
+        <button class="wish ${saved ? "on" : ""}" aria-label="Save offer"
+          onclick="event.stopPropagation();toggleWish(${i})">${saved ? "♥" : "♡"}</button>
+        ${qty
+          ? `<div class="stepper" onclick="event.stopPropagation()">
+               <button onclick="changeQty(${i},-1)" aria-label="Less">−</button><b>${qty}</b>
+               <button onclick="changeQty(${i},1)" aria-label="More">+</button>
              </div>`
-          : ""
-      }
-
-      <div class="detail-area">
-        📍 ${escapeHTML(offer.area || "")}
+          : `<button class="add" onclick="event.stopPropagation();changeQty(${i},1)">ADD</button>`}
       </div>
-
-      ${
-        offer.valid_until
-          ? `<div class="detail-area">
-               Valid until: ${escapeHTML(offer.valid_until)}
-             </div>`
-          : ""
-      }
-
-      <div class="action-row">
-
-        <a
-          class="action-btn ${phone ? "" : "disabled"}"
-          href="${phone ? "tel:"+phone : "#"}">
-          Call
-        </a>
-
-        <a
-          class="action-btn whatsapp ${whatsapp ? "" : "disabled"}"
-          href="${
-            whatsapp
-              ? "https://wa.me/"+whatsapp
-              : "#"
-          }"
-          target="_blank"
-          rel="noopener">
-          WhatsApp
-        </a>
-
-        <a
-          class="action-btn ${instagram ? "" : "disabled"}"
-          href="${instagram || "#"}"
-          target="_blank"
-          rel="noopener">
-          Instagram
-        </a>
-
-        <a
-          class="action-btn ${website ? "" : "disabled"}"
-          href="${website || "#"}"
-          target="_blank"
-          rel="noopener">
-          Website
-        </a>
-
+      <div class="info">
+        <div class="prices">
+          <span class="price">${hasPrice(o) ? money(o.offer_price) : "Ask price"}</span>
+          ${off ? `<span class="old">${money(o.original_price)}</span><span class="off">${off}% OFF</span>` : ""}
+        </div>
+        <div class="title">${esc(o.offer_title || "Latest offer")}</div>
+        ${shopBlock(o)}
+        ${website
+          ? `<a class="site" href="${esc(website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Visit Website ↗</a>`
+          : ""}
       </div>
+    </article>`;
+}
 
-    </div>
+function mini(o,label) {
+  return `
+    <button class="mini" onclick="openOffer(${offers.indexOf(o)})">
+      <img src="${esc(o.poster_url || "")}" alt="">
+      <b>${label}</b>
+      <span>${esc(o.offer_title || "Offer")}</span>
+    </button>`;
+}
 
-  `;
+function renderDeals() {
+  const deals = offers.filter(o => discountOf(o) > 0)
+    .sort((a,b) => discountOf(b) - discountOf(a)).slice(0,8);
+  $("dealSection").hidden = !deals.length;
+  $("dealRail").innerHTML = deals.map(o => mini(o,discountOf(o) + "% OFF")).join("");
+}
 
-  $("detailModal").classList.add("show");
+function renderRecent() {
+  const list = recent.map(key => offers.find(o => offerKey(o) === key)).filter(Boolean);
+  $("recentSection").hidden = !list.length;
+  $("recentRail").innerHTML = list.map(o => mini(o,hasPrice(o) ? money(o.offer_price) : "Ask price")).join("");
+}
 
+function setSort(mode) { sortMode = mode; limit = PAGE_SIZE; render(); }
+function setSub(id) { subId = id; limit = PAGE_SIZE; render(); }
+function applyFilters() { limit = PAGE_SIZE; render(); }
+function showMore() { limit += PAGE_SIZE; render(); }
+function toggleSaved() {
+  savedOnly = !savedOnly;
+  limit = PAGE_SIZE;
+  render();
+  toast(savedOnly ? "Showing saved offers" : "Showing all offers");
+}
+function clearFilters() {
+  ["search","areaFilter","shopFilter","priceFilter"].forEach(id => $(id).value = "");
+  $("discountFilter").checked = false;
+  subId = "";
+  savedOnly = false;
+  applyFilters();
+}
+function toggleView() {
+  const list = $("grid").classList.toggle("list");
+  $("viewButton").textContent = list ? "▦ Grid" : "☷ List";
 }
 
 /* =========================================
-   SEARCH EVENT
+   SAVE, CART, SHARE
 ========================================= */
-
-$("categorySearch").addEventListener(
-  "input",
-  () => {
-
-    clearTimeout(searchTimer);
-
-    searchTimer = setTimeout(() => {
-
-      filterOffers(
-        $("categorySearch").value
-      );
-
-    },200);
-
-  }
-);
-
-/* =========================================
-   INITIALIZE CATEGORY PAGE
-========================================= */
-
-async function initializeCategoryPage(){
-
-  const categoryLoaded = await loadCategory();
-
-  if(!categoryLoaded) return;
-
-  await loadCategoryOffers();
-
+function toggleWish(i) {
+  const key = offerKey(offers[i]);
+  const saved = wishlist.includes(key);
+  wishlist = saved ? wishlist.filter(k => k !== key) : [...wishlist,key];
+  writeStore("ss_wishlist",wishlist);
+  render();
+  toast(saved ? "Removed from saved" : "♥ Saved");
 }
 
-initializeCategoryPage();
+function updateCart(key,step,details) {
+  let item = cart.find(x => x.key === key);
+  if (!item && step > 0) {
+    item = {key,qty:0,...details};
+    cart.push(item);
+  }
+  if (!item) return;
+  item.qty += step;
+  cart = cart.filter(x => x.qty > 0);
+  writeStore("ss_cart",cart);
+  render();
+  renderCart();
+}
 
+function changeQty(i,step) {
+  const o = offers[i];
+  if (!o) return;
+  updateCart(offerKey(o),step,{
+    title:o.offer_title || "Offer",
+    shop:o.shop_name || "Local seller",
+    price:Number(o.offer_price) || 0,
+    phone:cleanPhone(o.whatsapp || o.phone),
+    image:o.poster_url || ""
+  });
+  if (step > 0) toast("✓ Added to cart");
+}
+
+function cartStep(position,step) {
+  if (cart[position]) updateCart(cart[position].key,step);
+}
+
+function renderCartBadge() {
+  const count = cart.reduce((sum,x) => sum + x.qty,0);
+  $("cartBadge").textContent = count;
+  $("cartBadge").hidden = !count;
+}
+
+function renderCart() {
+  renderCartBadge();
+  const shops = {};
+  cart.forEach((item,position) => {
+    const id = item.shop + "|" + item.phone;
+    (shops[id] = shops[id] || []).push({...item,position});
+  });
+
+  $("cartContent").innerHTML = Object.values(shops).map(items => {
+    const total = items.reduce((sum,x) => sum + x.price*x.qty,0);
+    const lines = items.map(x => `${x.qty} x ${x.title}${x.price ? " - " + money(x.price*x.qty) : ""}`).join("\n");
+    const message = `Hi ${items[0].shop}, I want to order:\n${lines}${total ? "\nTotal: " + money(total) : ""}`;
+    return `
+      <div class="cart-shop">
+        <h4>${esc(items[0].shop)}</h4>
+        ${items.map(x => `
+          <div class="cart-row">
+            <img src="${esc(x.image)}" alt="">
+            <div><p>${esc(x.title)}</p><b>${x.price ? money(x.price) : "Ask price"}</b></div>
+            <div class="stepper static">
+              <button onclick="cartStep(${x.position},-1)" aria-label="Less">−</button><b>${x.qty}</b>
+              <button onclick="cartStep(${x.position},1)" aria-label="More">+</button>
+            </div>
+          </div>`).join("")}
+        ${total ? `<div class="total"><span>Total</span><b>${money(total)}</b></div>` : ""}
+        ${items[0].phone
+          ? `<a class="action green" target="_blank" rel="noopener"
+               href="https://wa.me/${items[0].phone}?text=${encodeURIComponent(message)}">Order on WhatsApp</a>`
+          : ""}
+      </div>`;
+  }).join("") || '<div class="empty">Your cart is empty.</div>';
+}
+
+async function share(text) {
+  try {
+    if (navigator.share) await navigator.share({text});
+    else {
+      await navigator.clipboard.writeText(text);
+      toast("Copied to clipboard");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") toast("Unable to share");
+  }
+}
+function sharePage() {
+  share(`${$("pageTitle").textContent} offers at 59 Mins Sales Store\n${location.href}`);
+}
+function shareOffer(i) {
+  const o = offers[i];
+  share(`${o.offer_title || "Offer"} at ${o.shop_name || "Local seller"}${hasPrice(o) ? " for " + money(o.offer_price) : ""}\n${location.href}`);
+}
+
+/* =========================================
+   PRODUCT PAGE
+========================================= */
+function openOffer(i) {
+  const o = offers[i];
+  if (!o) return;
+
+  const off = discountOf(o);
+  const phone = cleanPhone(o.phone);
+  const whatsapp = cleanPhone(o.whatsapp || o.phone);
+  const website = validURL(o.website_url);
+  const instagram = validURL(o.instagram);
+  const message = `Hi ${o.shop_name || "there"}, I'm interested in ${o.offer_title || "this offer"}. Please share more details.`;
+
+  /* Suggestions are from this category only. Same subcategory comes first. */
+  const similar = offers.filter(x => x !== o)
+    .sort((a,b) => (b.subcategory_id === o.subcategory_id) - (a.subcategory_id === o.subcategory_id))
+    .slice(0,8);
+
+  $("detail").innerHTML = `
+    <img class="detail-img" src="${esc(o.poster_url || "")}" alt="${esc(o.offer_title || "Offer")}" onclick="zoomImage(${i})">
+    <div class="pad">
+      <h3>${esc(o.offer_title || "Latest offer")}</h3>
+      <div class="prices">
+        <span class="price">${hasPrice(o) ? money(o.offer_price) : "Ask price"}</span>
+        ${off ? `<span class="old">${money(o.original_price)}</span><span class="off">${off}% OFF</span>` : ""}
+      </div>
+      ${shopBlock(o)}
+      ${o.description ? `<div class="desc">${esc(o.description)}</div>` : ""}
+      ${o.valid_until ? `<p class="desc">Valid until: ${esc(o.valid_until)}</p>` : ""}
+      <button class="outline" data-shop="${esc((o.shop_name || "").trim())}" onclick="viewShop(this.dataset.shop)">View all from this store</button>
+      <button class="outline" onclick="shareOffer(${i})">↗ Share this offer</button>
+      ${similar.length
+        ? `<h4>Similar Offers</h4><div class="rail">${similar.map(x => mini(x,hasPrice(x) ? money(x.offer_price) : "Ask price")).join("")}</div>`
+        : ""}
+      <div class="actions">
+        <button class="action orange" onclick="changeQty(${i},1)">Add to Cart</button>
+        ${whatsapp ? `<a class="action green" target="_blank" rel="noopener" href="https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}">WhatsApp</a>` : ""}
+        ${phone ? `<a class="action" href="tel:${phone}">Call</a>` : ""}
+        ${website ? `<a class="action" target="_blank" rel="noopener" href="${esc(website)}">Visit Website</a>` : ""}
+        ${instagram ? `<a class="action" target="_blank" rel="noopener" href="${esc(instagram)}">Instagram</a>` : ""}
+      </div>
+    </div>`;
+
+  openSheet("detailModal");
+  $("detailModal").querySelector(".box").scrollTop = 0;
+
+  const key = offerKey(o);
+  recent = [key,...recent.filter(k => k !== key)].slice(0,8);
+  writeStore("ss_recent",recent);
+  renderRecent();
+}
+
+function viewShop(name) {
+  clearFilters();
+  $("shopFilter").value = name;
+  applyFilters();
+  closeSheet("detailModal");
+  $("grid").scrollIntoView({block:"center"});
+}
+
+function zoomImage(i) {
+  $("zoomImage").src = offers[i].poster_url || "";
+  openSheet("zoom");
+}
+
+/* =========================================
+   SHEETS + PHONE BACK BUTTON
+========================================= */
+function openSheet(id) {
+  $(id).classList.add("show");
+  syncHistory();
+}
+function closeSheet(id) {
+  $(id).classList.remove("show");
+  syncHistory();
+}
+function openCart() {
+  renderCart();
+  openSheet("cartModal");
+}
+function backdrop(event) {
+  if (event.target.classList.contains("modal")) closeSheet(event.target.id);
+}
+
+let goingBack = false;
+if (history.state?.popup) history.replaceState(null,"");
+
+function syncHistory() {
+  if (goingBack) return;
+  const open = document.querySelector(".modal.show");
+  if (open && !history.state?.popup) history.pushState({popup:true},"");
+  else if (!open && history.state?.popup) {
+    goingBack = true;
+    history.back();
+  }
+}
+
+window.addEventListener("popstate",() => {
+  if (goingBack) {
+    goingBack = false;
+    syncHistory();
+    return;
+  }
+  /* close only the top popup (zoom is last in the page) */
+  const open = [...document.querySelectorAll(".modal.show")];
+  if (open.length) open[open.length-1].classList.remove("show");
+  syncHistory();
+});
+
+/* =========================================
+   START
+========================================= */
+let searchTimer = null;
+$("search").addEventListener("input",() => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(applyFilters,200);
+});
+window.addEventListener("scroll",() => $("upButton").hidden = window.scrollY < 600);
+/* refresh cart and saved items when coming back to this page */
+window.addEventListener("pageshow",event => {
+  if (!event.persisted) return;
+  cart = readStore("ss_cart");
+  wishlist = readStore("ss_wishlist");
+  recent = readStore("ss_recent");
+  render();
+});
+
+renderCartBadge();
+loadPage();
 </script>
 
 </body>
