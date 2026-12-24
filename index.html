@@ -153,17 +153,31 @@ background:#ffffffdc;width:32px;height:32px;font-size:18px
 .feed-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px}
 .feed-heading{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:900;margin:3px 2px 13px}
 .feed-heading small{font-size:10px;color:var(--muted);font-weight:500}
-.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.offer-card{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;cursor:pointer;min-width:0}
-.offer-card img{width:100%;aspect-ratio:1/1.05;object-fit:contain;background:#f3f4f6;display:block}
-.card-info{padding:9px}
-.shop-name{font-size:10px;color:#315b9a;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.offer-title{font-size:11px;font-weight:800;line-height:1.4;margin:6px 0;min-height:30px}
-.price-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.offer-price{font-size:14px;font-weight:950}
-.old-price{font-size:10px;color:#999;text-decoration:line-through}
-.discount{font-size:9px;color:#d75c08;background:#fff0e5;padding:4px;border-radius:5px;font-weight:800}
-.area{font-size:10px;color:var(--muted);margin-top:8px}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.offer-card{background:#fff;border:1px solid #e8ebf0;border-radius:17px;overflow:hidden;cursor:pointer;min-width:0;box-shadow:0 5px 18px rgba(19,38,67,.065);transition:transform .18s ease,box-shadow .18s ease}
+.offer-card:active{transform:scale(.985)}
+.offer-image-wrap{position:relative;background:#f6f7f9;overflow:hidden}
+.offer-card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f6f7f9;display:block;padding:7px}
+.offer-discount-tag{position:absolute;left:9px;top:9px;background:#f26a21;color:#fff;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:950;letter-spacing:.2px;box-shadow:0 3px 8px #0002}
+.offer-image-caption{position:absolute;right:8px;bottom:8px;background:#132b4d;color:#fff;border-radius:6px;padding:4px 7px;font-size:9px;font-weight:800}
+.card-info{padding:11px 11px 12px}
+.shop-name{font-size:10px;color:#315b9a;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.15px}
+.offer-title{font-size:12px;font-weight:850;line-height:1.35;margin:6px 0 8px;min-height:32px;color:#172b4d;display:-webkit-box;line-clamp:2;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-height:22px}
+.offer-price{font-size:16px;font-weight:950;color:#142b4c;letter-spacing:-.3px}
+.old-price{font-size:10px;color:#8b93a1;text-decoration:line-through}
+.discount{font-size:9px;color:#b84b0b;background:#fff0e5;padding:4px 6px;border-radius:6px;font-weight:900}
+.area{font-size:10px;color:#6e7888;margin-top:9px;padding-top:8px;border-top:1px solid #f0f1f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offer-card-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}
+.offer-card-actions.two-actions{grid-template-columns:1fr 1fr}
+.offer-card-btn{display:flex;align-items:center;justify-content:center;min-height:36px;padding:8px 6px;border-radius:9px;text-decoration:none;font-size:10px;font-weight:900;line-height:1.15;text-align:center;white-space:nowrap}
+.offer-card-btn.cart{background:#159b62;color:#fff}
+.offer-card-btn.website{background:#142b4c;color:#fff}
+.offer-card-btn:active{filter:brightness(.94)}
+.offer-card-btn.disabled{display:none}
+@media(min-width:700px){.offer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.offer-card img{aspect-ratio:1/0.92}.card-info{padding:13px}.offer-title{font-size:13px}.offer-price{font-size:18px}.offer-card-btn{font-size:11px;min-height:39px}}
+@media(min-width:1050px){.offer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}} 
+@media(max-width:360px){.offer-grid{gap:9px}.card-info{padding:9px}.offer-card-btn{font-size:9px;padding:7px 4px}}
 .loading,.empty{grid-column:1/-1;text-align:center;padding:35px 10px;color:var(--muted);font-size:12px}
 .modal{display:none;position:fixed;inset:0;background:#101a2acc;z-index:99999;align-items:center;justify-content:center;padding:12px}
 .modal.show{display:flex}
@@ -325,9 +339,9 @@ body.post-modal-open .floating-post{
   margin-bottom:14px;
 }
 
+.header-logo{
   width:66px;
   height:66px;
-.header-logo{
   object-fit:contain;
   flex-shrink:0;
 }
@@ -635,6 +649,43 @@ main {
     font-size: 10px !important;
     line-height: 1.15 !important;
 }
+
+/* Latest Offers – compact premium card refinement */
+.offer-card img{
+  aspect-ratio:1/0.96;
+  object-fit:contain;
+  padding:3px;
+}
+.card-info{padding:8px 9px 9px}
+.shop-name{font-size:9px;line-height:1.2;letter-spacing:0}
+.offer-title{
+  font-size:11px;
+  line-height:1.28;
+  margin:4px 0 5px;
+  min-height:28px;
+}
+.price-line{gap:5px;min-height:19px}
+.offer-price{font-size:15px}
+.old-price{font-size:9px}
+.discount{font-size:8px;padding:3px 5px}
+.area{font-size:9px;margin-top:6px;padding-top:5px}
+.offer-card-actions{gap:5px;margin-top:7px}
+.offer-card-btn{min-height:32px;padding:6px 5px;font-size:9px;border-radius:8px}
+@media(min-width:700px){
+  .offer-card img{aspect-ratio:1/0.92;padding:4px}
+  .card-info{padding:10px}
+  .shop-name{font-size:10px}
+  .offer-title{font-size:12px;min-height:30px;margin:4px 0 6px}
+  .offer-price{font-size:16px}
+  .area{font-size:9px;margin-top:6px;padding-top:6px}
+  .offer-card-btn{min-height:34px;font-size:10px}
+}
+@media(max-width:360px){
+  .card-info{padding:7px}
+  .offer-title{font-size:10px;min-height:26px}
+  .offer-card-btn{font-size:8px;min-height:30px}
+}
+
 </style>
 </head>
 
@@ -836,9 +887,9 @@ main {
     </div>
     <div class="field">
      <label>Subcategory *</label>
-     <select id="subcategorySelect" required disabled>
+     <select id="subcategorySelect" disabled>
       <option value="">Select category first</option>
-     </select>
+     </>
     </div>
    </div>
 
@@ -1119,7 +1170,7 @@ async function loadSubcategories(categoryId) {
     .order("display_order",{ascending:true});
 
   if (error) {
-    console.error(error);
+    console.error("Subcategory loading error:",error);
     select.innerHTML =
       '<option value="">Unable to load subcategories</option>';
     return;
@@ -1136,7 +1187,7 @@ async function loadSubcategories(categoryId) {
       </option>
     `).join("");
 
-  select.disabled = !subcategories.length;
+  select.disabled = false;
 }
 
 $("categorySelect").addEventListener("change",event => {
@@ -1464,16 +1515,17 @@ function renderOffers() {
     return;
   }
 
+  const pageLink = window.location.href.split("#")[0];
+
   grid.innerHTML = currentOffers.map((offer,index) => {
     const price = Number(offer.offer_price);
     const oldPrice = Number(offer.original_price);
+    const hasPrice = offer.offer_price !== null &&
+      offer.offer_price !== undefined && offer.offer_price !== "";
 
     let priceHTML = "";
 
-    if (
-      offer.offer_price !== null &&
-      offer.offer_price !== undefined
-    ) {
+    if (hasPrice) {
       priceHTML += `
         <span class="offer-price">
           ₹${price.toLocaleString("en-IN")}
@@ -1489,44 +1541,60 @@ function renderOffers() {
       `;
     }
 
+    let discountHTML = "";
     if (oldPrice > price && price > 0) {
-      const discount = Math.round(
-        ((oldPrice-price)/oldPrice)*100
-      );
-
-      priceHTML += `
-        <span class="discount">${discount}% OFF</span>
-      `;
+      const discount = Math.round(((oldPrice-price)/oldPrice)*100);
+      discountHTML = `<span class="offer-discount-tag">${discount}% OFF</span>`;
     }
 
+    const whatsapp = cleanPhone(offer.whatsapp || offer.phone);
+    const website = validURL(offer.website_url);
+    const offerName = offer.offer_title || "Latest offer";
+    const shopName = offer.shop_name || "Local seller";
+    const priceText = hasPrice ? ` | Offer price: ₹${price.toLocaleString("en-IN")}` : "";
+    const message = `Hi ${shopName}, I'm interested in ${offerName}${priceText}. Please share more details.\\n${pageLink}`;
+    const whatsappURL = whatsapp
+      ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
+      : "";
+
+    const actionCount = (whatsappURL ? 1 : 0) + (website ? 1 : 0);
+    const actionsHTML = (whatsappURL || website) ? `
+      <div class="offer-card-actions ${actionCount === 2 ? "two-actions" : ""}">
+        ${whatsappURL ? `
+          <a class="offer-card-btn cart"
+             href="${escapeHTML(whatsappURL)}"
+             target="_blank" rel="noopener"
+             onclick="event.stopPropagation()">
+            Add to Cart
+          </a>` : ""}
+        ${website ? `
+          <a class="offer-card-btn website"
+             href="${escapeHTML(website)}"
+             target="_blank" rel="noopener"
+             onclick="event.stopPropagation()">
+            Visit Website
+          </a>` : ""}
+      </div>
+    ` : "";
+
     return `
-      <article
-        class="offer-card"
+      <article class="offer-card"
         onclick="openOfferDetails(${index})">
 
-        <img
-          src="${escapeHTML(offer.poster_url || "")}"
-          alt="${escapeHTML(offer.offer_title || "Offer")}"
-          loading="lazy">
+        <div class="offer-image-wrap">
+          <img
+            src="${escapeHTML(offer.poster_url || "")}"
+            alt="${escapeHTML(offer.offer_title || "Offer")}"
+            loading="lazy">
+          ${discountHTML}
+        </div>
 
         <div class="card-info">
-
-          <div class="shop-name">
-            ${escapeHTML(offer.shop_name || "")}
-          </div>
-
-          <div class="offer-title">
-            ${escapeHTML(offer.offer_title || "")}
-          </div>
-
-          <div class="price-line">
-            ${priceHTML}
-          </div>
-
-          <div class="area">
-            📍 ${escapeHTML(offer.area || "")}
-          </div>
-
+          <div class="shop-name">${escapeHTML(shopName)}</div>
+          <div class="offer-title">${escapeHTML(offerName)}</div>
+          <div class="price-line">${priceHTML}</div>
+          <div class="area">📍 ${escapeHTML(offer.area || "Location not specified")}</div>
+          ${actionsHTML}
         </div>
       </article>
     `;
@@ -1615,39 +1683,43 @@ function openOfferDetails(index) {
 
       <div class="action-row">
 
+        ${
+          whatsapp
+            ? `<a class="action-btn whatsapp"
+                 href="https://wa.me/${whatsapp}?text=${encodeURIComponent(
+                   `Hi ${offer.shop_name || "there"}, I'm interested in ${offer.offer_title || "this offer"}${offer.offer_price !== null && offer.offer_price !== undefined ? " | Offer price: ₹" + Number(offer.offer_price).toLocaleString("en-IN") : ""}. Please share more details.\n${window.location.href.split("#")[0]}`
+                 )}"
+                 target="_blank" rel="noopener">
+                 Add to Cart
+               </a>`
+            : ""
+        }
+
+        ${
+          website
+            ? `<a class="action-btn"
+                 href="${website}"
+                 target="_blank" rel="noopener">
+                 Visit Website
+               </a>`
+            : ""
+        }
+
         <a
           class="action-btn ${phone ? "" : "disabled"}"
           href="${phone ? "tel:"+phone : "#"}">
           Call
         </a>
 
-        <a
-          class="action-btn whatsapp ${whatsapp ? "" : "disabled"}"
-          href="${
-            whatsapp
-              ? "https://wa.me/"+whatsapp
-              : "#"
-          }"
-          target="_blank"
-          rel="noopener">
-          WhatsApp
-        </a>
-
-        <a
-          class="action-btn ${instagram ? "" : "disabled"}"
-          href="${instagram || "#"}"
-          target="_blank"
-          rel="noopener">
-          Instagram
-        </a>
-
-        <a
-          class="action-btn ${website ? "" : "disabled"}"
-          href="${website || "#"}"
-          target="_blank"
-          rel="noopener">
-          Website
-        </a>
+        ${
+          instagram
+            ? `<a class="action-btn"
+                 href="${instagram}"
+                 target="_blank" rel="noopener">
+                 Instagram
+               </a>`
+            : ""
+        }
 
       </div>
     </div>
@@ -2147,8 +2219,8 @@ $("offerForm").addEventListener("submit",async event => {
   const description = $("description").value.trim();
   const validUntil = $("validUntil").value;
 
-  if (!shopName || !categoryId || !subcategoryId ||
-      !offerTitle || !area || !phone || !validUntil) {
+ if (!shopName || !categoryId ||
+    !offerTitle || !area || !phone || !validUntil) {
     showMessage("Please fill all required fields.");
     return;
   }
