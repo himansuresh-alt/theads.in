@@ -687,28 +687,18 @@ main {
 }
 
 /* ===== MARKETPLACE THEME ===== */
-:root{--brand:#2457e6;--sun:#ffd43b;--buy:#ff6b1a;--good:#0c8a4a;--ink:#161b26}
+:root{--brand:#172b4d;--buy:#ff7a1a;--good:#0c8a4a;--ink:#172b4d}
 body{background:#eef1f6}
 main{padding:0 10px 96px}
-.topbar{background:linear-gradient(180deg,#1d47c9,#2b63f0);padding:10px 12px 0;border-radius:0;box-shadow:0 2px 10px #0003}
-.header-main{margin-bottom:9px;gap:9px}
-.header-logo{width:46px!important;height:46px!important;background:#fff;border-radius:12px!important;padding:3px}
-.brand{font-size:19px}.brand span{color:var(--sun)}
-.live-badge{background:var(--sun);color:#1a2a5e}
-.searchbox{padding-bottom:10px}
-.searchbox input{height:46px;border-radius:12px;box-shadow:0 3px 10px #0002}
-.searchbox > span{top:9px}
-.timer-strip{margin:0 -12px;border-radius:0;min-height:30px;background:var(--sun);color:#1a2a5e;font-size:10px;font-weight:800}
-.timer-value{font-size:14px}
 #categoryGridOne{background:#fff;margin:0 -10px;padding:12px 10px!important}
 .category-section{margin:0 0 8px}
 .category-heading{margin:12px 0 0;background:#fff;margin-inline:-10px;padding:14px 12px 0}
 .category-heading h2:before{display:none}
 .category-heading h2,.deal-section h2,.feed-heading{font-size:17px;font-weight:900;color:var(--ink)}
 #categoryGridOne .category-card{flex:0 0 76px!important;width:76px!important;border:0!important;box-shadow:none;background:transparent}
-#categoryGridOne .category-card img,#categoryGridOne .category-image-placeholder{width:66px!important;height:66px!important;margin:auto;border-radius:20px;background:#eaf0ff}
+#categoryGridOne .category-card img,#categoryGridOne .category-image-placeholder{width:66px!important;height:66px!important;margin:auto;border-radius:20px;background:#fff0e5}
 #categoryGridOne .category-card-label{background:transparent}
-.deal-section{margin:10px -10px 0;padding:14px 10px;background:linear-gradient(135deg,#2457e6,#6b3df0)}
+.deal-section{margin:10px -10px 0;padding:14px 10px;background:linear-gradient(135deg,#172b4d,#2b4675)}
 .deal-section h2{color:#fff;margin:0 0 10px}
 .deal-rail{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none}
 .deal{flex:0 0 116px;background:#fff;border:0;border-radius:14px;padding:6px;text-align:center;color:var(--ink);min-width:0}
@@ -717,7 +707,7 @@ main{padding:0 10px 96px}
 .deal span{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{position:relative;display:flex;gap:7px;overflow-x:auto;margin:0 -10px;padding:10px;background:#fff;scrollbar-width:none}
 .chip{flex:0 0 auto;border:1px solid #d5dbe6;background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800}
-.chip.on{background:#eaf0ff;border-color:var(--brand);color:var(--brand)}
+.chip.on{background:#fff0e5;border-color:var(--brand);color:var(--brand)}
 .feed-panel{background:transparent;border:0;padding:0;margin-top:12px}
 .offer-grid{gap:8px}
 .offer-card{display:flex;flex-direction:column;border:0;border-radius:14px;box-shadow:0 1px 4px #0b1a3a14}
@@ -759,6 +749,21 @@ body.post-modal-open .bottom-nav{display:none}
 .cart-total{display:flex;justify-content:space-between;border-top:1px dashed #d5dbe6;padding-top:9px}
 .order-btn{display:block;text-align:center;text-decoration:none;background:var(--good);color:#fff;border-radius:11px;padding:13px;margin-top:10px;font-weight:900;font-size:13px}
 @media(min-width:700px){.modal{align-items:center;padding:12px}.modal-box{border-radius:20px}}
+
+/* ===== SHOP, LOCATION, WEBSITE ===== */
+.offer-card .card-info{display:flex;flex-direction:column;flex:1}
+.shop-box{display:flex;align-items:center;gap:8px;margin-top:7px;padding:8px;border-radius:12px;background:linear-gradient(135deg,#f7f9fc,#fff4ea);border:1px solid #eef0f4}
+.shop-avatar{flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#172b4d;color:#ff9a45;font-size:14px;font-weight:900;text-transform:uppercase}
+.shop-meta{flex:1;min-width:0}
+.shop-box .shop-name{color:#172b4d;font-size:11px;font-weight:900}
+.shop-box .area{display:flex;align-items:center;gap:2px;margin:3px 0 0;padding:0;border:0;color:#c25a0d;font-size:10px;font-weight:700;text-decoration:none}
+.shop-box .area span{overflow:hidden;text-overflow:ellipsis}
+.site-btn{display:block;margin-top:auto;text-align:center;text-decoration:none;border-radius:10px;padding:10px 6px;background:#172b4d;color:#fff;font-size:11px;font-weight:900}
+.shop-box + .site-btn{margin-top:auto;position:relative;top:4px;margin-bottom:4px}
+.detail-content .shop-box{padding:12px;margin:12px 0}
+.detail-content .shop-avatar{flex-basis:44px;height:44px;font-size:19px}
+.detail-content .shop-name{font-size:14px}
+.detail-content .shop-box .area{font-size:12px}
 
 </style>
 </head>
@@ -1292,6 +1297,13 @@ async function loadSubcategories(categoryId) {
   select.disabled = false;
 }
 
+$("website").addEventListener("change",event => {
+  const value = event.target.value.trim();
+  if (value && !/^https?:\/\//i.test(value)) {
+    event.target.value = "https://" + value;
+  }
+});
+
 $("categorySelect").addEventListener("change",event => {
   loadSubcategories(event.target.value);
 });
@@ -1670,10 +1682,32 @@ function productCard(offer,index) {
         </div>
         ${off ? `<div class="off-line">${off}% OFF · Save ${money(offer.original_price - offer.offer_price)}</div>` : ""}
         <div class="offer-title">${escapeHTML(offer.offer_title || "Latest offer")}</div>
-        <div class="shop-name">${escapeHTML(offer.shop_name || "Local seller")}</div>
-        <div class="area">📍 ${escapeHTML(offer.area || "Location not specified")}</div>
+        ${shopBlock(offer)}
+        ${validURL(offer.website_url)
+          ? `<a class="site-btn" href="${escapeHTML(validURL(offer.website_url))}"
+               target="_blank" rel="noopener" onclick="event.stopPropagation()">Visit Website ↗</a>`
+          : ""}
       </div>
     </article>`;
+}
+
+function shopBlock(offer) {
+  const name = offer.shop_name || "Local seller";
+  const area = offer.area || "";
+  const map = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(name + " " + area);
+
+  return `
+    <div class="shop-box">
+      <span class="shop-avatar">${escapeHTML(Array.from(name.trim())[0] || "S")}</span>
+      <div class="shop-meta">
+        <div class="shop-name">${escapeHTML(name)}</div>
+        ${area
+          ? `<a class="area" href="${escapeHTML(map)}" target="_blank" rel="noopener"
+               onclick="event.stopPropagation()">📍 <span>${escapeHTML(area)}</span> ›</a>`
+          : ""}
+      </div>
+    </div>`;
 }
 
 function renderDeals() {
@@ -1849,10 +1883,6 @@ function openOfferDetails(index) {
 
     <div class="detail-content">
 
-      <div class="detail-shop">
-        ${escapeHTML(offer.shop_name || "")}
-      </div>
-
       <div class="detail-title">
         ${escapeHTML(offer.offer_title || "")}
       </div>
@@ -1867,9 +1897,7 @@ function openOfferDetails(index) {
           : ""
       }
 
-      <div class="detail-area">
-        📍 ${escapeHTML(offer.area || "")}
-      </div>
+      ${shopBlock(offer)}
 
       ${
         offer.valid_until
