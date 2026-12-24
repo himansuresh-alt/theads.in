@@ -686,30 +686,79 @@ main {
   .offer-card-btn{font-size:8px;min-height:30px}
 }
 
-/* ===== PREMIUM LATEST OFFERS ===== */
-.feed-panel{background:transparent;border:0;padding:0;margin-top:18px}
-.feed-heading{font-size:19px;letter-spacing:-.4px;margin:0 0 14px}
-.feed-heading > span:before{content:"";display:inline-block;width:5px;height:22px;margin-right:9px;border-radius:8px;background:linear-gradient(#ff7a1a,#ffc52e);vertical-align:-5px}
-.feed-heading small{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-weight:700}
-.offer-grid{gap:10px}
-.offer-card{display:flex;flex-direction:column;border:1px solid #e9ecf2;border-radius:18px;box-shadow:0 2px 6px #172b4d0a,0 10px 24px #172b4d12}
-.offer-image-wrap{margin:6px 6px 0;border-radius:13px;background:linear-gradient(160deg,#fafbfd,#eef1f6)}
-.offer-card img{aspect-ratio:1/1;object-fit:contain;background:transparent;padding:6px;transition:transform .35s ease}
-.offer-discount-tag{left:7px;top:7px;border-radius:20px;background:linear-gradient(135deg,#ff5a1f,#ff9a1a);padding:5px 9px}
-.offer-view-chip{position:absolute;right:7px;bottom:7px;background:#ffffffe8;color:#172b4d;border-radius:20px;padding:5px 9px;font-size:9px;font-weight:800;box-shadow:0 2px 8px #172b4d20}
-.card-info{display:flex;flex-direction:column;flex:1;padding:10px 10px 11px}
-.shop-name{text-transform:uppercase;letter-spacing:.6px;color:#7b8598;font-size:9px}
-.offer-title{font-size:12px;font-weight:700;min-height:31px}
-.offer-price{font-size:18px}
-.old-price{font-size:10px}
-.save-line{align-self:flex-start;margin-top:5px;padding:3px 7px;border-radius:6px;background:#e8f7f0;color:#12714f;font-size:9px;font-weight:900}
-.area{border-top:1px dashed #e6e9ef;margin-top:8px;padding-top:7px}
-.offer-card-actions,.offer-card-actions.two-actions{grid-template-columns:1fr;gap:6px;margin-top:auto;padding-top:9px}
-.offer-card-btn{min-height:36px;border-radius:11px;font-size:11px}
-.offer-card-btn.cart{background:linear-gradient(135deg,#ff6a1a,#ff9420);box-shadow:0 4px 10px #ff7a1a40}
-.offer-card-btn.website{background:#fff;color:#172b4d;border:1.5px solid #172b4d}
-@media(hover:hover){.offer-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #172b4d22}.offer-card:hover img{transform:scale(1.05)}}
-@media(min-width:700px){.offer-grid{gap:16px}.offer-title{font-size:13px}.offer-price{font-size:19px}}
+/* ===== MARKETPLACE THEME ===== */
+:root{--brand:#2457e6;--sun:#ffd43b;--buy:#ff6b1a;--good:#0c8a4a;--ink:#161b26}
+body{background:#eef1f6}
+main{padding:0 10px 96px}
+.topbar{background:linear-gradient(180deg,#1d47c9,#2b63f0);padding:10px 12px 0;border-radius:0;box-shadow:0 2px 10px #0003}
+.header-main{margin-bottom:9px;gap:9px}
+.header-logo{width:46px!important;height:46px!important;background:#fff;border-radius:12px!important;padding:3px}
+.brand{font-size:19px}.brand span{color:var(--sun)}
+.live-badge{background:var(--sun);color:#1a2a5e}
+.searchbox{padding-bottom:10px}
+.searchbox input{height:46px;border-radius:12px;box-shadow:0 3px 10px #0002}
+.searchbox > span{top:9px}
+.timer-strip{margin:0 -12px;border-radius:0;min-height:30px;background:var(--sun);color:#1a2a5e;font-size:10px;font-weight:800}
+.timer-value{font-size:14px}
+#categoryGridOne{background:#fff;margin:0 -10px;padding:12px 10px!important}
+.category-section{margin:0 0 8px}
+.category-heading{margin:12px 0 0;background:#fff;margin-inline:-10px;padding:14px 12px 0}
+.category-heading h2:before{display:none}
+.category-heading h2,.deal-section h2,.feed-heading{font-size:17px;font-weight:900;color:var(--ink)}
+#categoryGridOne .category-card{flex:0 0 76px!important;width:76px!important;border:0!important;box-shadow:none;background:transparent}
+#categoryGridOne .category-card img,#categoryGridOne .category-image-placeholder{width:66px!important;height:66px!important;margin:auto;border-radius:20px;background:#eaf0ff}
+#categoryGridOne .category-card-label{background:transparent}
+.deal-section{margin:10px -10px 0;padding:14px 10px;background:linear-gradient(135deg,#2457e6,#6b3df0)}
+.deal-section h2{color:#fff;margin:0 0 10px}
+.deal-rail{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none}
+.deal{flex:0 0 116px;background:#fff;border:0;border-radius:14px;padding:6px;text-align:center;color:var(--ink);min-width:0}
+.deal img{width:100%;height:96px;object-fit:contain}
+.deal b{display:block;color:var(--good);font-size:13px;margin-top:4px}
+.deal span{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{position:relative;display:flex;gap:7px;overflow-x:auto;margin:0 -10px;padding:10px;background:#fff;scrollbar-width:none}
+.chip{flex:0 0 auto;border:1px solid #d5dbe6;background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800}
+.chip.on{background:#eaf0ff;border-color:var(--brand);color:var(--brand)}
+.feed-panel{background:transparent;border:0;padding:0;margin-top:12px}
+.offer-grid{gap:8px}
+.offer-card{display:flex;flex-direction:column;border:0;border-radius:14px;box-shadow:0 1px 4px #0b1a3a14}
+.offer-image-wrap{overflow:visible;background:#f5f7fb;border-radius:14px 14px 0 0;margin-bottom:13px}
+.offer-card img{aspect-ratio:1/1;object-fit:contain;padding:8px;background:transparent}
+.wish{position:absolute;right:7px;top:7px;width:31px;height:31px;border:0;border-radius:50%;background:#fff;color:#8a93a5;font-size:18px;box-shadow:0 2px 7px #0002}
+.wish.on{color:#e5335a}
+.add-btn,.stepper{position:absolute;right:8px;bottom:-13px;height:32px;border-radius:9px;box-shadow:0 3px 8px #0002}
+.add-btn{min-width:70px;border:1.5px solid var(--buy);background:#fff;color:var(--buy);font-weight:900;font-size:13px}
+.stepper{display:flex;align-items:center;background:var(--buy);color:#fff}
+.stepper button{border:0;background:transparent;color:#fff;width:29px;height:100%;font-size:18px}
+.stepper b{min-width:18px;text-align:center;font-size:13px}
+.stepper.small{position:static;height:30px;flex:0 0 auto}
+.card-info{padding:4px 10px 11px}
+.offer-price{font-size:17px;color:var(--ink)}
+.ask-price{font-size:13px;font-weight:900}
+.off-line{font-size:10px;font-weight:900;color:var(--good)}
+.offer-title{font-size:12px;font-weight:600;min-height:32px;margin:5px 0 4px}
+.shop-name{color:#6a7387;font-weight:700}
+.area{border:0;margin-top:3px;padding:0}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e3e7ee;padding:6px 0 8px}
+.bottom-nav button{position:relative;border:0;background:transparent;color:#4d566b;font-size:10px;font-weight:800}
+.bottom-nav i{display:block;font-style:normal;font-size:20px;line-height:24px}
+.bottom-nav em{position:absolute;top:-2px;left:calc(50% + 6px);min-width:17px;border-radius:20px;background:var(--buy);color:#fff;font-style:normal;padding:2px 4px}
+.bottom-nav em[hidden],.deal-section[hidden]{display:none}
+body.post-modal-open .bottom-nav{display:none}
+.modal{align-items:flex-end;padding:0}
+.modal-box{border-radius:22px 22px 0 0}
+.detail-content{padding-bottom:0}
+.action-row{position:sticky;bottom:0;background:#fff;padding:10px 0 14px}
+.action-btn{border:0;border-radius:11px;background:var(--brand);color:#fff}
+.action-btn.buy{background:var(--buy)}
+.cart-shop{margin:12px;border:1px solid #e3e7ee;border-radius:14px;padding:11px}
+.cart-shop h4{margin:0 0 9px}
+.cart-row{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.cart-row img{width:52px;height:52px;object-fit:contain;background:#f5f7fb;border-radius:9px}
+.cart-row > div:nth-child(2){flex:1;min-width:0;font-size:12px}
+.cart-row p{margin:0 0 3px}
+.cart-total{display:flex;justify-content:space-between;border-top:1px dashed #d5dbe6;padding-top:9px}
+.order-btn{display:block;text-align:center;text-decoration:none;background:var(--good);color:#fff;border-radius:11px;padding:13px;margin-top:10px;font-weight:900;font-size:13px}
+@media(min-width:700px){.modal{align-items:center;padding:12px}.modal-box{border-radius:20px}}
 
 </style>
 </head>
@@ -860,6 +909,19 @@ main {
 
 
 
+ <section class="deal-section" id="dealSection" hidden>
+  <h2>Top Deals</h2>
+  <div id="dealRail" class="deal-rail"></div>
+ </section>
+
+ <div class="chips">
+  <button class="chip on" onclick="setSort('new',this)">All</button>
+  <button class="chip" onclick="setSort('deal',this)">Best Discount</button>
+  <button class="chip" onclick="setSort('low',this)">Price: Low</button>
+  <button class="chip" onclick="setSort('high',this)">Price: High</button>
+  <button class="chip" onclick="setSort('saved',this)">♥ Saved</button>
+ </div>
+
  <section class="feed-panel">
   <div class="feed-heading">
    <span>Latest Offers</span>
@@ -872,9 +934,23 @@ main {
 
 </main>
 
-<button class="floating-post" onclick="openPost()">
-  + POST OFFER
-</button>
+<nav class="bottom-nav">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})"><i>⌂</i>Home</button>
+  <button onclick="document.getElementById('categoryGridOne').scrollIntoView({behavior:'smooth',block:'center'})"><i>▦</i>Categories</button>
+  <button onclick="openCart()"><i>🛒</i>Cart<em id="cartBadge" hidden></em></button>
+  <button onclick="openPost()"><i>＋</i>Post Offer</button>
+</nav>
+
+<!-- CART -->
+<div class="modal" id="cartModal" onclick="backdropClose(event,'cartModal')">
+ <div class="modal-box">
+  <div class="modal-head">
+   <span>My Cart</span>
+   <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+  </div>
+  <div id="cartContent"></div>
+ </div>
+</div>
 
 <!-- OFFER DETAILS -->
 <div class="modal" id="detailModal" onclick="backdropClose(event,'detailModal')">
@@ -1537,104 +1613,190 @@ async function loadOffers(
 
 function renderOffers() {
   const grid = $("offerGrid");
+  const list = currentOffers.map((offer,index) => ({offer,index}));
+  const price = o => o.offer_price === null || o.offer_price === undefined || o.offer_price === ""
+    ? null : Number(o.offer_price);
 
-  $("offerCount").textContent =
-    currentOffers.length + " offers";
+  if (sortMode === "low") list.sort((a,b) => (price(a.offer) ?? Infinity) - (price(b.offer) ?? Infinity));
+  if (sortMode === "high") list.sort((a,b) => (price(b.offer) ?? -1) - (price(a.offer) ?? -1));
+  if (sortMode === "deal") list.sort((a,b) => discountOf(b.offer) - discountOf(a.offer));
+  const shown = sortMode === "saved" ? list.filter(x => wishlist.includes(offerKey(x.offer))) : list;
 
-  if (!currentOffers.length) {
-    grid.innerHTML =
-      '<div class="empty">No offers found.</div>';
+  $("offerCount").textContent = shown.length + " items";
+  renderDeals();
+
+  grid.innerHTML = shown.length
+    ? shown.map(x => productCard(x.offer,x.index)).join("")
+    : '<div class="empty">No offers found.</div>';
+}
+
+function discountOf(offer) {
+  const p = Number(offer.offer_price), o = Number(offer.original_price);
+  return p > 0 && o > p ? Math.round((o-p)/o*100) : 0;
+}
+
+function money(value) {
+  return "₹" + Number(value).toLocaleString("en-IN");
+}
+
+function offerKey(offer) {
+  return String(offer.id ?? (offer.shop_name + "|" + offer.offer_title));
+}
+
+function productCard(offer,index) {
+  const has = offer.offer_price !== null && offer.offer_price !== undefined && offer.offer_price !== "";
+  const off = discountOf(offer);
+  const saved = wishlist.includes(offerKey(offer));
+  const qty = cart.find(item => item.key === offerKey(offer))?.qty || 0;
+
+  return `
+    <article class="offer-card" onclick="openOfferDetails(${index})">
+      <div class="offer-image-wrap">
+        <img src="${escapeHTML(offer.poster_url || "")}" alt="${escapeHTML(offer.offer_title || "Offer")}" loading="lazy">
+        <button class="wish ${saved ? "on" : ""}" aria-label="Save offer"
+          onclick="event.stopPropagation();toggleWish(${index})">${saved ? "♥" : "♡"}</button>
+        ${qty
+          ? `<div class="stepper" onclick="event.stopPropagation()">
+               <button aria-label="Less" onclick="changeQty(${index},-1)">−</button>
+               <b>${qty}</b>
+               <button aria-label="More" onclick="changeQty(${index},1)">+</button>
+             </div>`
+          : `<button class="add-btn" onclick="event.stopPropagation();changeQty(${index},1)">ADD</button>`}
+      </div>
+      <div class="card-info">
+        <div class="price-line">
+          ${has ? `<span class="offer-price">${money(offer.offer_price)}</span>` : `<span class="ask-price">Ask price</span>`}
+          ${off ? `<span class="old-price">${money(offer.original_price)}</span>` : ""}
+        </div>
+        ${off ? `<div class="off-line">${off}% OFF · Save ${money(offer.original_price - offer.offer_price)}</div>` : ""}
+        <div class="offer-title">${escapeHTML(offer.offer_title || "Latest offer")}</div>
+        <div class="shop-name">${escapeHTML(offer.shop_name || "Local seller")}</div>
+        <div class="area">📍 ${escapeHTML(offer.area || "Location not specified")}</div>
+      </div>
+    </article>`;
+}
+
+function renderDeals() {
+  const deals = currentOffers
+    .map((offer,index) => ({offer,index,off:discountOf(offer)}))
+    .filter(x => x.off > 0)
+    .sort((a,b) => b.off - a.off)
+    .slice(0,8);
+
+  $("dealSection").hidden = !deals.length;
+  $("dealRail").innerHTML = deals.map(x => `
+    <button class="deal" onclick="openOfferDetails(${x.index})">
+      <img src="${escapeHTML(x.offer.poster_url || "")}" alt="">
+      <b>${x.off}% OFF</b>
+      <span>${escapeHTML(x.offer.offer_title || "Offer")}</span>
+    </button>`).join("");
+}
+
+/* ----- SORT, WISHLIST, CART ----- */
+let sortMode = "new";
+
+function readStore(name) {
+  try { return JSON.parse(localStorage.getItem(name)) || []; }
+  catch { return []; }
+}
+
+function writeStore(name,value) {
+  try { localStorage.setItem(name,JSON.stringify(value)); } catch {}
+}
+
+let cart = readStore("ss_cart");
+let wishlist = readStore("ss_wishlist");
+
+function setSort(mode,button) {
+  sortMode = mode;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on",c === button));
+  renderOffers();
+}
+
+function toggleWish(index) {
+  const key = offerKey(currentOffers[index]);
+  wishlist = wishlist.includes(key) ? wishlist.filter(k => k !== key) : [...wishlist,key];
+  writeStore("ss_wishlist",wishlist);
+  renderOffers();
+}
+
+function changeQty(index,step) {
+  const offer = currentOffers[index];
+  if (!offer) return;
+  updateCart(offerKey(offer),step,{
+    title: offer.offer_title || "Offer",
+    shop: offer.shop_name || "Local seller",
+    price: Number(offer.offer_price) || 0,
+    phone: cleanPhone(offer.whatsapp || offer.phone),
+    image: offer.poster_url || ""
+  });
+}
+
+function updateCart(key,step,details) {
+  let item = cart.find(i => i.key === key);
+  if (!item && step > 0) {
+    item = {key,qty:0,...details};
+    cart.push(item);
+  }
+  if (!item) return;
+  item.qty += step;
+  cart = cart.filter(i => i.qty > 0);
+  writeStore("ss_cart",cart);
+  renderCart();
+  renderOffers();
+}
+
+function cartStep(position,step) {
+  const item = cart[position];
+  if (item) updateCart(item.key,step);
+}
+
+function renderCart() {
+  const count = cart.reduce((sum,i) => sum + i.qty,0);
+  $("cartBadge").textContent = count;
+  $("cartBadge").hidden = !count;
+
+  if (!cart.length) {
+    $("cartContent").innerHTML = '<div class="empty">Your cart is empty.</div>';
     return;
   }
 
-  const pageLink = window.location.href.split("#")[0];
+  const shops = {};
+  cart.forEach((item,position) => {
+    const id = item.shop + "|" + item.phone;
+    (shops[id] = shops[id] || []).push({...item,position});
+  });
 
-  grid.innerHTML = currentOffers.map((offer,index) => {
-    const price = Number(offer.offer_price);
-    const oldPrice = Number(offer.original_price);
-    const hasPrice = offer.offer_price !== null &&
-      offer.offer_price !== undefined && offer.offer_price !== "";
-
-    let priceHTML = "";
-
-    if (hasPrice) {
-      priceHTML += `
-        <span class="offer-price">
-          ₹${price.toLocaleString("en-IN")}
-        </span>
-      `;
-    }
-
-    if (oldPrice > 0) {
-      priceHTML += `
-        <span class="old-price">
-          ₹${oldPrice.toLocaleString("en-IN")}
-        </span>
-      `;
-    }
-
-    let discountHTML = "";
-    if (oldPrice > price && price > 0) {
-      const discount = Math.round(((oldPrice-price)/oldPrice)*100);
-      discountHTML = `<span class="offer-discount-tag">${discount}% OFF</span>`;
-    }
-
-    const whatsapp = cleanPhone(offer.whatsapp || offer.phone);
-    const website = validURL(offer.website_url);
-    const offerName = offer.offer_title || "Latest offer";
-    const shopName = offer.shop_name || "Local seller";
-    const priceText = hasPrice ? ` | Offer price: ₹${price.toLocaleString("en-IN")}` : "";
-    const message = `Hi ${shopName}, I'm interested in ${offerName}${priceText}. Please share more details.\n${pageLink}`;
-    const whatsappURL = whatsapp
-      ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
-      : "";
-
-    const actionCount = (whatsappURL ? 1 : 0) + (website ? 1 : 0);
-    const actionsHTML = (whatsappURL || website) ? `
-      <div class="offer-card-actions ${actionCount === 2 ? "two-actions" : ""}">
-        ${whatsappURL ? `
-          <a class="offer-card-btn cart"
-             href="${escapeHTML(whatsappURL)}"
-             target="_blank" rel="noopener"
-             onclick="event.stopPropagation()">
-            Add to Cart
-          </a>` : ""}
-        ${website ? `
-          <a class="offer-card-btn website"
-             href="${escapeHTML(website)}"
-             target="_blank" rel="noopener"
-             onclick="event.stopPropagation()">
-            Visit Website
-          </a>` : ""}
-      </div>
-    ` : "";
+  $("cartContent").innerHTML = Object.values(shops).map(items => {
+    const total = items.reduce((sum,i) => sum + i.price*i.qty,0);
+    const lines = items.map(i => `${i.qty} x ${i.title}${i.price ? " - " + money(i.price*i.qty) : ""}`).join("\n");
+    const message = `Hi ${items[0].shop}, I want to order:\n${lines}${total ? "\nTotal: " + money(total) : ""}`;
 
     return `
-      <article class="offer-card"
-        onclick="openOfferDetails(${index})">
-
-        <div class="offer-image-wrap">
-          <img
-            src="${escapeHTML(offer.poster_url || "")}"
-            alt="${escapeHTML(offer.offer_title || "Offer")}"
-            loading="lazy">
-          ${discountHTML}
-          <span class="offer-view-chip">Quick View</span>
-        </div>
-
-        <div class="card-info">
-          <div class="shop-name">${escapeHTML(shopName)}</div>
-          <div class="offer-title">${escapeHTML(offerName)}</div>
-          <div class="price-line">${priceHTML}</div>
-          ${hasPrice && price > 0 && oldPrice > price
-            ? `<div class="save-line">You save ₹${(oldPrice - price).toLocaleString("en-IN")}</div>`
-            : ""}
-          <div class="area">📍 ${escapeHTML(offer.area || "Location not specified")}</div>
-          ${actionsHTML}
-        </div>
-      </article>
-    `;
+      <div class="cart-shop">
+        <h4>${escapeHTML(items[0].shop)}</h4>
+        ${items.map(i => `
+          <div class="cart-row">
+            <img src="${escapeHTML(i.image)}" alt="">
+            <div><p>${escapeHTML(i.title)}</p><b>${i.price ? money(i.price) : "Ask price"}</b></div>
+            <div class="stepper small">
+              <button aria-label="Less" onclick="cartStep(${i.position},-1)">−</button>
+              <b>${i.qty}</b>
+              <button aria-label="More" onclick="cartStep(${i.position},1)">+</button>
+            </div>
+          </div>`).join("")}
+        ${total ? `<div class="cart-total"><span>Total</span><b>${money(total)}</b></div>` : ""}
+        ${items[0].phone
+          ? `<a class="order-btn" target="_blank" rel="noopener"
+                href="https://wa.me/${items[0].phone}?text=${encodeURIComponent(message)}">Order on WhatsApp</a>`
+          : ""}
+      </div>`;
   }).join("");
+}
+
+function openCart() {
+  renderCart();
+  $("cartModal").classList.add("show");
 }
 
 /* =========================================
@@ -1719,14 +1881,19 @@ function openOfferDetails(index) {
 
       <div class="action-row">
 
+        <button class="action-btn buy"
+          onclick="changeQty(${index},1);closeModal('detailModal');openCart()">
+          Add to Cart
+        </button>
+
         ${
           whatsapp
             ? `<a class="action-btn whatsapp"
                  href="https://wa.me/${whatsapp}?text=${encodeURIComponent(
-                   `Hi ${offer.shop_name || "there"}, I'm interested in ${offer.offer_title || "this offer"}${offer.offer_price !== null && offer.offer_price !== undefined ? " | Offer price: ₹" + Number(offer.offer_price).toLocaleString("en-IN") : ""}. Please share more details.\n${window.location.href.split("#")[0]}`
+                   `Hi ${offer.shop_name || "there"}, I'm interested in ${offer.offer_title || "this offer"}. Please share more details.`
                  )}"
                  target="_blank" rel="noopener">
-                 Add to Cart
+                 WhatsApp
                </a>`
             : ""
         }
@@ -2420,6 +2587,8 @@ function startAutoRefresh() {
 ========================================= */
 
 document.addEventListener("DOMContentLoaded",async () => {
+
+  renderCart();
 
   await initializeHomepage();
 
