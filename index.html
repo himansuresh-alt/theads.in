@@ -765,6 +765,48 @@ body.post-modal-open .bottom-nav{display:none}
 .detail-content .shop-name{font-size:14px}
 .detail-content .shop-box .area{font-size:12px}
 
+/* ===== PREMIUM FEATURES ===== */
+.shop-box{display:block;background:#fff;border:0;border-top:1px solid #eef0f4;border-radius:0;padding:8px 0 6px}
+.shop-box .shop-name{font-size:12px}
+.shop-box .area{color:#6e7888;font-weight:600}
+.shop-box .area span{white-space:nowrap;text-overflow:ellipsis}
+.detail-content .shop-box{border-bottom:1px solid #eef0f4;margin:10px 0;padding:12px 0}
+.days-badge{position:absolute;left:7px;top:9px;background:#fff0e5;color:#b84b0b;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:900}
+.recent-section{margin-top:12px}
+.recent-section[hidden]{display:none}
+.recent-section h2{font-size:17px;margin:0 0 10px}
+.deal-rail .deal{border:1px solid #eef0f4}
+.share-btn{width:100%;border:1px solid #d5dbe6;background:#fff;color:#172b4d;border-radius:11px;padding:11px;font-weight:800;font-size:12px}
+.more-title{margin:18px 0 9px;font-size:14px}
+.more-rail{padding-bottom:6px}
+.toast{position:fixed;left:50%;bottom:78px;z-index:100000;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:#172b4d;color:#fff;border-radius:30px;padding:11px 18px;font-size:12px;font-weight:800;white-space:nowrap;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.skeleton{background:#fff;border-radius:14px;padding:10px}
+.skeleton i,.skeleton b{display:block;border-radius:8px;background:linear-gradient(90deg,#eef1f6 25%,#f8f9fc 50%,#eef1f6 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.skeleton i{aspect-ratio:1}
+.skeleton b{height:11px;margin-top:9px}
+.skeleton b:last-child{width:60%}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* ===== COMPACT CARD TEXT ===== */
+.offer-card .card-info{padding:0 9px 8px}
+.offer-card .price-line{gap:5px;min-height:0;row-gap:0}
+.offer-card .offer-price{font-size:16px}
+.offer-card .offer-title{display:block;white-space:nowrap;text-overflow:ellipsis;min-height:0;margin:2px 0 4px;line-height:1.3}
+.offer-card .shop-box{margin:0;padding:5px 0 0}
+.offer-card .shop-box .shop-name{font-size:11px;line-height:1.25}
+.offer-card .shop-box .area{margin-top:1px;line-height:1.25}
+.offer-card .site-btn,.offer-card .shop-box + .site-btn{top:0;margin:auto 0 0;padding:7px 6px;border-radius:9px}
+.offer-card .shop-box:has(+ .site-btn){margin-bottom:6px}
+
+/* ===== HIGHLIGHTED STORE + LOCATION ===== */
+.offer-card .shop-box,.detail-content .shop-box{background:#fff4ea;border:0;border-left:3px solid #ff7a1a;border-radius:8px;padding:6px 8px}
+.offer-card .shop-box .shop-name{font-size:12px;color:#172b4d;font-weight:900}
+.offer-card .shop-box .area{color:#c2560a;font-size:11px;font-weight:800}
+.detail-content .shop-box{padding:11px 13px;margin:12px 0}
+.detail-content .shop-box .shop-name{font-size:16px}
+.detail-content .shop-box .area{color:#c2560a;font-size:13px;font-weight:800}
+
 </style>
 </head>
 
@@ -919,6 +961,11 @@ body.post-modal-open .bottom-nav{display:none}
   <div id="dealRail" class="deal-rail"></div>
  </section>
 
+ <section class="recent-section" id="recentSection" hidden>
+  <h2>Recently Viewed</h2>
+  <div id="recentRail" class="deal-rail"></div>
+ </section>
+
  <div class="chips">
   <button class="chip on" onclick="setSort('new',this)">All</button>
   <button class="chip" onclick="setSort('deal',this)">Best Discount</button>
@@ -938,6 +985,8 @@ body.post-modal-open .bottom-nav{display:none}
  </section>
 
 </main>
+
+<div class="toast" id="toast" role="status"></div>
 
 <nav class="bottom-nav">
   <button onclick="window.scrollTo({top:0,behavior:'smooth'})"><i>⌂</i>Home</button>
@@ -1585,12 +1634,14 @@ async function loadOffers(
 ) {
   const grid = $("offerGrid");
 
+  if (quiet && document.querySelector(".modal.show")) return;
+
   currentSearchText = searchText;
   const requestId = ++offerRequestId;
 
   if (!quiet) {
     grid.innerHTML =
-      '<div class="loading">Loading offers...</div>';
+      '<div class="skeleton"><i></i><b></b><b></b></div>'.repeat(4);
   }
 
   const {data,error} = await db.rpc(
@@ -1614,7 +1665,11 @@ async function loadOffers(
     return;
   }
 
-  currentOffers = data || [];
+  const offers = data || [];
+  await addCategories(offers);
+  if (requestId !== offerRequestId) return;
+
+  currentOffers = offers;
 
   renderOffers();
 }
@@ -1665,6 +1720,7 @@ function productCard(offer,index) {
     <article class="offer-card" onclick="openOfferDetails(${index})">
       <div class="offer-image-wrap">
         <img src="${escapeHTML(offer.poster_url || "")}" alt="${escapeHTML(offer.offer_title || "Offer")}" loading="lazy">
+        ${daysLeftBadge(offer)}
         <button class="wish ${saved ? "on" : ""}" aria-label="Save offer"
           onclick="event.stopPropagation();toggleWish(${index})">${saved ? "♥" : "♡"}</button>
         ${qty
@@ -1678,9 +1734,9 @@ function productCard(offer,index) {
       <div class="card-info">
         <div class="price-line">
           ${has ? `<span class="offer-price">${money(offer.offer_price)}</span>` : `<span class="ask-price">Ask price</span>`}
-          ${off ? `<span class="old-price">${money(offer.original_price)}</span>` : ""}
+          ${off ? `<span class="old-price">${money(offer.original_price)}</span>
+                   <span class="off-line">${off}% OFF</span>` : ""}
         </div>
-        ${off ? `<div class="off-line">${off}% OFF · Save ${money(offer.original_price - offer.offer_price)}</div>` : ""}
         <div class="offer-title">${escapeHTML(offer.offer_title || "Latest offer")}</div>
         ${shopBlock(offer)}
         ${validURL(offer.website_url)
@@ -1699,12 +1755,11 @@ function shopBlock(offer) {
 
   return `
     <div class="shop-box">
-      <span class="shop-avatar">${escapeHTML(Array.from(name.trim())[0] || "S")}</span>
       <div class="shop-meta">
         <div class="shop-name">${escapeHTML(name)}</div>
         ${area
           ? `<a class="area" href="${escapeHTML(map)}" target="_blank" rel="noopener"
-               onclick="event.stopPropagation()">📍 <span>${escapeHTML(area)}</span> ›</a>`
+               onclick="event.stopPropagation()"><span>${escapeHTML(area)}</span></a>`
           : ""}
       </div>
     </div>`;
@@ -2582,6 +2637,169 @@ $("offerForm").addEventListener("submit",async event => {
     submitButton.disabled = false;
     submitButton.textContent = "PUBLISH OFFER";
   }
+});
+
+/* =========================================
+   PREMIUM FEATURES
+========================================= */
+
+function categoryOf(offer) {
+  if (offer.category_id) return String(offer.category_id);
+  const match = categories.find(c => c.name === offer.category);
+  return match ? String(match.id) : String(offer.category || "");
+}
+
+/* If the search function does not return category, read it from the offers table */
+async function addCategories(offers) {
+  const ids = offers.filter(o => !o.category_id && o.id).map(o => o.id);
+  if (!ids.length) return;
+
+  const {data,error} = await db
+    .from("offers")
+    .select("id,category_id,category")
+    .in("id",ids);
+
+  if (error) {
+    console.error("Offer category error:",error);
+    return;
+  }
+
+  const found = new Map((data || []).map(row => [String(row.id),row]));
+  offers.forEach(offer => Object.assign(offer,found.get(String(offer.id))));
+}
+
+function daysLeftBadge(offer) {
+  if (!offer.valid_until) return "";
+  const end = new Date(String(offer.valid_until).slice(0,10) + "T23:59:59");
+  const days = Math.floor((end - new Date()) / 86400000);
+  if (!(days >= 0 && days <= 7)) return "";
+  const text = days === 0 ? "Last day" : days === 1 ? "1 day left" : days + " days left";
+  return `<span class="days-badge">⏳ ${text}</span>`;
+}
+
+let toastTimer = null;
+
+function showToast(text) {
+  $("toast").textContent = text;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"),1800);
+}
+
+const baseChangeQty = changeQty;
+changeQty = function (index,step) {
+  baseChangeQty(index,step);
+  if (step > 0) showToast("✓ Added to cart");
+};
+
+const baseToggleWish = toggleWish;
+toggleWish = function (index) {
+  baseToggleWish(index);
+  showToast(wishlist.includes(offerKey(currentOffers[index])) ? "♥ Saved" : "Removed from saved");
+};
+
+async function shareOffer(index) {
+  const offer = currentOffers[index];
+  if (!offer) return;
+  const text = `${offer.offer_title || "Offer"} at ${offer.shop_name || "Local seller"}` +
+    (offer.offer_price ? ` for ${money(offer.offer_price)}` : "") +
+    `\n${window.location.href.split("#")[0]}`;
+
+  try {
+    if (navigator.share) {
+      await navigator.share({text});
+    } else {
+      await navigator.clipboard.writeText(text);
+      showToast("Offer details copied");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") showToast("Unable to share");
+  }
+}
+
+/* Recently viewed */
+let recent = readStore("ss_recent");
+
+function renderRecent() {
+  const items = recent
+    .map(key => currentOffers.findIndex(o => offerKey(o) === key))
+    .filter(index => index >= 0);
+
+  $("recentSection").hidden = !items.length;
+  $("recentRail").innerHTML = items.map(index => miniCard(index)).join("");
+}
+
+function miniCard(index) {
+  const offer = currentOffers[index];
+  return `
+    <button class="deal" onclick="openOfferDetails(${index})">
+      <img src="${escapeHTML(offer.poster_url || "")}" alt="">
+      <b>${offer.offer_price ? money(offer.offer_price) : "Ask price"}</b>
+      <span>${escapeHTML(offer.offer_title || "Offer")}</span>
+    </button>`;
+}
+
+const baseRenderOffers = renderOffers;
+renderOffers = function () {
+  baseRenderOffers();
+  renderRecent();
+};
+
+/* Product page: share + more offers */
+const baseOpenDetails = openOfferDetails;
+openOfferDetails = function (index) {
+  const offer = currentOffers[index];
+  if (!offer) return;
+
+  baseOpenDetails(index);
+
+  const category = categoryOf(offer);
+  const more = currentOffers
+    .map((o,i) => ({o,i}))
+    .filter(x => x.i !== index && category && categoryOf(x.o) === category)
+    .slice(0,8);
+
+  const actions = $("detailContent").querySelector(".action-row");
+  actions.insertAdjacentHTML("beforebegin",
+    `<button class="share-btn" onclick="shareOffer(${index})">↗ Share this offer</button>` +
+    (more.length
+      ? `<h4 class="more-title">Similar Offers</h4>
+         <div class="deal-rail more-rail">${more.map(x => miniCard(x.i)).join("")}</div>`
+      : ""));
+
+  $("detailModal").querySelector(".modal-box").scrollTop = 0;
+
+  const key = offerKey(offer);
+  recent = [key,...recent.filter(k => k !== key)].slice(0,8);
+  writeStore("ss_recent",recent);
+  renderRecent();
+};
+
+/* Phone back button closes the popup instead of leaving the site */
+let goingBack = false;
+if (history.state?.popup) history.replaceState(null,"");
+
+function syncPopupHistory() {
+  if (goingBack) return;
+  const open = document.querySelector(".modal.show");
+  if (open && !history.state?.popup) {
+    history.pushState({popup:true},"");
+  } else if (!open && history.state?.popup) {
+    goingBack = true;
+    history.back();
+  }
+}
+
+new MutationObserver(syncPopupHistory)
+  .observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+
+window.addEventListener("popstate",() => {
+  if (goingBack) {
+    goingBack = false;
+    syncPopupHistory();
+    return;
+  }
+  document.querySelectorAll(".modal.show").forEach(m => closeModal(m.id));
 });
 
 /* =========================================
