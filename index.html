@@ -306,7 +306,7 @@ body.post-modal-open .floating-post{
   display:block;
 }
 
-  
+
 /* PREMIUM HEADER */
 .topbar{
   position:sticky;
@@ -441,7 +441,7 @@ body.post-modal-open .floating-post{
   }
 }
 
-  
+
 /* 59 MINS CINEMATIC LOADER */
 #flashSaleLoader {
   position: fixed;
@@ -531,18 +531,121 @@ body.post-modal-open .floating-post{
   to { width: 100%; }
 }
 
+
+/* Requested homepage layout: retain legacy category blocks in code but do not display them. */
+#middleCategorySection,
+#lastCategorySection { display: none !important; }
+
+/* Explore Categories: single horizontal scrolling rail. */
+#categoryGridOne {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+#categoryGridOne::-webkit-scrollbar { display: none; }
+#categoryGridOne .category-card {
+  flex: 0 0 132px;
+  width: 132px;
+  scroll-snap-align: start;
+}
+@media (min-width: 700px) {
+  #categoryGridOne .category-card { flex-basis: 160px; width: 160px; }
+}
+
+  /* HIDE HOT DEALS HEADINGS */
+#hotDealsSectionOne .promo-heading,
+#hotDealsSectionTwo .promo-heading {
+    display: none !important;
+}
+  /* COMPACT HOT DEALS SPACING */
+
+#hotDealsSectionOne {
+    margin: 12px 0 0 !important;
+}
+
+#hotDealsSectionTwo {
+    margin: 8px 0 0 !important;
+}
+
+#hotDealsSectionTwo + .category-section {
+    margin-top: 14px !important;
+}
+  /* REDUCE TOP & END BANNER GAP */
+
+#topBannerSection {
+    margin-bottom: 4px !important;
+}
+
+#bottomBannerSection {
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+}
+
+/* REDUCE GAP AFTER END BANNER */
+
+#bottomBannerSection + #hotDealsSectionOne {
+    margin-top: 4px !important;
+}
+  /* REMOVE GAP ABOVE TOP BANNER */
+
+main {
+    padding-top: 0 !important;
+}
+
+#topBannerSection {
+    margin-top: 1 !important;
+    margin-bottom: 2px !important;
+}
+
+/* KEEP END BANNER CLOSE */
+
+#bottomBannerSection {
+    margin-top: 6px !important;
+    margin-bottom: 8px !important;
+}
+  /* COMPACT EXPLORE CATEGORIES */
+
+#categoryGridOne {
+    gap: 8px !important;
+    padding: 2px 2px 8px !important;
+}
+
+#categoryGridOne .category-card {
+    flex: 0 0 105px !important;
+    width: 105px !important;
+    border-radius: 13px !important;
+}
+
+/* Category image size */
+#categoryGridOne .category-card img {
+    width: 100% !important;
+    height: 78px !important;
+    object-fit: cover;
+}
+
+/* Category name */
+#categoryGridOne .category-card-label {
+    min-height: 40px !important;
+    padding: 5px 3px !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+}
 </style>
 </head>
 
 <body>
 
-  
+
 <!-- 59 MINS FLASH SALE LOADER -->
 <div id="flashSaleLoader">
   <div class="flash-loader-inner">
 
-    <img
-      src="59-logo.png"
+    <img      src="59-logo.png"
       class="flash-loader-logo"
       alt="59 Mins Logo">
 
@@ -627,11 +730,13 @@ body.post-modal-open .floating-post{
   <div id="bannerDots" class="banner-dots"></div>
  </section>
 
- <section class="category-section">
-  <div class="category-heading">
-   <h2>Explore Categories</h2>
+ <section class="banner-section" id="bottomBannerSection">
+  <div class="bottom-banner-wrap">
+   <div id="bottomBannerTrack" class="bottom-banner-track"></div>
+   <button class="banner-arrow banner-prev" onclick="moveBottomBanner(-1)" aria-label="Previous banner">‹</button>
+   <button class="banner-arrow banner-next" onclick="moveBottomBanner(1)" aria-label="Next banner">›</button>
   </div>
-  <div id="categoryGridOne" class="category-grid"></div>
+  <div id="bottomBannerDots" class="bottom-banner-dots"></div>
  </section>
 
  <section class="promo-section" id="hotDealsSectionOne">
@@ -642,11 +747,6 @@ body.post-modal-open .floating-post{
   </div>
  </section>
 
- <section class="category-section" id="middleCategorySection">
-  <div class="category-heading"><h2>Explore More Categories</h2></div>
-  <div id="categoryGridTwo" class="category-grid"></div>
- </section>
-
  <section class="promo-section" id="hotDealsSectionTwo">
   <div class="promo-heading"><h2>🔥 Hot Deals</h2></div>
   <div class="hot-deal-grid">
@@ -655,19 +755,34 @@ body.post-modal-open .floating-post{
   </div>
  </section>
 
+ <section class="category-section">
+  <div class="category-heading">
+   <h2>Explore Categories</h2>
+  </div>
+  <div id="categoryGridOne" class="category-grid"></div>
+ </section>
+
+
+
+
+
+
+
+
+
+ <section class="category-section" id="middleCategorySection">
+  <div class="category-heading"><h2>Explore More Categories</h2></div>
+  <div id="categoryGridTwo" class="category-grid"></div>
+ </section>
+
+
+
  <section class="category-section" id="lastCategorySection">
   <div class="category-heading"><h2>Discover More Categories</h2></div>
   <div id="categoryGridThree" class="category-grid"></div>
  </section>
 
- <section class="banner-section" id="bottomBannerSection">
-  <div class="bottom-banner-wrap">
-   <div id="bottomBannerTrack" class="bottom-banner-track"></div>
-   <button class="banner-arrow banner-prev" onclick="moveBottomBanner(-1)" aria-label="Previous banner">‹</button>
-   <button class="banner-arrow banner-next" onclick="moveBottomBanner(1)" aria-label="Next banner">›</button>
-  </div>
-  <div id="bottomBannerDots" class="bottom-banner-dots"></div>
- </section>
+
 
  <section class="feed-panel">
   <div class="feed-heading">
@@ -963,25 +1078,19 @@ function categoryCard(category) {
 }
 
 function renderCategoryGrids() {
-  const first = categories.slice(0,6);
-  const second = categories.slice(6,16);
-  const third = categories.slice(16,26);
+  // Show every active category (up to all 26) in one horizontal scrolling rail.
+  const allCategories = categories;
 
-  $("categoryGridOne").innerHTML = first.length
-    ? first.map(categoryCard).join("")
+  $("categoryGridOne").innerHTML = allCategories.length
+    ? allCategories.map(categoryCard).join("")
     : '<div class="category-empty">No categories available.</div>';
 
-  $("categoryGridTwo").innerHTML =
-    second.map(categoryCard).join("");
+  // Keep the legacy containers intact but empty/hidden for compatibility.
+  $("categoryGridTwo").innerHTML = "";
+  $("categoryGridThree").innerHTML = "";
 
-  $("categoryGridThree").innerHTML =
-    third.map(categoryCard).join("");
-
-  $("middleCategorySection").style.display =
-    second.length ? "block" : "none";
-
-  $("lastCategorySection").style.display =
-    third.length ? "block" : "none";
+  $("middleCategorySection").style.display = "none";
+  $("lastCategorySection").style.display = "none";
 }
 
 /* =========================================
@@ -1106,8 +1215,7 @@ function renderBanners() {
         alt="${escapeHTML(banner.title || "Promotion")}"
         loading="lazy">
 
-      ${
-        banner.title
+      ${        banner.title
           ? `<div class="banner-caption">
                ${escapeHTML(banner.title)}
              </div>`
@@ -1676,8 +1784,7 @@ const categoryKeywords = {
     "tuition","courses"
   ],
 
-  "gifts-lifestyle": [
-    "gifts","gift items",
+  "gifts-lifestyle": [    "gifts","gift items",
     "watches","lifestyle"
   ],
 
@@ -1751,7 +1858,7 @@ function showCategorySuggestions(keyword){
 
   box.classList.add("show");
 }
-  
+
 /* =========================================
    12. SEARCH
 ========================================= */
@@ -2214,11 +2321,11 @@ document.addEventListener("DOMContentLoaded",async () => {
    END OF 59 MINS SALES STORE INDEX
 ========================================= */
 
-  
+
 
 </script>
 
-  
+
 <script>
 /* 59 MINS FLASH SALE LOADER CONTROL */
 (function () {
