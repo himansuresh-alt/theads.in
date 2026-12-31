@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partner Panel - 59 Mins Sales Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a18;--card:#10162e;--card2:#161e3c;--ink:#f3f1ea;--mute:#98a1c2;--gold:#f2ae3d;--gold2:#ffe3a3;--line:#ffd37a2b;--green:#3ee89b;--red:#ff7b7b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(700px 420px at 100% -5%,#3a2f8a66,transparent),radial-gradient(600px 420px at -10% 30%,#7a4a1033,transparent),var(--bg)}
+.box{max-width:560px;margin:auto;padding:18px 14px 56px}
+.box>a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:30px;color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700;background:#ffffff08}
+.kicker{margin:30px 0 0;font-size:10px;font-weight:800;letter-spacing:4px;color:var(--gold)}
+.brand{margin:8px 0;font:800 34px/1.15 "Playfair Display",serif;background:linear-gradient(100deg,#fff,var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 22px;color:var(--mute);font-size:13px}
+main>section{position:relative;padding:24px 18px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(170deg,var(--card2),var(--card) 55%);box-shadow:0 30px 70px #000a,inset 0 1px 0 #ffffff14;animation:rise .4s ease}
+main>section::before{content:"";position:absolute;top:-1px;left:18%;right:18%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+h2{margin:0 0 16px;font:700 23px "Playfair Display",serif}
+input,select,textarea{width:100%;margin-top:8px;padding:14px;font:inherit;font-size:16px;color:var(--ink);background:#090d20;border:1px solid var(--line);border-radius:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f2ae3d33}
+textarea{min-height:84px}
+button,.file-label{font:800 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+button:active{transform:scale(.97)}button:disabled{opacity:.55}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.go,.submit-btn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:16px;color:#2a1703;background:linear-gradient(160deg,#ffeab5,var(--gold) 55%,#cf8a1f);box-shadow:0 10px 26px #f2ae3d40}
+.go.alt{color:var(--gold2);background:transparent;border:1px solid var(--line);box-shadow:none}
+.notice{margin-bottom:16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#f2ae3d14;color:var(--gold2);font-size:13px}
+.field{margin-bottom:14px}label{font-size:12px;font-weight:700;color:var(--mute)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.image-editor{padding:12px;border:1.5px dashed #ffd37a55;border-radius:18px;text-align:center}
+.preview-area{padding:12px 0;color:var(--mute)}
+canvas,#currentPoster{max-width:100%;border-radius:12px}#currentPoster{max-height:220px}
+.file-label{display:block;padding:13px;border-radius:12px;background:var(--gold2);color:#2a1703}.file-label input{display:none}
+.editor-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.editor-tools button,.acts button{padding:9px 12px;font-size:12px;color:var(--ink);background:#ffffff0d;border:1px solid var(--line);border-radius:11px}
+.image-status{margin-top:8px;font-size:12px;color:var(--mute)}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink)}.check input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats div{padding:12px 4px;text-align:center;font-size:11px;color:var(--mute);background:#ffffff0a;border:1px solid var(--line);border-radius:16px}
+.stats b{display:block;font:800 24px "Playfair Display",serif;color:var(--gold2)}
+.post{display:flex;gap:12px;margin-top:12px;padding:12px;background:#090d20;border:1px solid var(--line);border-radius:20px}
+.post>img{width:96px;height:96px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:14px}
+.post>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.post small{display:block;color:var(--mute);font-size:12px}
+.post .price{display:block;margin:2px 0;font-size:18px;font-weight:800;color:var(--gold2)}
+.tag{display:inline-block;padding:3px 9px;border-radius:30px;font-size:9px;font-weight:800;letter-spacing:1px;background:#ffffff14}
+.tag.live{color:var(--green);background:#3ee89b1f}.tag.expired{color:var(--red);background:#ff7b7b1f}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts button[data-act=delete]{color:var(--red)}
+dialog{width:min(440px,94vw);max-height:90vh;padding:0;overflow:auto;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:24px}
+dialog::backdrop{background:#02040dd9}
+dialog img{display:block;width:100%;max-height:360px;object-fit:contain;background:#fff}
+.view-body{padding:18px;overflow-wrap:anywhere}.view-body h3{margin:8px 0;font:700 22px "Playfair Display",serif}
+.view-body p{margin:8px 0;color:var(--mute);white-space:pre-line}.view-body s{margin-left:8px;color:var(--mute);font-size:13px}
+@media(max-width:400px){.two-col{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main class="box">
+<a href="index.html">← Home</a><p class="kicker">PARTNER PANEL</p><h1 class="brand">Put your offer in front of customers</h1><p class="sub">For registered businesses on 59 Mins Sales Store.</p>
+<section id="choose"><h2>Do you have an account?</h2><button class="go" data-go="signin">Yes, sign in</button><button class="go alt" data-go="signup">No, create new account</button></section>
+<section id="signup" hidden><h2>New account</h2><input id="regName" placeholder="Business name / Your name" maxlength="100"><input id="regPhone" type="tel" placeholder="Mobile number" maxlength="15"><button class="go" id="regBtn">Register</button><button class="go alt" data-go="choose">Back</button></section>
+<section id="signin" hidden><h2>Sign in</h2><input id="inPhone" type="tel" placeholder="Registered mobile number" maxlength="15"><button class="go" id="inBtn">Sign in</button><button class="go alt" data-go="choose">Back</button></section>
+<section id="pending" hidden><h2>Waiting for approval</h2><p>Your account is registered. You can upload after admin approval.</p><button class="go" id="checkBtn">Check again</button><button class="go alt out">Sign out</button></section>
+<section id="home" hidden><h2 id="hello">My posts</h2>
+<div class="stats"><div><b id="sAll">0</b>Total</div><div><b id="sLive">0</b>Live</div><div><b id="sOff">0</b>Hidden</div><div><b id="sOld">0</b>Expired</div></div>
+<button class="go" id="uploadBtn">+ New post</button>
+<input id="find" type="search" placeholder="Search my posts">
+<select id="filter"><option value="all">All posts</option><option value="live">Live</option><option value="hidden">Hidden</option><option value="expired">Expired</option></select>
+<div id="list"></div>
+<button class="go alt out">Sign out</button></section>
+<section id="upload" hidden>
+<h2 id="formTitle">New post</h2>
+<form id="offerForm" class="form-body">
+   <div class="notice">Post your shop offer for free. Your offer will appear in the 59 Mins Sales Store.</div>
+
+   <div class="field">
+    <label>Shop / Business Name *</label>
+    <input id="shopName" required maxlength="100">
+   </div>
+
+   <div class="two-col">
+    <div class="field">
+     <label>Main Category *</label>
+     <select id="categorySelect" required>
+      <option value="">Loading categories...</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Subcategory</label>
+     <select id="subcategorySelect">
+  <option value="">Select category first</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Offer Title *</label>
+    <input id="offerTitle" required maxlength="150">
+   </div>
+
+   <div class="two-col">
+    <div class="field">
+     <label>Original Price (₹)</label>
+     <input id="originalPrice" type="number" min="0" step="0.01">
+    </div>
+    <div class="field">
+     <label>Offer Price (₹)</label>
+     <input id="offerPrice" type="number" min="0" step="0.01">
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Area *</label>
+    <input id="area" required maxlength="100">
+   </div>
+
+   <div class="two-col">
+    <div class="field">
+     <label>Phone Number *</label>
+     <input id="phone" required type="tel" maxlength="15">
+    </div>
+    <div class="field">
+     <label>WhatsApp Number</label>
+     <input id="whatsapp" type="tel" maxlength="15">
+    </div>
+   </div>
+
+   <div class="two-col">
+    <div class="field">
+     <label>Instagram URL</label>
+     <input id="instagram" type="url">
+    </div>
+    <div class="field">
+     <label>Website URL</label>
+     <input id="website" type="url">
+    </div>
+   </div>
+
+   <div class="field">
+    <label>Offer Description</label>
+    <textarea id="description" maxlength="1000"></textarea>
+   </div>
+
+   <div class="field">
+    <label>Offer Valid Until *</label>
+    <input id="validUntil" type="date" required>
+   </div>
+
+   <div class="field">
+    <label>Offer Poster *</label>
+    <div class="image-editor">
+     <div class="preview-area">
+      <img id="currentPoster" alt="Current poster" hidden>
+      <canvas id="imageCanvas" style="display:none"></canvas>
+      <span id="previewPlaceholder">Select your poster image</span>
+     </div>
+     <label class="file-label">
+      + Choose Poster Image
+      <input id="posterFile" type="file" accept="image/jpeg,image/png,image/webp">
+     </label>
+     <div class="editor-tools">
+      <button type="button" id="rotateLeft">↶ Rotate</button>
+      <button type="button" id="rotateRight">↷ Rotate</button>
+      <button type="button" id="flipH">↔ Flip H</button>
+      <button type="button" id="flipV">↕ Flip V</button>
+      <button type="button" id="resetImage">Reset</button>
+     </div>
+     <div id="imageStatus" class="image-status">Final upload maximum 500 KB.</div>
+    </div>
+   </div>
+
+   <div class="field"><label class="check"><input id="isActive" type="checkbox" checked> Show this post in the store</label></div>
+
+   <button type="submit" id="submitOffer" class="submit-btn">PUBLISH OFFER</button>
+  </form>
+<button class="go alt" data-go="home">Back</button></section></main>
+<dialog id="viewBox"><div id="viewContent"></div><div class="view-body"><button class="go" id="viewClose">Close</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db = window.supabase.createClient("https://rnqpknjsqusfcjvvwrhy.supabase.co","sb_publishable_-nZYVR2zSuPZo9IL_PZV9g_VHRo5H9a");
+const STORAGE_BUCKET="areaone-posters";
+const $=id=>document.getElementById(id);
+let me="",categories=[],myOffers=[],editing=null;
+let currentImage=null,rotation=0,flipHorizontal=false,flipVertical=false;
+const cleanPhone=v=>String(v||"").replace(/\D/g,"");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const showMessage=m=>alert(m);
+const show=id=>{document.querySelectorAll("main>section").forEach(x=>x.hidden=x.id!==id);window.scrollTo(0,0)};
+/* Hidden key for this phone, so others cannot use a public shop number */
+function deviceKey(){
+  let k="";
+  try{k=localStorage.getItem("posterDevice")||""}catch{}
+  if(!k){
+    k=[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,"0")).join("");
+    try{localStorage.setItem("posterDevice",k)}catch{}
+  }
+  return k;
+}
+const device=deviceKey();
+function remember(){try{localStorage.setItem("posterMobile",me)}catch{}}
+function signOut(){me="";myOffers=[];$("list").innerHTML="";try{localStorage.removeItem("posterMobile")}catch{}show("choose")}
+
+/* Every call checks mobile + PIN inside the database */
+async function call(name,args){
+  const {data,error}=await db.rpc(name,args);
+  if(error){console.error(error);showMessage("Error: "+error.message);return null}
+  return data;
+}
+const auth=extra=>({p_mobile:me,p_pin:device,...extra});
+function handle(status){
+  if(status==="ok")return true;
+  if(status==="pending"){show("pending");return false}
+  if(status==="other")showMessage("This number is linked to another phone or browser. Contact the admin to reset it.");
+  else if(status==="bad")showMessage("No account for this number. Please register.");
+  else showMessage("Unable to continue: "+status);
+  if(status==="bad"||status==="other")signOut();
+  return false;
+}
+
+async function enter(){
+  const data=await call("poster_login",auth());
+  if(!data)return;
+  if(data.status==="ok"||data.status==="pending")remember();
+  if(!handle(data.status))return;
+  $("hello").textContent=data.name+" - My posts";
+  show("home");
+  await loadMine();
+}
+
+function readLogin(phoneId){
+  const mobile=cleanPhone($(phoneId).value).slice(-10);
+  if(mobile.length!==10){showMessage("Enter a 10 digit mobile number.");return false}
+  me=mobile;return true;
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+document.querySelectorAll(".out").forEach(b=>b.onclick=signOut);
+$("inBtn").onclick=()=>{if(readLogin("inPhone"))enter()};
+$("regBtn").onclick=async()=>{
+  const name=$("regName").value.trim();if(!name)return showMessage("Enter business name or your name.");
+  if(!readLogin("regPhone"))return;
+  const data=await call("poster_register",auth({p_name:name}));
+  if(!data)return;
+  if(data.status==="exists"){show("signin");return showMessage("Account already exists. Please sign in.")}
+  enter();
+};
+$("checkBtn").onclick=enter;
+
+/* ----- CRM: my posts ----- */
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const stateOf=o=>o.valid_until&&String(o.valid_until).slice(0,10)<today()?"expired":o.is_active?"live":"hidden";
+
+async function loadMine(){
+  $("list").textContent="Loading...";
+  const data=await call("poster_offers",auth());
+  if(!data){$("list").textContent="Unable to load posts.";return}
+  if(!handle(data.status))return;
+  myOffers=data.offers;renderMine();
+}
+function renderMine(){
+  const count=t=>myOffers.filter(o=>stateOf(o)===t).length;
+  $("sAll").textContent=myOffers.length;$("sLive").textContent=count("live");
+  $("sOff").textContent=count("hidden");$("sOld").textContent=count("expired");
+  const q=$("find").value.trim().toLowerCase(),f=$("filter").value;
+  const list=myOffers.filter(o=>(f==="all"||stateOf(o)===f)&&(o.offer_title+" "+o.area).toLowerCase().includes(q));
+  $("list").innerHTML=list.map(o=>`
+    <div class="post">
+      <img src="${esc(o.poster_url)}" alt="">
+      <div><span class="tag ${stateOf(o)}">${stateOf(o).toUpperCase()}</span><br>
+        <b>${esc(o.offer_title)}</b>
+        <span class="price">${o.offer_price!=null?"₹"+esc(o.offer_price):"Ask price"}</span>
+        <small>Valid until ${esc(o.valid_until||"-")}</small>
+        <div class="acts">
+          <button data-act="view" data-id="${esc(o.id)}">View</button>
+          <button data-act="edit" data-id="${esc(o.id)}">Edit</button>
+          <button data-act="toggle" data-id="${esc(o.id)}">${o.is_active?"Hide":"Show"}</button>
+          <button data-act="delete" data-id="${esc(o.id)}">Delete</button>
+        </div>
+      </div>
+    </div>`).join("")||"<p>No posts found.</p>";
+}
+$("find").oninput=renderMine;$("filter").onchange=renderMine;
+
+const fields={shopName:"shop_name",offerTitle:"offer_title",originalPrice:"original_price",offerPrice:"offer_price",area:"area",phone:"phone",whatsapp:"whatsapp",instagram:"instagram",website:"website_url",description:"description"};
+const dataOf=o=>{const d={};[...Object.values(fields),"category_id","subcategory_id","valid_until","is_active","poster_url"].forEach(k=>d[k]=o[k]??null);d.search_keywords=[o.shop_name,o.offer_title,o.area].filter(Boolean);return d};
+
+$("list").onclick=async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const o=myOffers.find(x=>String(x.id)===b.dataset.id);if(!o)return;
+  if(b.dataset.act==="view")return preview(o);
+  if(b.dataset.act==="edit")return openForm(o);
+  if(b.dataset.act==="delete"&&!confirm("Delete this post permanently?"))return;
+  b.disabled=true;
+  const data=b.dataset.act==="delete"
+    ?await call("poster_delete_offer",auth({p_id:b.dataset.id}))
+    :await call("poster_save_offer",auth({p_id:b.dataset.id,p_data:dataOf({...o,is_active:!o.is_active})}));
+  b.disabled=false;
+  if(data&&handle(data.status))loadMine();
+};
+
+/* ----- Preview a post ----- */
+function preview(o){
+  $("viewContent").innerHTML=`<img src="${esc(o.poster_url)}" alt="">
+    <div class="view-body"><span class="tag ${stateOf(o)}">${stateOf(o).toUpperCase()}</span>
+      <h3>${esc(o.offer_title)}</h3>
+      <b>${o.offer_price!=null?"₹"+esc(o.offer_price):"Ask price"}</b>${o.original_price!=null?"<s>₹"+esc(o.original_price)+"</s>":""}
+      <p>${esc(o.shop_name)} · ${esc(o.area)}</p>
+      <p>${esc(o.description||"")}</p>
+      <p>Phone: ${esc(o.phone)}<br>Valid until: ${esc(o.valid_until||"-")}</p></div>`;
+  $("viewBox").showModal();
+}
+$("viewClose").onclick=()=>$("viewBox").close();
+
+/* ----- New / edit form ----- */
+async function loadCategories(){
+  const {data,error}=await db.from("ads_categories").select("id,name").eq("is_active",true).order("display_order");
+  if(error)console.error(error);
+  categories=data||[];
+  $("categorySelect").innerHTML='<option value="">Select category</option>';
+  categories.forEach(c=>$("categorySelect").add(new Option(c.name,c.id)));
+}
+async function loadSubs(categoryId,selected){
+  const sub=$("subcategorySelect");sub.innerHTML='<option value="">Select subcategory</option>';
+  if(!categoryId)return;
+  const {data}=await db.from("ads_subcategories").select("id,name").eq("category_id",categoryId).eq("is_active",true);
+  (data||[]).forEach(c=>sub.add(new Option(c.name,c.id)));
+  if(selected)sub.value=selected;
+}
+$("categorySelect").onchange=e=>loadSubs(e.target.value);
+$("website").onchange=e=>{const v=e.target.value.trim();if(v&&!/^https?:\/\//i.test(v))e.target.value="https://"+v};
+
+async function openForm(offer){
+  editing=offer||null;
+  $("offerForm").reset();currentImage=null;
+  $("imageCanvas").style.display="none";
+  $("currentPoster").hidden=!offer;
+  $("previewPlaceholder").style.display=offer?"none":"block";
+  $("imageStatus").textContent=offer?"Choose a new image only if you want to change it.":"Final upload maximum 500 KB.";
+  $("formTitle").textContent=offer?"Edit post":"New post";
+  $("submitOffer").textContent=offer?"SAVE CHANGES":"PUBLISH OFFER";
+  show("upload");
+  if(!offer){$("phone").value=me;return loadSubs("")}
+  $("currentPoster").src=offer.poster_url||"";
+  for(const [id,key] of Object.entries(fields))$(id).value=offer[key]??"";
+  $("validUntil").value=String(offer.valid_until||"").slice(0,10);
+  $("isActive").checked=!!offer.is_active;
+  $("categorySelect").value=offer.category_id??"";
+  await loadSubs(offer.category_id,offer.subcategory_id);
+}
+$("uploadBtn").onclick=()=>openForm();
+$("posterFile").addEventListener("change",()=>{$("currentPoster").hidden=true});
+
+/* =========================================
+   13. IMAGE EDITOR
+========================================= */
+
+const canvas = $("imageCanvas");
+const ctx = canvas.getContext("2d");
+
+function resetImageEditor() {
+  rotation = 0;
+  flipHorizontal = false;
+  flipVertical = false;
+  drawImagePreview();
+}
+
+function drawImagePreview() {
+  if (!currentImage) return;
+
+  const originalWidth = currentImage.width;
+  const originalHeight = currentImage.height;
+
+  const isSideways = Math.abs(rotation % 180) === 90;
+
+  const outputWidth = isSideways
+    ? originalHeight
+    : originalWidth;
+
+  const outputHeight = isSideways
+    ? originalWidth
+    : originalHeight;
+
+  const maxDimension = 1200;
+
+  const scale = Math.min(
+    1,
+    maxDimension / Math.max(outputWidth,outputHeight)
+  );
+
+  canvas.width = Math.round(outputWidth * scale);
+  canvas.height = Math.round(outputHeight * scale);
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  ctx.save();
+
+  ctx.translate(
+    canvas.width/2,
+    canvas.height/2
+  );
+
+  ctx.rotate(rotation*Math.PI/180);
+
+  ctx.scale(
+    flipHorizontal ? -1 : 1,
+    flipVertical ? -1 : 1
+  );
+
+  ctx.drawImage(
+    currentImage,
+    -originalWidth*scale/2,
+    -originalHeight*scale/2,
+    originalWidth*scale,
+    originalHeight*scale
+  );
+
+  ctx.restore();
+
+  canvas.style.display = "block";
+  $("previewPlaceholder").style.display = "none";
+
+  $("imageStatus").textContent =
+    "Image ready. Maximum upload size: 500 KB.";
+}
+
+$("posterFile").addEventListener("change",event => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    showMessage("Please select JPG, PNG or WEBP image.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const img = new Image();
+
+    img.onload = function() {
+      currentImage = img;
+      resetImageEditor();
+    };
+
+    img.onerror = function() {
+      showMessage("Unable to read this image.");
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+$("rotateLeft").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  rotation = (rotation - 90 + 360) % 360;
+  drawImagePreview();
+});
+
+$("rotateRight").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  rotation = (rotation + 90) % 360;
+  drawImagePreview();
+});
+
+$("flipH").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  flipHorizontal = !flipHorizontal;
+  drawImagePreview();
+});
+
+$("flipV").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  flipVertical = !flipVertical;
+  drawImagePreview();
+});
+
+$("resetImage").addEventListener("click",() => {
+  if (!currentImage) return;
+
+  resetImageEditor();
+});
+
+/* =========================================
+   14. COMPRESS POSTER IMAGE
+========================================= */
+
+function canvasToBlob(canvasElement,type,quality) {
+  return new Promise(resolve => {
+    canvasElement.toBlob(
+      blob => resolve(blob),
+      type,
+      quality
+    );
+  });
+}
+
+async function compressPoster() {
+  if (!currentImage) {
+    throw new Error("Please select an offer poster.");
+  }
+
+  const formats = ["image/webp","image/jpeg"];
+
+  for (const format of formats) {
+    for (let quality = 0.85; quality >= 0.30; quality -= 0.10) {
+      const blob = await canvasToBlob(
+        canvas,
+        format,
+        quality
+      );
+
+      if (blob && blob.size <= 500*1024) {
+        return blob;
+      }
+    }
+  }
+
+  throw new Error(
+    "Image is larger than 500 KB. Please choose another image."
+  );
+}
+
+/* =========================================
+   15. UPLOAD POSTER TO SUPABASE
+========================================= */
+
+async function uploadPoster(blob) {
+  const extension =
+    blob.type === "image/webp" ? "webp" : "jpg";
+
+  const fileName =
+    "offer-" +
+    Date.now() +
+    "-" +
+    Math.random().toString(36).slice(2,8) +
+    "." +
+    extension;
+
+  const {data,error} = await db.storage
+    .from(STORAGE_BUCKET)
+    .upload(fileName,blob,{
+      contentType:blob.type,
+      cacheControl:"3600",
+      upsert:false
+    });
+
+  if (error) {
+    throw error;
+  }
+
+  const {data:publicData} = db.storage
+    .from(STORAGE_BUCKET)
+    .getPublicUrl(data.path);
+
+  return publicData.publicUrl;
+}
+
+/* =========================================
+   PART 3 END
+========================================= */$("offerForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("submitOffer");
+  if(button.disabled)return;
+  const value=id=>$(id).value.trim();
+  if(!value("shopName")||!$("categorySelect").value||!value("offerTitle")||!value("area")||!value("phone")||!$("validUntil").value)
+    return showMessage("Please fill all required fields.");
+  if(!editing&&!currentImage)return showMessage("Please select an offer poster.");
+  if(!editing&&$("validUntil").value<today())return showMessage("Please select a valid future date.");
+
+  const label=button.textContent;
+  button.disabled=true;button.textContent="SAVING...";
+  try{
+    const offer={category_id:$("categorySelect").value,subcategory_id:$("subcategorySelect").value||null,
+      valid_until:$("validUntil").value,is_active:$("isActive").checked,poster_url:editing?.poster_url||null};
+    for(const [id,key] of Object.entries(fields))offer[key]=value(id)||null;
+    if(currentImage)offer.poster_url=await uploadPoster(await compressPoster());
+    const data=await call("poster_save_offer",auth({p_id:editing?String(editing.id):null,p_data:dataOf(offer)}));
+    if(!data||!handle(data.status))return;
+    showMessage(editing?"Post updated.":"Your offer has been published!");
+    editing=null;currentImage=null;
+    show("home");loadMine();
+  }catch(error){
+    console.error(error);
+    showMessage("Unable to save: "+(error.message||"Please try again."));
+  }finally{
+    button.disabled=false;button.textContent=label;
+  }
+});
+
+loadCategories().then(()=>{
+  let saved="";try{saved=localStorage.getItem("posterMobile")||""}catch{}
+  if(saved){me=saved;enter()}
+});
+</script></body></html>

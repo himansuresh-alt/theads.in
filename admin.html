@@ -391,6 +391,19 @@ main{padding:20px 0 50px}
     <button class="nav-tab" data-panel="bottomBannersPanel">End Banners</button>
   </nav>
 
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Sale Timer</h2>
+        <div class="muted" id="saleStatus">Checking...</div>
+      </div>
+      <div class="actions">
+        <button class="btn orange" type="button" onclick="setSale(59)">Start 59 Min Sale</button>
+        <button class="btn danger" type="button" onclick="setSale(0)">Stop</button>
+      </div>
+    </div>
+  </div>
+
   <!-- OFFERS PANEL -->
 
   <section id="offersPanel" class="panel active">
@@ -619,7 +632,7 @@ main{padding:20px 0 50px}
       <div class="form-grid">
         <div class="field"><label>Shop name</label><input id="editShopName" required></div>
         <div class="field"><label>Offer title</label><input id="editOfferTitle" required></div>
-        <div class="field"><label>Category</label><input id="editCategory"></div>
+        <div class="field"><label>Category</label><select id="editCategory"></select></div>
         <div class="field"><label>Area</label><input id="editArea"></div>
         <div class="field"><label>Phone</label><input id="editPhone"></div>
         <div class="field"><label>WhatsApp</label><input id="editWhatsapp"></div>
@@ -1161,7 +1174,13 @@ function editOffer(id){
 
   $("editShopName").value = offer.shop_name || "";
   $("editOfferTitle").value = offer.offer_title || "";
-  $("editCategory").value = offer.category || "";
+  $("editCategory").innerHTML =
+    '<option value="">Select category</option>' +
+    categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  const match = categories.find(c=>
+    String(c.id)===String(offer.category_id) ||
+    (!offer.category_id && c.name===offer.category));
+  $("editCategory").value = match ? String(match.id) : "";
   $("editArea").value = offer.area || "";
   $("editPhone").value = offer.phone || "";
   $("editWhatsapp").value = offer.whatsapp || "";
@@ -1211,7 +1230,6 @@ $("editOfferForm").addEventListener("submit",async event=>{
 
       shop_name:$("editShopName").value.trim(),
       offer_title:$("editOfferTitle").value.trim(),
-      category:$("editCategory").value.trim(),
       area:$("editArea").value.trim(),
       phone:$("editPhone").value.trim(),
       whatsapp:$("editWhatsapp").value.trim(),
@@ -1233,6 +1251,19 @@ $("editOfferForm").addEventListener("submit",async event=>{
       description:$("editDescription").value.trim()
 
     };
+
+    const picked = categories.find(
+      c=>String(c.id)===$("editCategory").value
+    );
+    const current = offers.find(item=>String(item.id)===String(id));
+
+    if(picked){
+      patch.category = picked.name;
+      patch.category_id = picked.id;
+      if(String(current?.category_id) !== String(picked.id)){
+        patch.subcategory_id = null;
+      }
+    }
 
     const file = $("editPosterFile").files[0];
 
@@ -2087,6 +2118,33 @@ $("refreshHotDeals").addEventListener(
 );
 
 /* =========================================
+   SALE TIMER
+========================================= */
+
+async function loadSale(){
+  const {data,error} = await db.rpc("get_sale_timer");
+  if(error){
+    $("saleStatus").textContent = "Timer unavailable: " + error.message;
+    return;
+  }
+  const live = data.ends_at &&
+    Date.parse(data.ends_at) > Date.parse(data.server_now);
+  $("saleStatus").textContent = live
+    ? "LIVE until " + new Date(data.ends_at).toLocaleTimeString("en-IN")
+    : "Sale is not running";
+}
+
+async function setSale(minutes){
+  const {error} = await db.rpc("set_sale_timer",{p_minutes:minutes});
+  if(error){
+    toast("Timer failed: " + error.message);
+    return;
+  }
+  toast(minutes ? "Sale started." : "Sale stopped.");
+  loadSale();
+}
+
+/* =========================================
    19. DASHBOARD INITIALIZATION
 ========================================= */
 
@@ -2095,7 +2153,8 @@ async function initializeDashboard(){
   await Promise.allSettled([
     loadOffers(),
     loadCategories(),
-    loadHomepageMedia()
+    loadHomepageMedia(),
+    loadSale()
   ]);
 
 }
@@ -2132,5 +2191,26 @@ startAdmin();
 
 </script>
 
+<section id="posterPanel" hidden style="max-width:700px;margin:20px auto;padding:16px">
+<h2>Offer poster accounts</h2><button id="posterRefresh">Refresh</button><div id="posterList"></div></section>
+<script>
+async function loadPosters(){
+  const {data,error}=await db.from("posters").select("name,mobile,approved,created_at").order("created_at",{ascending:false});
+  const list=document.getElementById("posterList");list.textContent=error?error.message:"";
+  (data||[]).forEach(p=>{
+    const row=document.createElement("p"),btn=document.createElement("button");
+    row.textContent=p.name+" - "+p.mobile+(p.approved?" (approved) ":" (pending) ");
+    const reset=document.createElement("button");
+    reset.textContent="Reset phone";
+    reset.style.marginLeft="6px";
+    reset.onclick=async()=>{if(!confirm("Reset phone for "+p.mobile+"? They sign in again and you approve."))return;const {error}=await db.from("posters").update({device_hash:null,approved:false}).eq("mobile",p.mobile);if(error)alert(error.message);loadPosters()};
+    btn.textContent=p.approved?"Block":"Approve";
+    btn.onclick=async()=>{const {error}=await db.from("posters").update({approved:!p.approved}).eq("mobile",p.mobile);if(error)alert(error.message);loadPosters()};
+    row.appendChild(btn);row.appendChild(reset);list.appendChild(row);
+  });
+}
+document.getElementById("posterRefresh").onclick=loadPosters;
+db.auth.onAuthStateChange((e,session)=>{document.getElementById("posterPanel").hidden=!session;if(session)setTimeout(loadPosters,0)});
+</script>
 </body>
 </html>

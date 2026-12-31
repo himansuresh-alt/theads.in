@@ -730,7 +730,7 @@ body.sale-urgent .timer-strip{animation:urgent 1s ease-in-out infinite}
    <div><b>2. Add to cart</b>Items are grouped shop by shop.</div>
    <div><b>3. Order on WhatsApp</b>Send your list straight to the shop.</div>
   </div>
-  <button onclick="openPost()">Become a partner · Post free</button>
+  <button onclick="location.href='post.html'">Partner Login · Post Offer</button>
   <button class="share-store" id="shareStore">↗ Share this store</button>
  </footer>
 
@@ -764,7 +764,7 @@ body.sale-urgent .timer-strip{animation:urgent 1s ease-in-out infinite}
   <button onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
   <button onclick="document.getElementById('categoryGridOne').scrollIntoView({behavior:'smooth',block:'center'})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Categories</button>
   <button onclick="openCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01"/></svg>Cart<em id="cartBadge" hidden></em></button>
-  <button onclick="openPost()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Post Offer</button>
+  <button onclick="document.getElementById('savedOpen').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Saved</button>
 </nav>
 
 <!-- CART -->
@@ -789,117 +789,6 @@ body.sale-urgent .timer-strip{animation:urgent 1s ease-in-out infinite}
  </div>
 </div>
 
-<!-- POST OFFER -->
-<div class="modal" id="postModal" onclick="backdropClose(event,'postModal')">
- <div class="modal-box">
-  <div class="modal-head">
-   <span>Post Your Offer</span>
-   <button class="close-btn" onclick="closeModal('postModal')">×</button>
-  </div>
-
-  <form id="offerForm" class="form-body">
-   <div class="notice">Post your shop offer for free. Your offer will appear in the 59 Mins Sales Store.</div>
-
-   <div class="field">
-    <label>Shop / Business Name *</label>
-    <input id="shopName" required maxlength="100">
-   </div>
-
-   <div class="two-col">
-    <div class="field">
-     <label>Main Category *</label>
-     <select id="categorySelect" required>
-      <option value="">Loading categories...</option>
-     </select>
-    </div>
-    <div class="field">
-     <label>Subcategory</label>
-     <select id="subcategorySelect">
-  <option value="">Select category first</option>
-     </select>
-    </div>
-   </div>
-
-   <div class="field">
-    <label>Offer Title *</label>
-    <input id="offerTitle" required maxlength="150">
-   </div>
-
-   <div class="two-col">
-    <div class="field">
-     <label>Original Price (₹)</label>
-     <input id="originalPrice" type="number" min="0" step="0.01">
-    </div>
-    <div class="field">
-     <label>Offer Price (₹)</label>
-     <input id="offerPrice" type="number" min="0" step="0.01">
-    </div>
-   </div>
-
-   <div class="field">
-    <label>Area *</label>
-    <input id="area" required maxlength="100">
-   </div>
-
-   <div class="two-col">
-    <div class="field">
-     <label>Phone Number *</label>
-     <input id="phone" required type="tel" maxlength="15">
-    </div>
-    <div class="field">
-     <label>WhatsApp Number</label>
-     <input id="whatsapp" type="tel" maxlength="15">
-    </div>
-   </div>
-
-   <div class="two-col">
-    <div class="field">
-     <label>Instagram URL</label>
-     <input id="instagram" type="url">
-    </div>
-    <div class="field">
-     <label>Website URL</label>
-     <input id="website" type="url">
-    </div>
-   </div>
-
-   <div class="field">
-    <label>Offer Description</label>
-    <textarea id="description" maxlength="1000"></textarea>
-   </div>
-
-   <div class="field">
-    <label>Offer Valid Until *</label>
-    <input id="validUntil" type="date" required>
-   </div>
-
-   <div class="field">
-    <label>Offer Poster *</label>
-    <div class="image-editor">
-     <div class="preview-area">
-      <canvas id="imageCanvas" style="display:none"></canvas>
-      <span id="previewPlaceholder">Select your poster image</span>
-     </div>
-     <label class="file-label">
-      + Choose Poster Image
-      <input id="posterFile" type="file" accept="image/jpeg,image/png,image/webp">
-     </label>
-     <div class="editor-tools">
-      <button type="button" id="rotateLeft">↶ Rotate</button>
-      <button type="button" id="rotateRight">↷ Rotate</button>
-      <button type="button" id="flipH">↔ Flip H</button>
-      <button type="button" id="flipV">↕ Flip V</button>
-      <button type="button" id="resetImage">Reset</button>
-     </div>
-     <div id="imageStatus" class="image-status">Final upload maximum 500 KB.</div>
-    </div>
-   </div>
-
-   <button type="submit" id="submitOffer" class="submit-btn">PUBLISH OFFER</button>
-  </form>
- </div>
-</div>
-
 <script>
 /* =========================================
    1. SUPABASE CONFIGURATION
@@ -907,7 +796,6 @@ body.sale-urgent .timer-strip{animation:urgent 1s ease-in-out infinite}
 
 const SUPABASE_URL = "https://rnqpknjsqusfcjvvwrhy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-nZYVR2zSuPZo9IL_PZV9g_VHRo5H9a";
-const STORAGE_BUCKET = "areaone-posters";
 const HOME_MEDIA_TABLE = "the_ads_home_media";
 const HOME_MEDIA_BUCKET = "areaone-homepage";
 const HOME_BUCKET = "areaone-homepage";
@@ -918,12 +806,7 @@ const db = window.supabase.createClient(
 );const $ = id => document.getElementById(id);
 
 let categories = [];
-let subcategories = [];
 let currentOffers = [];
-let currentImage = null;
-let rotation = 0;
-let flipHorizontal = false;
-let flipVertical = false;
 let searchTimer = null;
 let offerRequestId = 0;
 let currentSearchText = "";
@@ -946,6 +829,13 @@ function escapeHTML(value) {
   }[char]));
 }
 
+/* WhatsApp link needs the country code (91 for India) */
+function waNumber(value) {
+  let d = String(value || "").replace(/\D/g,"");
+  if (d.length === 11 && d[0] === "0") d = d.slice(1);
+  return d.length === 10 ? "91" + d : d;
+}
+
 function cleanPhone(value) {
   return String(value || "").replace(/\D/g,"");
 }
@@ -966,16 +856,8 @@ function showMessage(message) {
   alert(message);
 }
 
-function openPost() {
-  $("postModal").classList.add("show");
-  document.body.classList.add("post-modal-open");
-}
 function closeModal(id) {
   $(id).classList.remove("show");
-
-  if(id === "postModal") {
-    document.body.classList.remove("post-modal-open");
-  }
 }
 
 function backdropClose(event,id) {
@@ -989,11 +871,6 @@ function backdropClose(event,id) {
 ========================================= */
 
 async function loadCategories() {
-  const select = $("categorySelect");
-
-  select.innerHTML =
-    '<option value="">Loading categories...</option>';
-
   const {data,error} = await db
     .from("ads_categories")
 .select("id,name,slug,icon,display_order,image_url")
@@ -1002,20 +879,10 @@ async function loadCategories() {
 
   if (error) {
     console.error("Category loading error:",error);
-    select.innerHTML =
-      '<option value="">Unable to load categories</option>';
     return;
   }
 
   categories = data || [];
-
-  select.innerHTML =
-    '<option value="">Select Main Category</option>' +
-    categories.map(category => `
-      <option value="${escapeHTML(category.id)}">
-        ${escapeHTML(category.name)}
-      </option>
-    `).join("");
 
   renderCategoryGrids();
 }
@@ -1071,63 +938,6 @@ function renderCategoryGrids() {
   $("middleCategorySection").style.display = "none";
   $("lastCategorySection").style.display = "none";
 }
-
-/* =========================================
-   4. LOAD SUBCATEGORIES
-========================================= */
-
-async function loadSubcategories(categoryId) {
-  const select = $("subcategorySelect");
-
-  select.disabled = true;
-
-  select.innerHTML =
-    '<option value="">Loading subcategories...</option>';
-
-  if (!categoryId) {
-    select.innerHTML =
-      '<option value="">Select category first</option>';
-    return;
-  }
-
-  const {data,error} = await db
-    .from("ads_subcategories")
-    .select("id,name,slug,icon,display_order")
-    .eq("category_id",categoryId)
-    .eq("is_active",true)
-    .order("display_order",{ascending:true});
-
-  if (error) {
-    console.error("Subcategory loading error:",error);
-    select.innerHTML =
-      '<option value="">Unable to load subcategories</option>';
-    return;
-  }
-
-  subcategories = data || [];
-
-  select.innerHTML =
-    '<option value="">Select Subcategory</option>' +
-    subcategories.map(sub => `
-      <option value="${escapeHTML(sub.id)}">
-        ${escapeHTML(sub.icon || "")}
-        ${escapeHTML(sub.name)}
-      </option>
-    `).join("");
-
-  select.disabled = false;
-}
-
-$("website").addEventListener("change",event => {
-  const value = event.target.value.trim();
-  if (value && !/^https?:\/\//i.test(value)) {
-    event.target.value = "https://" + value;
-  }
-});
-
-$("categorySelect").addEventListener("change",event => {
-  loadSubcategories(event.target.value);
-});
 
 /* =========================================
    5. LOAD HOMEPAGE MEDIA
@@ -1649,7 +1459,7 @@ function renderCart() {
         ${total ? `<div class="cart-total"><span>Total</span><b>${money(total)}</b></div>` : ""}
         ${items[0].phone
           ? `<a class="order-btn" target="_blank" rel="noopener"
-                href="https://wa.me/${items[0].phone}?text=${encodeURIComponent(message)}">Order on WhatsApp</a>`
+                href="https://wa.me/${waNumber(items[0].phone)}?text=${encodeURIComponent(message)}">Order on WhatsApp</a>`
           : ""}
       </div>`;
   }).join("");
@@ -1744,7 +1554,7 @@ function openOfferDetails(index) {
         ${
           whatsapp
             ? `<a class="action-btn whatsapp"
-                 href="https://wa.me/${whatsapp}?text=${encodeURIComponent(
+                 href="https://wa.me/${waNumber(whatsapp)}?text=${encodeURIComponent(
                    `Hi ${offer.shop_name || "there"}, I'm interested in ${offer.offer_title || "this offer"}. Please share more details.`
                  )}"
                  target="_blank" rel="noopener">
@@ -2037,378 +1847,6 @@ document.addEventListener("click",event => {
     $("searchSuggestions").classList.remove("show");
   }
 
-});
-
-/* =========================================
-   13. IMAGE EDITOR
-========================================= */
-
-const canvas = $("imageCanvas");
-const ctx = canvas.getContext("2d");
-
-function resetImageEditor() {
-  rotation = 0;
-  flipHorizontal = false;
-  flipVertical = false;
-  drawImagePreview();
-}
-
-function drawImagePreview() {
-  if (!currentImage) return;
-
-  const originalWidth = currentImage.width;
-  const originalHeight = currentImage.height;
-
-  const isSideways = Math.abs(rotation % 180) === 90;
-
-  const outputWidth = isSideways
-    ? originalHeight
-    : originalWidth;
-
-  const outputHeight = isSideways
-    ? originalWidth
-    : originalHeight;
-
-  const maxDimension = 1200;
-
-  const scale = Math.min(
-    1,
-    maxDimension / Math.max(outputWidth,outputHeight)
-  );
-
-  canvas.width = Math.round(outputWidth * scale);
-  canvas.height = Math.round(outputHeight * scale);
-
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  ctx.save();
-
-  ctx.translate(
-    canvas.width/2,
-    canvas.height/2
-  );
-
-  ctx.rotate(rotation*Math.PI/180);
-
-  ctx.scale(
-    flipHorizontal ? -1 : 1,
-    flipVertical ? -1 : 1
-  );
-
-  ctx.drawImage(
-    currentImage,
-    -originalWidth*scale/2,
-    -originalHeight*scale/2,
-    originalWidth*scale,
-    originalHeight*scale
-  );
-
-  ctx.restore();
-
-  canvas.style.display = "block";
-  $("previewPlaceholder").style.display = "none";
-
-  $("imageStatus").textContent =
-    "Image ready. Maximum upload size: 500 KB.";
-}
-
-$("posterFile").addEventListener("change",event => {
-  const file = event.target.files[0];
-
-  if (!file) return;
-
-  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
-    showMessage("Please select JPG, PNG or WEBP image.");
-    event.target.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = function(e) {
-    const img = new Image();
-
-    img.onload = function() {
-      currentImage = img;
-      resetImageEditor();
-    };
-
-    img.onerror = function() {
-      showMessage("Unable to read this image.");
-    };
-
-    img.src = e.target.result;
-  };
-
-  reader.readAsDataURL(file);
-});
-
-$("rotateLeft").addEventListener("click",() => {
-  if (!currentImage) return;
-
-  rotation = (rotation - 90 + 360) % 360;
-  drawImagePreview();
-});
-
-$("rotateRight").addEventListener("click",() => {
-  if (!currentImage) return;
-
-  rotation = (rotation + 90) % 360;
-  drawImagePreview();
-});
-
-$("flipH").addEventListener("click",() => {
-  if (!currentImage) return;
-
-  flipHorizontal = !flipHorizontal;
-  drawImagePreview();
-});
-
-$("flipV").addEventListener("click",() => {
-  if (!currentImage) return;
-
-  flipVertical = !flipVertical;
-  drawImagePreview();
-});
-
-$("resetImage").addEventListener("click",() => {
-  if (!currentImage) return;
-
-  resetImageEditor();
-});
-
-/* =========================================
-   14. COMPRESS POSTER IMAGE
-========================================= */
-
-function canvasToBlob(canvasElement,type,quality) {
-  return new Promise(resolve => {
-    canvasElement.toBlob(
-      blob => resolve(blob),
-      type,
-      quality
-    );
-  });
-}
-
-async function compressPoster() {
-  if (!currentImage) {
-    throw new Error("Please select an offer poster.");
-  }
-
-  const formats = ["image/webp","image/jpeg"];
-
-  for (const format of formats) {
-    for (let quality = 0.85; quality >= 0.30; quality -= 0.10) {
-      const blob = await canvasToBlob(
-        canvas,
-        format,
-        quality
-      );
-
-      if (blob && blob.size <= 500*1024) {
-        return blob;
-      }
-    }
-  }
-
-  throw new Error(
-    "Image is larger than 500 KB. Please choose another image."
-  );
-}
-
-/* =========================================
-   15. UPLOAD POSTER TO SUPABASE
-========================================= */
-
-async function uploadPoster(blob) {
-  const extension =
-    blob.type === "image/webp" ? "webp" : "jpg";
-
-  const fileName =
-    "offer-" +
-    Date.now() +
-    "-" +
-    Math.random().toString(36).slice(2,8) +
-    "." +
-    extension;
-
-  const {data,error} = await db.storage
-    .from(STORAGE_BUCKET)
-    .upload(fileName,blob,{
-      contentType:blob.type,
-      cacheControl:"3600",
-      upsert:false
-    });
-
-  if (error) {
-    throw error;
-  }
-
-  const {data:publicData} = db.storage
-    .from(STORAGE_BUCKET)
-    .getPublicUrl(data.path);
-
-  return publicData.publicUrl;
-}
-
-/* =========================================
-   PART 3 END
-========================================= *//* =========================================
-   16. PUBLISH OFFER
-========================================= */
-
-$("offerForm").addEventListener("submit",async event => {
-  event.preventDefault();
-
-  const submitButton = $("submitOffer");
-
-  if (submitButton.disabled) return;
-
-  const shopName = $("shopName").value.trim();
-  const categoryId = $("categorySelect").value;
-  const subcategoryId = $("subcategorySelect").value;
-  const offerTitle = $("offerTitle").value.trim();
-  const originalPrice = $("originalPrice").value;
-  const offerPrice = $("offerPrice").value;
-  const area = $("area").value.trim();
-  const phone = $("phone").value.trim();
-  const whatsapp = $("whatsapp").value.trim();
-  const instagram = $("instagram").value.trim();
-  const website = $("website").value.trim();
-  const description = $("description").value.trim();
-  const validUntil = $("validUntil").value;
-
- if (!shopName || !categoryId ||
-    !offerTitle || !area || !phone || !validUntil) {
-    showMessage("Please fill all required fields.");
-    return;
-  }
-
-  if (!currentImage) {
-    showMessage("Please select an offer poster.");
-    return;
-  }
-
-  if (new Date(validUntil + "T23:59:59") < new Date()) {
-    showMessage("Please select a valid future date.");
-    return;
-  }
-
-  if (originalPrice && Number(originalPrice) < 0) {
-    showMessage("Original price cannot be negative.");
-    return;
-  }
-
-  if (offerPrice && Number(offerPrice) < 0) {
-    showMessage("Offer price cannot be negative.");
-    return;
-  }
-
-  submitButton.disabled = true;
-  submitButton.textContent = "UPLOADING...";
-
-  try {
-    /* Compress image */
-    $("imageStatus").textContent =
-      "Compressing poster image...";
-
-    const posterBlob = await compressPoster();
-
-    /* Upload image */
-    $("imageStatus").textContent =
-      "Uploading poster to server...";
-
-    const posterURL = await uploadPoster(posterBlob);
-
-    /* Save offer */
-    submitButton.textContent = "PUBLISHING...";
-
-    const offerData = {
-      shop_name:shopName,
-      category:categories.find(
-        c => String(c.id) === String(categoryId)
-      )?.name || "",
-      area:area,
-      phone:phone,
-      whatsapp:whatsapp || null,
-      instagram:instagram || null,
-      website_url:website || null,
-      offer_title:offerTitle,
-      poster_url:posterURL,
-      valid_until:validUntil,
-      is_active:true,
-      post_type:"offer",
-      offer_type:"offer",
-      description:description || null,
-      category_id:categoryId,
-      subcategory_id:subcategoryId || null,
-      original_price:originalPrice
-        ? Number(originalPrice)
-        : null,
-      offer_price:offerPrice
-        ? Number(offerPrice)
-        : null,
-      search_keywords:[
-  shopName,
-  offerTitle,
-  area
-].filter(Boolean)
-    };
-
-    const {data,error} = await db
-      .from("offers")
-      .insert(offerData)
-      .select()
-      .single();
-
-    if (error) {
-      console.error("Offer insert error:",error);
-      throw error;
-    }
-
-    showMessage("Your offer has been published successfully!");
-
-    $("offerForm").reset();
-
-    currentImage = null;
-    rotation = 0;
-    flipHorizontal = false;
-    flipVertical = false;
-
-    canvas.style.display = "none";
-
-    $("previewPlaceholder").style.display = "block";
-
-    $("imageStatus").textContent =
-      "Final upload maximum 500 KB.";
-
-    $("subcategorySelect").innerHTML =
-      '<option value="">Select category first</option>';
-
-    $("subcategorySelect").disabled = true;
-
-    closeModal("postModal");
-
-    await loadOffers("",false);
-
-    window.scrollTo({
-      top:0,
-      behavior:"smooth"
-    });
-
-  } catch(error) {
-    console.error(error);
-
-    showMessage(
-      "Unable to publish offer: " +
-      (error.message || "Please try again.")
-    );
-
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "PUBLISH OFFER";
-  }
 });
 
 /* =========================================
