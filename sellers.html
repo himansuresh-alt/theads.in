@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070a18">
+<title>Seller Account - 59 Mins Sales Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a18;--card:#11172f;--field:#090d20;--ink:#f3f1ea;--mute:#98a1c2;--gold:#f2ae3d;--gold2:#ffe3a3;--line:#ffd37a2b;--green:#3ee89b;--red:#ff8585}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(600px 360px at 100% 0,#3a2f8a66,transparent),radial-gradient(500px 360px at 0 40%,#7a4a1033,transparent),var(--bg)}
+.box{max-width:480px;margin:auto;padding:12px 12px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+header a,header button{padding:7px 13px;border:1px solid var(--line);border-radius:30px;background:#ffffff08;color:var(--gold2);text-decoration:none;font:700 12px inherit;cursor:pointer}
+h1{margin:0;font:800 24px/1.2 "Playfair Display",serif;background:linear-gradient(100deg,#fff,var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0 0 12px;font:700 19px "Playfair Display",serif}
+.sub{margin:2px 0 12px;color:var(--mute);font-size:12px}
+section{position:relative;padding:16px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(170deg,#171f42,var(--card) 60%);box-shadow:0 20px 50px #0009,inset 0 1px 0 #ffffff14}
+section::before{content:"";position:absolute;top:-1px;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+label{display:block;margin-top:10px;font-size:11px;font-weight:700;color:var(--mute)}
+input,select,textarea{width:100%;margin-top:4px;padding:11px 12px;font:16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f2ae3d2e}
+textarea{min-height:66px;resize:vertical}
+button{font-family:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5}
+.go{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:13px;color:#2a1703;font-weight:800;background:linear-gradient(160deg,#ffeab5,var(--gold) 55%,#cf8a1f);box-shadow:0 8px 22px #f2ae3d33}
+.go.alt{margin-top:8px;color:var(--gold2);background:transparent;border:1px solid var(--line);box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.types button{padding:16px 6px;border:1px solid var(--line);border-radius:16px;background:var(--field);color:var(--ink);font-weight:800;font-size:13px}
+.types button span{display:block;font-size:28px}
+.types button.on{border-color:var(--gold);background:#f2ae3d1f;box-shadow:0 0 0 2px #f2ae3d55}
+.bar{display:flex;gap:5px;margin-bottom:12px}
+.bar i{flex:1;height:4px;border-radius:9px;background:#ffffff1a}
+.bar i.on{background:var(--gold)}
+.file{display:flex;align-items:center;gap:10px;margin-top:4px;padding:9px;border:1.5px dashed #ffd37a55;border-radius:14px;color:var(--gold2);font-size:13px;cursor:pointer}
+.file img{width:48px;height:48px;object-fit:cover;border-radius:9px;background:#ffffff14}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.check{display:flex;gap:9px;align-items:flex-start;color:var(--ink);font-size:12px}
+.check input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:var(--gold)}
+.note{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#f2ae3d12;color:var(--gold2);font-size:12px}
+.center{text-align:center}
+.big{font-size:42px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.verified{padding:3px 9px;border-radius:30px;background:#3ee89b1f;color:var(--green);font-size:10px;font-weight:800;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stats div{padding:8px 2px;text-align:center;font-size:10px;color:var(--mute);border:1px solid var(--line);border-radius:12px;background:#ffffff08}
+.stats b{display:block;font:800 20px "Playfair Display",serif;color:var(--gold2)}
+.post{display:flex;gap:10px;margin-top:8px;padding:9px;background:var(--field);border:1px solid var(--line);border-radius:16px}
+.post>img{width:78px;height:78px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:11px}
+.post>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.post small{color:var(--mute);font-size:11px}
+.price{color:var(--gold2);font-weight:800;font-size:15px}
+.tag{float:right;padding:2px 7px;border-radius:30px;font-size:8px;font-weight:800;background:#ffffff14}
+.tag.live{color:var(--green);background:#3ee89b1f}
+.tag.expired{color:var(--red);background:#ff85851f}
+.acts{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.acts button,.tools button{padding:6px 10px;font-size:11px;color:var(--ink);background:#ffffff0d;border:1px solid var(--line);border-radius:9px}
+.tools{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+canvas,#oldPoster{display:block;max-width:100%;max-height:200px;margin:8px auto 0;border-radius:10px}
+dialog{width:min(420px,94vw);max-height:90vh;padding:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px}
+dialog::backdrop{background:#02040ddd}
+dialog img{width:100%;max-height:340px;object-fit:contain;background:#fff;border-radius:12px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;width:max-content;max-width:92%;padding:11px 16px;border-radius:14px;background:var(--gold2);color:#2a1703;font-weight:800;font-size:13px;box-shadow:0 10px 30px #000a}
+/* compact dashboard */
+body.in{padding-bottom:70px}
+body.in h1,body.in .sub.intro{display:none}
+body.in #home,body.in #profile{padding:12px}
+.top h2{margin:0;font-size:18px;overflow-wrap:anywhere}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 8px}
+.pills button{padding:5px 2px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--mute);font-size:10px;font-weight:700}
+.pills b{display:block;font-size:16px;color:var(--gold2)}
+.pills button.on{border-color:var(--gold);background:#f2ae3d24;color:var(--ink)}
+#find{margin:0;padding:9px 12px}
+.alert{display:block;width:100%;margin-bottom:8px;padding:9px 12px;text-align:left;border:1px solid var(--gold);border-radius:12px;background:#f2ae3d1f;color:var(--gold2);font-weight:800;font-size:12px}
+.off{margin-left:5px;padding:1px 6px;border-radius:9px;background:#3ee89b1f;color:var(--green);font-size:10px;font-weight:800}
+.nums{font-size:11px;color:var(--mute)}
+.acts button.main{background:var(--gold);border-color:var(--gold);color:#2a1703;font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);background:#0d1229;border-top:1px solid var(--line)}
+nav button{padding:8px 0 10px;border:0;background:none;color:var(--mute);font-size:11px;font-weight:800}
+nav button span{display:block;font-size:19px}
+nav button.on{color:var(--gold2)}
+#sheet{margin-bottom:8px}
+#sheet button{display:block;width:100%;margin-top:6px;padding:12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#ffffff0a;color:var(--ink);font-weight:700}
+#sheet button.danger{color:var(--red)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+.row span{color:var(--mute)}
+.row b{text-align:right;overflow-wrap:anywhere}
+.prev{max-width:240px;margin:auto}
+#toast{bottom:80px}
+</style>
+</head>
+<body>
+<main class="box">
+<header><a href="index.html">← Home</a><button id="lang" type="button">தமிழ்</button></header>
+<h1 data-t="title">Seller Account</h1>
+<p class="sub intro" data-t="sub">Shop owners and home businesses. Free to join.</p>
+
+<section id="choose">
+  <button class="go" data-go="signin" data-t="signin">Sign in</button>
+  <button class="go alt" id="newBtn" data-t="create">Create seller account</button>
+</section>
+
+<section id="signin" hidden>
+  <h2 data-t="signin">Sign in</h2>
+  <form id="loginForm">
+    <label><span data-t="mobile">Mobile number</span><input id="inMobile" type="tel" inputmode="numeric" maxlength="14" required></label>
+    <label><span data-t="pin">4 digit PIN</span><input id="inPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label>
+    <button class="go" data-t="signin">Sign in</button>
+  </form>
+  <button class="go alt" data-go="choose" data-t="back">Back</button>
+</section>
+
+<section id="signup" hidden>
+  <div class="bar"><i></i><i></i><i></i></div>
+
+  <form class="step" id="step1">
+    <h2 data-t="s1">Your business</h2>
+    <div class="types">
+      <button type="button" data-type="shop"><span>🏪</span><b data-t="shop">Shop owner</b></button>
+      <button type="button" data-type="home"><span>🏠</span><b data-t="home">Home business</b></button>
+    </div>
+    <label><span data-t="owner">Your name</span> *<input id="name" maxlength="100" required></label>
+    <label><span data-t="biz">Business name</span> *<input id="business_name" maxlength="100" required></label>
+    <div class="two">
+      <label><span data-t="mobile">Mobile number</span> *<input id="mobile" type="tel" inputmode="numeric" maxlength="14" required></label>
+      <label><span data-t="pin">4 digit PIN</span> *<input id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label>
+    </div>
+    <button class="go" data-t="next">Next</button>
+  </form>
+
+  <form class="step" id="step2" hidden>
+    <h2 data-t="s2">Location and category</h2>
+    <label><span data-t="cat">Category</span> *<select id="category_id" required></select></label>
+    <label><span data-t="address">Full address</span> *<textarea id="address" maxlength="300" required></textarea></label>
+    <div class="two">
+      <label><span data-t="area">Area</span> *<input id="area" maxlength="100" required></label>
+      <label><span data-t="pincode">Pincode</span> *<input id="pincode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required></label>
+    </div>
+    <label><span>WhatsApp</span><input id="whatsapp" type="tel" inputmode="numeric" maxlength="14"></label>
+    <div class="note" id="homeNote" data-t="private" hidden>Your full address is never shown to customers. Only the area is shown.</div>
+    <button class="go" data-t="next">Next</button>
+    <button type="button" class="go alt" data-step="1" data-t="back">Back</button>
+  </form>
+
+  <form class="step" id="step3" hidden>
+    <h2 data-t="s3">Proof</h2>
+    <label><span data-t="idtype">Owner ID type</span> *<select id="id_type" required><option value="">--</option><option>Voter ID</option><option>Driving Licence</option><option>PAN</option></select></label>
+    <label data-t="idphoto">ID photo (not Aadhaar) *</label>
+    <label class="file"><img id="idPrev" alt=""><span data-t="take">Take or choose photo</span><input id="idFile" type="file" accept="image/*"></label>
+    <label id="photoLabel">Shop name board photo *</label>
+    <label class="file"><img id="photoPrev" alt=""><span data-t="take">Take or choose photo</span><input id="photoFile" type="file" accept="image/*"></label>
+    <label class="check"><input id="is_food" type="checkbox"><span data-t="food">I sell food items</span></label>
+    <label id="fssaiBox" hidden><span data-t="fssai">FSSAI number (14 digits)</span> *<input id="fssai" inputmode="numeric" maxlength="14" pattern="[0-9]{14}"></label>
+    <label><span data-t="gstin">GSTIN (only if you have it)</span><input id="gstin" maxlength="15"></label>
+    <label class="check"><input id="consent" type="checkbox" required><span data-t="consent">My details are true. I agree that 59 Mins Sales Store may keep them to verify my account.</span></label>
+    <button class="go" id="regBtn" data-t="submit">Submit for approval</button>
+    <button type="button" class="go alt" data-step="2" data-t="back">Back</button>
+  </form>
+  <button class="go alt" data-go="choose" data-t="cancel">Cancel</button>
+</section>
+
+<section id="status" class="center" hidden>
+  <div class="big" id="stIcon"></div>
+  <h2 id="stTitle"></h2>
+  <p class="sub" id="stText"></p>
+  <button class="go" id="checkBtn" data-t="check">Check again</button>
+  <button class="go alt" id="fixBtn" data-t="fix">Correct and resubmit</button>
+  <button class="go alt out" data-t="out">Sign out</button>
+</section>
+
+<section id="home" hidden>
+  <div class="top"><h2 id="hello"></h2><span class="verified">✔ Verified Seller</span></div>
+  <div class="pills" id="pills">
+    <button data-f="all" class="on"><b id="sAll">0</b><span data-t="total">Total</span></button>
+    <button data-f="live"><b id="sLive">0</b><span data-t="live">Live</span></button>
+    <button data-f="hidden"><b id="sHidden">0</b><span data-t="hiddenT">Hidden</span></button>
+    <button data-f="expired"><b id="sExpired">0</b><span data-t="expired">Expired</span></button>
+  </div>
+  <button class="alert" id="soon" hidden></button>
+  <input id="find" type="search" placeholder="🔍">
+  <div id="list"></div>
+</section>
+
+<section id="profile" hidden>
+  <h2 data-t="myprofile">My profile</h2>
+  <div id="info"></div>
+  <form id="profileForm">
+    <label><span>WhatsApp</span><input id="pWhatsapp" type="tel" inputmode="numeric" maxlength="14"></label>
+    <label><span data-t="timing">Shop timing (example: 9 AM - 9 PM)</span><input id="pTiming" maxlength="60"></label>
+    <button class="go" data-t="save">Save</button>
+  </form>
+  <form id="pinForm">
+    <label><span data-t="newpin">New 4 digit PIN</span><input id="pNewPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label>
+    <label><span data-t="again">Type new PIN again</span><input id="pAgain" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label>
+    <button class="go alt" data-t="changepin">Change PIN</button>
+  </form>
+  <button class="go alt out" data-t="out">Sign out</button>
+</section>
+
+<section id="editor" hidden>
+  <h2 id="formTitle">New post</h2>
+  <form id="offerForm">
+    <label>Shop / Business name *<input id="o_shop_name" maxlength="100" required></label>
+    <label>Offer title *<input id="o_offer_title" maxlength="150" required></label>
+    <div class="two">
+      <label>Category *<select id="o_category_id" required></select></label>
+      <label>Subcategory<select id="o_subcategory_id"></select></label>
+    </div>
+    <div class="two">
+      <label>Original price ₹<input id="o_original_price" type="number" min="0" step="0.01"></label>
+      <label>Offer price ₹<input id="o_offer_price" type="number" min="0" step="0.01"></label>
+    </div>
+    <div class="two">
+      <label>Area *<input id="o_area" maxlength="100" required></label>
+      <label>Valid until *<input id="o_valid_until" type="date" required></label>
+    </div>
+    <div class="two">
+      <label>Phone *<input id="o_phone" type="tel" maxlength="15" required></label>
+      <label>WhatsApp<input id="o_whatsapp" type="tel" maxlength="15"></label>
+    </div>
+    <div class="two">
+      <label>Instagram URL<input id="o_instagram" inputmode="url"></label>
+      <label>Website URL<input id="o_website_url" inputmode="url"></label>
+    </div>
+    <label>Description<textarea id="o_description" maxlength="1000"></textarea></label>
+    <label>Poster *</label>
+    <label class="file">🖼️ <span data-t="take">Take or choose photo</span><input id="posterFile" type="file" accept="image/*"></label>
+    <img id="oldPoster" alt="" hidden>
+    <canvas id="canvas" hidden></canvas>
+    <div class="tools" id="tools" hidden>
+      <button type="button" data-img="left">↶</button>
+      <button type="button" data-img="right">↷</button>
+      <button type="button" data-img="flipH">↔ Flip</button>
+      <button type="button" data-img="flipV">↕ Flip</button>
+      <button type="button" data-img="reset">Reset</button>
+    </div>
+    <label class="check"><input id="o_is_active" type="checkbox" checked><span>Show in store</span></label>
+    <button type="button" class="go alt" id="previewBtn">👁 Preview</button>
+    <button class="go" id="saveBtn">Publish</button>
+  </form>
+  <button class="go alt" data-go="home" data-t="back">Back</button>
+</section>
+</main>
+<nav id="nav" hidden>
+  <button data-nav="home"><span>🏠</span><b data-t="posts">Posts</b></button>
+  <button data-nav="new"><span>➕</span><b data-t="newnav">New</b></button>
+  <button data-nav="profile"><span>👤</span><b data-t="profilenav">Profile</b></button>
+</nav>
+<dialog id="sheet"></dialog>
+
+<dialog id="viewBox"><div id="viewContent"></div><button class="go" id="viewClose">Close</button></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db = supabase.createClient("https://rnqpknjsqusfcjvvwrhy.supabase.co","sb_publishable_-nZYVR2zSuPZo9IL_PZV9g_VHRo5H9a");
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const mobileOf = v => String(v || "").replace(/\D/g,"").slice(-10);
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+const store = {
+  get(k, s = localStorage){ try { return s.getItem(k) || ""; } catch { return ""; } },
+  set(k, v, s){ try { (s || localStorage).setItem(k, v); } catch {} },
+  del(k, s){ try { (s || localStorage).removeItem(k); } catch {} }
+};
+let me = "", pin = "", sellerType = "", seller = {}, offers = [], editing = null, copyOf = null, stats = {}, profile = {}, filterBy = "all";
+
+/* ---------- language ---------- */
+const TA = {
+  title:"விற்பனையாளர் கணக்கு", sub:"கடை உரிமையாளர்கள், வீட்டுத் தொழில் செய்பவர்கள். இலவசம்.",
+  signin:"உள்நுழை", create:"புதிய கணக்கு உருவாக்கு", mobile:"மொபைல் எண்", pin:"4 இலக்க PIN", back:"பின்செல்",
+  s1:"உங்கள் தொழில்", shop:"கடை உரிமையாளர்", home:"வீட்டுத் தொழில்", owner:"உங்கள் பெயர்", biz:"தொழில் பெயர்",
+  next:"அடுத்து", s2:"இடம், வகை", cat:"வகை", address:"முழு முகவரி", area:"பகுதி", pincode:"பின்கோடு",
+  private:"உங்கள் முழு முகவரி வாடிக்கையாளர்களுக்குக் காட்டப்படாது. பகுதி மட்டும் தெரியும்.",
+  s3:"ஆதாரம்", idtype:"அடையாள அட்டை வகை", idphoto:"அடையாள அட்டை புகைப்படம் (ஆதார் வேண்டாம்) *",
+  take:"புகைப்படம் எடு / தேர்வு செய்", food:"உணவுப் பொருட்கள் விற்கிறேன்", fssai:"FSSAI எண் (14 இலக்கம்)",
+  gstin:"GSTIN (இருந்தால் மட்டும்)", consent:"என் விவரங்கள் உண்மை. கணக்கைச் சரிபார்க்க அவற்றை 59 Mins Sales Store வைத்துக்கொள்ளச் சம்மதிக்கிறேன்.",
+  submit:"ஒப்புதலுக்கு அனுப்பு", cancel:"ரத்து", check:"மீண்டும் பார்", fix:"திருத்தி மீண்டும் அனுப்பு", out:"வெளியேறு",
+  total:"மொத்தம்", live:"நேரலை", hiddenT:"மறைவு", expired:"காலாவதி", newpost:"+ புதிய பதிவு", myprofile:"என் விவரம்", timing:"கடை நேரம் (எ.கா: 9 AM - 9 PM)", save:"சேமி",
+  newpin:"புதிய 4 இலக்க PIN", again:"புதிய PIN மீண்டும்", changepin:"PIN மாற்று", posts:"பதிவுகள்", newnav:"புதியது", profilenav:"விவரம்"
+};
+const EN = {};
+document.querySelectorAll("[data-t]").forEach(e => EN[e.dataset.t] = e.textContent);
+let lang = store.get("sellerLang") || "en";
+function applyLang(){
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = (lang === "ta" ? TA : EN)[e.dataset.t]);
+  $("lang").textContent = lang === "ta" ? "English" : "தமிழ்";
+  setPhotoLabel();
+  if (!$("home").hidden) render();
+}
+$("lang").onclick = () => { lang = lang === "ta" ? "en" : "ta"; store.set("sellerLang", lang); applyLang(); };
+const say = (en, ta) => lang === "ta" ? ta : en;
+
+/* ---------- common ---------- */
+let toastTimer;
+function toast(m){ $("toast").textContent = m; $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").hidden = true, 4000); }
+function show(id){
+  document.querySelectorAll("main>section").forEach(s => s.hidden = s.id !== id);
+  const inside = ["home","profile","editor"].includes(id);
+  document.body.classList.toggle("in", inside);
+  $("nav").hidden = !inside;
+  document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("on", b.dataset.nav === (id === "editor" ? "new" : id)));
+  scrollTo(0,0);
+}
+async function call(name, args){
+  const {data, error} = await db.rpc(name, args);
+  if (error) { console.error(error); toast("Error: " + error.message); return null; }
+  return data;
+}
+const auth = extra => ({p_mobile: me, p_pin: pin, ...extra});
+function signOut(){
+  me = pin = ""; offers = []; seller = {}; stats = {}; profile = {}; $("list").innerHTML = $("info").innerHTML = "";
+  $("profileForm").reset(); $("pinForm").reset(); filterBy = "all";
+  store.del("sellerMobile"); store.del("sellerPin", sessionStorage); show("choose");
+}
+
+const PROBLEMS = {
+  bad: ["No account for this number.", "இந்த எண்ணில் கணக்கு இல்லை."],
+  badpin: ["Wrong PIN.", "தவறான PIN."],
+  locked: ["Too many wrong tries. Try again later or contact admin.", "பல முறை தவறு. பிறகு முயற்சிக்கவும்."],
+  nopin: ["Ask the admin to set your new PIN.", "புதிய PIN பெற நிர்வாகியைத் தொடர்பு கொள்ளவும்."],
+  exists: ["Account already exists. Please sign in.", "கணக்கு ஏற்கனவே உள்ளது. உள்நுழையவும்."]
+};
+function problem(status){ const p = PROBLEMS[status]; toast(p ? say(p[0], p[1]) : "Unable to continue: " + status); }
+
+function showStatus(status, reason){
+  const view = {
+    pending: ["⏳", say("Waiting for approval","ஒப்புதலுக்குக் காத்திருக்கிறது"), say("We are checking your details. You can post after approval.","உங்கள் விவரங்கள் சரிபார்க்கப்படுகின்றன.")],
+    rejected: ["⚠️", say("Not approved","ஒப்புதல் இல்லை"), reason || say("Please correct your details.","விவரங்களைத் திருத்தவும்.")],
+    blocked: ["⛔", say("Account blocked","கணக்கு தடுக்கப்பட்டது"), say("Please contact the admin.","நிர்வாகியைத் தொடர்பு கொள்ளவும்.")]
+  }[status];
+  $("stIcon").textContent = view[0]; $("stTitle").textContent = view[1]; $("stText").textContent = view[2];
+  $("fixBtn").hidden = status !== "rejected";
+  $("checkBtn").hidden = status === "blocked";
+  show("status");
+}
+
+/* returns true only for an approved seller */
+function allowed(status, reason){
+  if (status === "ok") return true;
+  if (["pending","rejected","blocked"].includes(status)) { showStatus(status, reason); return false; }
+  problem(status);
+  if (["bad","badpin","locked","nopin"].includes(status)) { signOut(); show("signin"); }
+  return false;
+}
+
+async function enter(){
+  const data = await call("poster_login", auth());
+  if (!data) return;
+  if (["ok","pending","rejected","blocked"].includes(data.status)) {
+    store.set("sellerMobile", me); store.set("sellerPin", pin, sessionStorage);
+  }
+  if (!allowed(data.status, data.reason)) return;
+  seller = data.seller || {};
+  $("hello").textContent = seller.business_name || data.name;
+  show("home");
+  loadMine();
+}
+
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+document.querySelectorAll(".out").forEach(b => b.onclick = signOut);
+$("checkBtn").onclick = enter;
+$("loginForm").onsubmit = e => {
+  e.preventDefault();
+  me = mobileOf($("inMobile").value); pin = $("inPin").value;
+  if (me.length !== 10) return toast(say("Enter a 10 digit mobile number.","10 இலக்க எண்ணை உள்ளிடவும்."));
+  $("inPin").value = "";
+  enter();
+};
+
+/* ---------- registration ---------- */
+const FIELDS = ["name","business_name","mobile","category_id","address","area","pincode","whatsapp"];
+function setStep(n){
+  [1,2,3].forEach(i => $("step"+i).hidden = i !== n);
+  document.querySelectorAll(".bar i").forEach((bar,i) => bar.classList.toggle("on", i < n));
+  scrollTo(0,0);
+}
+function setPhotoLabel(){
+  $("photoLabel").textContent = sellerType === "home"
+    ? say("Photo of your products *","உங்கள் பொருட்களின் புகைப்படம் *")
+    : say("Shop name board photo *","கடைப் பெயர்ப் பலகை புகைப்படம் *");
+}
+function setType(type){
+  sellerType = type;
+  document.querySelectorAll("[data-type]").forEach(b => b.classList.toggle("on", b.dataset.type === type));
+  $("homeNote").hidden = type !== "home";
+  setPhotoLabel();
+}
+/* the draft never stores the PIN, photos or ID details */
+function saveDraft(){
+  const d = {type: sellerType};
+  FIELDS.forEach(f => d[f] = $(f).value);
+  store.set("sellerDraft", JSON.stringify(d));
+}
+function loadDraft(){
+  let d = {}; try { d = JSON.parse(store.get("sellerDraft")) || {}; } catch {}
+  FIELDS.forEach(f => { if (d[f]) $(f).value = d[f]; });
+  if (d.type) setType(d.type);
+}
+document.querySelectorAll("[data-type]").forEach(b => b.onclick = () => { setType(b.dataset.type); saveDraft(); });
+document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => setStep(Number(b.dataset.step)));
+$("signup").addEventListener("input", saveDraft);
+$("newBtn").onclick = () => { loadDraft(); setStep(1); show("signup"); };
+$("fixBtn").onclick = () => { loadDraft(); $("mobile").value = me; $("pin").value = pin; setStep(1); show("signup"); };
+$("is_food").onchange = e => { $("fssaiBox").hidden = !e.target.checked; $("fssai").required = e.target.checked; };
+
+$("step1").onsubmit = e => {
+  e.preventDefault();
+  if (!sellerType) return toast(say("Choose shop owner or home business.","கடை அல்லது வீட்டுத் தொழிலைத் தேர்வு செய்யவும்."));
+  if (mobileOf($("mobile").value).length !== 10) return toast(say("Enter a 10 digit mobile number.","10 இலக்க எண்ணை உள்ளிடவும்."));
+  setStep(2);
+};
+$("step2").onsubmit = e => { e.preventDefault(); setStep(3); };
+
+/* ---------- images ---------- */
+function readImage(file){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Unable to read this image. Use JPG or PNG.")); };
+    img.src = url;
+  });
+}
+function draw(canvas, img, rot = 0, fh = false, fv = false){
+  const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+  const w = Math.round(img.width*scale), h = Math.round(img.height*scale), side = rot % 180 !== 0;
+  canvas.width = side ? h : w; canvas.height = side ? w : h;
+  const c = canvas.getContext("2d");
+  c.fillStyle = "#fff"; c.fillRect(0,0,canvas.width,canvas.height);
+  c.translate(canvas.width/2, canvas.height/2);
+  c.rotate(rot*Math.PI/180);
+  c.scale(fh ? -1 : 1, fv ? -1 : 1);
+  c.drawImage(img, -w/2, -h/2, w, h);
+}
+async function toJpeg(canvas){
+  for (let q = .85; q > .25; q -= .1) {
+    const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", q));
+    if (blob && blob.size <= 500*1024) return blob;
+  }
+  throw new Error("Image is too large. Choose another photo.");
+}
+const uid = () => [...crypto.getRandomValues(new Uint8Array(16))].map(n => n.toString(16).padStart(2,"0")).join("");
+async function upload(bucket, path, blob){
+  const {data, error} = await db.storage.from(bucket).upload(path, blob, {contentType:"image/jpeg", upsert:false});
+  if (error) throw error;
+  return data.path;
+}
+
+const proofs = {idFile:null, photoFile:null};
+[["idFile","idPrev"],["photoFile","photoPrev"]].forEach(([input, preview]) => {
+  $(input).onchange = async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const canvas = document.createElement("canvas");
+      draw(canvas, await readImage(file));
+      proofs[input] = await toJpeg(canvas);
+      $(preview).src = canvas.toDataURL("image/jpeg", .6);
+    } catch (err) { proofs[input] = null; toast(err.message); }
+  };
+});
+
+$("step3").onsubmit = async e => {
+  e.preventDefault();
+  if (!proofs.idFile || !proofs.photoFile) return toast(say("Add both photos.","இரண்டு புகைப்படங்களையும் சேர்க்கவும்."));
+  const button = $("regBtn");
+  button.disabled = true;
+  try {
+    me = mobileOf($("mobile").value); pin = $("pin").value;
+    const data = {};
+    FIELDS.filter(f => f !== "mobile").forEach(f => data[f] = $(f).value.trim());
+    Object.assign(data, {
+      seller_type: sellerType, id_type: $("id_type").value, is_food: $("is_food").checked,
+      fssai: $("is_food").checked ? $("fssai").value : "", gstin: $("gstin").value.trim(), consent: true,
+      id_proof_path: await upload("seller-proofs", "id/" + uid() + ".jpg", proofs.idFile),
+      photo_path: await upload("seller-proofs", "photo/" + uid() + ".jpg", proofs.photoFile)
+    });
+    const result = await call("seller_register", auth({p_data: data}));
+    if (!result) return;
+    if (result.status === "pending") {
+      store.del("sellerDraft");
+      document.querySelectorAll("#signup form").forEach(f => f.reset());
+      proofs.idFile = proofs.photoFile = null;
+      $("idPrev").removeAttribute("src"); $("photoPrev").removeAttribute("src");
+      $("fssaiBox").hidden = true; $("fssai").required = false;
+      enter();
+    } else {
+      if (result.status === "exists") show("signin");
+      problem(result.status);
+    }
+  } catch (err) {
+    console.error(err); toast("Unable to submit: " + err.message);
+  } finally { button.disabled = false; }
+};
+
+/* ---------- my posts ---------- */
+const addDays = (date, n) => { const d = new Date(date + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+const stateOf = o => o.valid_until && o.valid_until.slice(0,10) < today() ? "expired" : o.is_active ? "live" : "hidden";
+const discount = o => { const p = Number(o.offer_price), m = Number(o.original_price); return p > 0 && m > p ? Math.round((m-p)/m*100) : 0; };
+const priceHtml = o => `<span class="price">${o.offer_price != null && o.offer_price !== "" ? "₹" + esc(o.offer_price) : "Ask price"}</span>` +
+  (discount(o) ? ` <small><s>₹${esc(o.original_price)}</s></small><span class="off">${discount(o)}% OFF</span>` : "");
+const endsSoon = o => stateOf(o) === "live" && o.valid_until && o.valid_until.slice(0,10) <= addDays(today(), 1);
+
+async function loadMine(){
+  if (!offers.length) $("list").textContent = "Loading...";
+  const data = await call("poster_offers", auth());
+  if (!data) { $("list").textContent = "Unable to load posts."; return; }
+  if (!allowed(data.status)) return;
+  offers = data.offers;
+  render();
+  loadAccount();
+}
+/* views, clicks and profile. If this fails, posts still work. */
+async function loadAccount(){
+  const {data, error} = await db.rpc("seller_account", auth());
+  if (error || !data || data.status !== "ok") { if (error) console.error(error); return; }
+  stats = data.stats || {}; profile = data.profile || {};
+  seller.whatsapp = profile.whatsapp;
+  render(); renderProfile();
+}
+function render(){
+  const count = s => offers.filter(o => stateOf(o) === s).length;
+  $("sAll").textContent = offers.length; $("sLive").textContent = count("live");
+  $("sHidden").textContent = count("hidden"); $("sExpired").textContent = count("expired");
+  document.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === filterBy));
+  const soon = offers.filter(endsSoon);
+  $("soon").hidden = !soon.length;
+  if (soon.length) $("soon").textContent = "⏰ " + say(`${soon.length} offer ends by tomorrow. Tap to renew.`, `${soon.length} சலுகை நாளைக்குள் முடிகிறது. நீட்டிக்கத் தொடவும்.`);
+  const q = $("find").value.trim().toLowerCase();
+  const rows = offers.filter(o => (filterBy === "all" || stateOf(o) === filterBy) && `${o.offer_title} ${o.area}`.toLowerCase().includes(q));
+  $("list").innerHTML = rows.map(o => {
+    const state = stateOf(o), n = stats[o.id] || {};
+    const main = state === "expired" || endsSoon(o) ? ["renew","🔁 Renew"] : state === "hidden" ? ["toggle","Show"] : ["share","📤 Share"];
+    return `
+    <div class="post">
+      <img src="${esc(o.poster_url)}" alt="" loading="lazy">
+      <div>
+        <span class="tag ${state}">${state.toUpperCase()}</span>
+        <b>${esc(o.offer_title)}</b><br>
+        ${priceHtml(o)}
+        <div class="nums">👁 ${n.v || 0} · 📞 ${n.c || 0} · 💬 ${n.w || 0} · till ${esc(o.valid_until || "-")}</div>
+        <div class="acts" data-id="${esc(o.id)}">
+          <button class="main" data-act="${main[0]}">${main[1]}</button>
+          <button data-act="edit">Edit</button>
+          <button data-act="more" aria-label="More">⋯</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("") || `<p class="sub center">${say("No posts here.","பதிவுகள் இல்லை.")}</p>`;
+}
+$("find").oninput = render;
+$("pills").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { filterBy = b.dataset.f; render(); } };
+$("soon").onclick = () => { const o = offers.find(endsSoon); if (o) renewSheet(o); };
+
+const COLS = ["shop_name","offer_title","category_id","subcategory_id","original_price","offer_price","area","valid_until","phone","whatsapp","instagram","website_url","description"];
+function payload(o){
+  const d = {};
+  [...COLS, "is_active", "poster_url"].forEach(k => d[k] = o[k] === "" ? null : o[k] ?? null);
+  d.search_keywords = [o.shop_name, o.offer_title, o.area].filter(Boolean);
+  return d;
+}
+function cardHtml(o, image){
+  return `<div class="prev"><img src="${esc(image)}" alt=""><h2>${esc(o.offer_title || "Offer title")}</h2>
+    <p>${priceHtml(o)}</p><p>${esc(o.shop_name)} · ${esc(o.area)}</p><p class="sub">${esc(o.description || "")}</p>
+    <p class="sub">Phone: ${esc(o.phone)} · Valid until: ${esc(o.valid_until || "-")}</p></div>`;
+}
+function openView(html){ $("viewContent").innerHTML = html; $("viewBox").showModal(); }
+const offerLink = o => new URL(`category.html?id=${encodeURIComponent(o.category_id)}&offer=${encodeURIComponent(o.id)}`, location.href).href;
+async function share(o){
+  if (stateOf(o) !== "live") return toast(say("Only live offers can be shared.","நேரலை சலுகைகளை மட்டுமே பகிர முடியும்."));
+  const text = `${o.offer_title} - ${o.shop_name}, ${o.area}` +
+    (o.offer_price != null ? `\n₹${o.offer_price}` + (discount(o) ? ` (${discount(o)}% OFF)` : "") : "") +
+    `\nTill ${o.valid_until}\n${offerLink(o)}`;
+  open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+}
+async function save(o, changes){
+  const data = await call("poster_save_offer", auth({p_id: o.id, p_data: payload({...o, ...changes})}));
+  if (!data || !allowed(data.status)) return false;
+  await loadMine();
+  return true;
+}
+function openSheetBox(html){ $("sheet").innerHTML = html + '<button data-do="close">Close</button>'; if (!$("sheet").open) $("sheet").showModal(); }
+let picked = null;
+function renewSheet(o){
+  picked = o;
+  openSheetBox(`<h2>🔁 ${say("Renew","நீட்டிக்க")}: ${esc(o.offer_title)}</h2>` +
+    [3,7,15].map(n => `<button data-do="days" data-n="${n}">+ ${n} ${say("days","நாட்கள்")}</button>`).join(""));
+}
+function moreSheet(o){
+  picked = o;
+  openSheetBox(`<h2>${esc(o.offer_title)}</h2>
+    <button data-do="view">👁 View</button><button data-do="renew">🔁 Renew</button>
+    <button data-do="copy">📋 Copy post</button><button data-do="share">📤 WhatsApp Share</button>
+    <button data-do="toggle">${o.is_active ? "Hide" : "Show"}</button><button data-do="delete" class="danger">Delete</button>`);
+}
+async function run(act, o, button){
+  if (act === "edit") return openForm(o);
+  if (act === "copy") return openForm(null, o);
+  if (act === "view") return openView(cardHtml(o, o.poster_url));
+  if (act === "share") return share(o);
+  if (act === "renew") return renewSheet(o);
+  if (act === "more") return moreSheet(o);
+  if (act === "delete" && !confirm("Delete this post permanently?")) return;
+  button.disabled = true;
+  if (act === "toggle") await save(o, {is_active: !o.is_active});
+  if (act === "delete") {
+    const data = await call("poster_delete_offer", auth({p_id: o.id}));
+    if (data && allowed(data.status)) { offers = offers.filter(x => x.id !== o.id); await loadMine(); }
+  }
+  button.disabled = false;
+}
+$("list").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const o = offers.find(x => x.id === b.parentElement.dataset.id);
+  if (o) run(b.dataset.act, o, b);
+};
+$("sheet").onclick = async e => {
+  const b = e.target.closest("[data-do]");
+  if (!b) { if (e.target === $("sheet")) $("sheet").close(); return; }
+  const act = b.dataset.do, o = picked;
+  if (act === "renew") return renewSheet(o);
+  $("sheet").close();
+  if (act === "close" || !o) return;
+  if (act === "days") {
+    const from = o.valid_until && o.valid_until.slice(0,10) > today() ? o.valid_until.slice(0,10) : today();
+    const until = addDays(from, Number(b.dataset.n));
+    if (await save(o, {valid_until: until, is_active: true})) toast(say("Renewed till ","நீட்டிக்கப்பட்டது: ") + until);
+    return;
+  }
+  run(act, o, b);
+};
+
+/* ---------- profile ---------- */
+function renderProfile(){
+  const p = profile;
+  $("info").innerHTML = [["Business",p.business_name],["Owner",p.name],["Mobile",me],
+    ["Type",p.seller_type === "home" ? "Home business" : p.seller_type === "shop" ? "Shop owner" : ""],
+    ["Category",p.category],["Address",[p.address,p.area,p.pincode].filter(Boolean).join(", ")]]
+    .filter(r => r[1]).map(r => `<div class="row"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("") +
+    `<p class="sub">${say("To change name or address, contact the admin.","பெயர், முகவரி மாற்ற நிர்வாகியைத் தொடர்பு கொள்ளவும்.")}</p>`;
+  if (!$("profileForm").contains(document.activeElement)) { $("pWhatsapp").value = p.whatsapp || ""; $("pTiming").value = p.shop_timing || ""; }
+}
+$("profileForm").onsubmit = async e => {
+  e.preventDefault();
+  const data = await call("seller_update", auth({p_whatsapp: $("pWhatsapp").value, p_timing: $("pTiming").value}));
+  if (!data || !allowed(data.status)) return;
+  toast(say("Saved.","சேமிக்கப்பட்டது.")); document.activeElement.blur(); loadAccount();
+};
+$("pinForm").onsubmit = async e => {
+  e.preventDefault();
+  const next = $("pNewPin").value;
+  if (next !== $("pAgain").value) return toast(say("The two PINs do not match.","PIN பொருந்தவில்லை."));
+  const data = await call("seller_change_pin", auth({p_new: next}));
+  if (!data || !allowed(data.status)) return;
+  pin = next; store.set("sellerPin", pin, sessionStorage); $("pinForm").reset();
+  toast(say("PIN changed.","PIN மாற்றப்பட்டது."));
+};
+document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => {
+  if (b.dataset.nav === "new") return openForm();
+  show(b.dataset.nav);
+});
+$("viewClose").onclick = () => $("viewBox").close();
+
+/* ---------- post editor ---------- */
+let poster = null, rot = 0, flipH = false, flipV = false;
+async function loadCategories(){
+  const {data, error} = await db.from("ads_categories").select("id,name").eq("is_active", true).order("display_order");
+  if (error) console.error(error);
+  const options = '<option value="">Select</option>' + (data || []).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  $("category_id").innerHTML = options;
+  $("o_category_id").innerHTML = options;
+}
+async function loadSubs(categoryId, selected){
+  $("o_subcategory_id").innerHTML = '<option value="">Select</option>';
+  if (!categoryId) return;
+  const {data} = await db.from("ads_subcategories").select("id,name").eq("category_id", categoryId).eq("is_active", true).order("display_order");
+  (data || []).forEach(c => $("o_subcategory_id").add(new Option(c.name, c.id)));
+  $("o_subcategory_id").value = selected || "";
+}
+$("o_category_id").onchange = e => loadSubs(e.target.value);
+function redraw(){ draw($("canvas"), poster, rot, flipH, flipV); }
+function resetImage(){ rot = 0; flipH = flipV = false; redraw(); }
+$("posterFile").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    poster = await readImage(file);
+    resetImage();
+    $("canvas").hidden = $("tools").hidden = false;
+    $("oldPoster").hidden = true;
+  } catch (err) { toast(err.message); }
+};
+$("tools").onclick = e => {
+  const act = e.target.dataset.img;
+  if (!act || !poster) return;
+  if (act === "reset") return resetImage();
+  if (act === "left") rot = (rot + 270) % 360;
+  if (act === "right") rot = (rot + 90) % 360;
+  if (act === "flipH") flipH = !flipH;
+  if (act === "flipV") flipV = !flipV;
+  redraw();
+};
+async function openForm(o, source){
+  editing = o || null; copyOf = source || null; poster = null;
+  const old = editing || copyOf;
+  $("offerForm").reset();
+  $("canvas").hidden = $("tools").hidden = true;
+  $("oldPoster").hidden = !old;
+  $("formTitle").textContent = o ? "Edit post" : copyOf ? "Copy post" : "New post";
+  $("saveBtn").textContent = o ? "Save changes" : "Publish";
+  const values = editing || (copyOf ? {...copyOf, valid_until: addDays(today(), 7)}
+    : {shop_name: seller.business_name, area: seller.area, category_id: seller.category_id, phone: me, whatsapp: seller.whatsapp});
+  COLS.forEach(k => { if (k !== "subcategory_id") $("o_"+k).value = values[k] ?? ""; });
+  if (old) { $("oldPoster").src = old.poster_url; $("o_is_active").checked = copyOf ? true : !!old.is_active; }
+  show("editor");
+  await loadSubs(values.category_id, values.subcategory_id);
+}
+$("previewBtn").onclick = () => {
+  const o = {};
+  COLS.forEach(k => o[k] = $("o_"+k).value.trim());
+  const image = poster ? $("canvas").toDataURL("image/jpeg", .7) : (editing || copyOf)?.poster_url;
+  if (!image) return toast("Please choose a poster.");
+  openView(cardHtml(o, image));
+};
+
+$("offerForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!editing && !copyOf && !poster) return toast("Please choose a poster.");
+  if (!editing && $("o_valid_until").value < today()) return toast("Choose today or a later date.");
+  const button = $("saveBtn");
+  button.disabled = true;
+  try {
+    const o = {is_active: $("o_is_active").checked, poster_url: editing?.poster_url};
+    COLS.forEach(k => o[k] = $("o_"+k).value.trim());
+    ["instagram","website_url"].forEach(k => { if (o[k] && !/^https?:\/\//i.test(o[k])) o[k] = "https://" + o[k]; });
+    let blob = poster ? await toJpeg($("canvas")) : null;
+    if (!blob && copyOf) {
+      const response = await fetch(copyOf.poster_url);
+      if (!response.ok) throw new Error("Old poster not found. Choose a photo.");
+      blob = await response.blob();
+    }
+    if (blob) {
+      const path = await upload("areaone-posters", "offer-" + uid() + ".jpg", blob);
+      o.poster_url = db.storage.from("areaone-posters").getPublicUrl(path).data.publicUrl;
+    }
+    const data = await call("poster_save_offer", auth({p_id: editing ? editing.id : null, p_data: payload(o)}));
+    if (!data || !allowed(data.status)) return;
+    toast(editing ? "Post updated." : "Offer published!");
+    show("home"); loadMine();
+  } catch (err) {
+    console.error(err); toast("Unable to save: " + err.message);
+  } finally { button.disabled = false; }
+};
+
+/* ---------- start ---------- */
+applyLang();
+loadCategories().then(() => {
+  me = store.get("sellerMobile"); pin = store.get("sellerPin", sessionStorage);
+  if (me && pin) enter();
+  else if (me) $("inMobile").value = me;
+});
+</script>
+</body>
+</html>

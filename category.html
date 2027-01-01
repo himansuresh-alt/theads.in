@@ -405,6 +405,13 @@ async function loadPage() {
   }
 
   await Promise.all([loadOffers(),loadSubcategories()]);
+
+  /* a shared link opens that offer directly */
+  const shared = new URLSearchParams(location.search).get("offer");
+  if (shared) {
+    const i = offers.findIndex(o => String(o.id) === shared);
+    if (i >= 0) openOffer(i); else toast("This offer has ended");
+  }
 }
 
 async function loadOffers() {
@@ -494,7 +501,7 @@ function filtered() {
     (!savedOnly || wishlist.includes(offerKey(o)))
   );
 
-  if (sortMode === "low") list.sort((a,b) => (hasPrice(a) ? a.offer_price : Infinity) - (hasPrice(b) ? b.offer_price : Infinity));
+  if (sortMode === "low") list.sort((a,b) => (hasPrice(a) ? a.offer_price : 1e15) - (hasPrice(b) ? b.offer_price : 1e15));
   if (sortMode === "high") list.sort((a,b) => (hasPrice(b) ? b.offer_price : -1) - (hasPrice(a) ? a.offer_price : -1));
   if (sortMode === "deal") list.sort((a,b) => discountOf(b) - discountOf(a));
   return list;
@@ -761,6 +768,7 @@ function openOffer(i) {
 
   openSheet("detailModal");
   $("detailModal").querySelector(".box").scrollTop = 0;
+  trackView(o, $("detail"));
 
   const key = offerKey(o);
   recent = [key,...recent.filter(k => k !== key)].slice(0,8);
@@ -824,6 +832,30 @@ window.addEventListener("popstate",() => {
   if (open.length) open[open.length-1].classList.remove("show");
   syncHistory();
 });
+
+/* ===== seller stats: view / call / WhatsApp count ===== */
+let trackedId = null;
+async function trackOffer(id, kind){
+  try { const {data} = await db.rpc("track_offer", {p_id: id, p_kind: kind}); return data || {}; }
+  catch { return {}; }
+}
+async function trackView(offer, box){
+  trackedId = offer.id;
+  const info = await trackOffer(offer.id, "view");
+  if (info.timing && trackedId === offer.id) {
+    const line = document.createElement("p");
+    line.textContent = "🕒 Shop timing: " + info.timing;
+    line.style.cssText = "font-size:13px;font-weight:700";
+    box.querySelector(".actions, .action-row")?.before(line);
+  }
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest?.("a[href]");
+  if (!link || !trackedId || !link.closest("#detail, #detailContent")) return;
+  const href = link.getAttribute("href");
+  if (href.startsWith("tel:")) trackOffer(trackedId, "call");
+  else if (href.includes("wa.me/")) trackOffer(trackedId, "chat");
+}, true);
 
 /* =========================================
    START

@@ -730,7 +730,7 @@ body.sale-urgent .timer-strip{animation:urgent 1s ease-in-out infinite}
    <div><b>2. Add to cart</b>Items are grouped shop by shop.</div>
    <div><b>3. Order on WhatsApp</b>Send your list straight to the shop.</div>
   </div>
-  <button onclick="location.href='post.html'">Partner Login · Post Offer</button>
+  <button onclick="location.href='sellers.html'">Seller Login · Join Free</button>
   <button class="share-store" id="shareStore">↗ Share this store</button>
  </footer>
 
@@ -1594,7 +1594,32 @@ function openOfferDetails(index) {
   `;
 
   $("detailModal").classList.add("show");
+  trackView(offer, $("detailContent"));
 }
+
+/* ===== seller stats: view / call / WhatsApp count ===== */
+let trackedId = null;
+async function trackOffer(id, kind){
+  try { const {data} = await db.rpc("track_offer", {p_id: id, p_kind: kind}); return data || {}; }
+  catch { return {}; }
+}
+async function trackView(offer, box){
+  trackedId = offer.id;
+  const info = await trackOffer(offer.id, "view");
+  if (info.timing && trackedId === offer.id) {
+    const line = document.createElement("p");
+    line.textContent = "🕒 Shop timing: " + info.timing;
+    line.style.cssText = "font-size:13px;font-weight:700";
+    box.querySelector(".actions, .action-row")?.before(line);
+  }
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest?.("a[href]");
+  if (!link || !trackedId || !link.closest("#detail, #detailContent")) return;
+  const href = link.getAttribute("href");
+  if (href.startsWith("tel:")) trackOffer(trackedId, "call");
+  else if (href.includes("wa.me/")) trackOffer(trackedId, "chat");
+}, true);
 
 /* SMART CATEGORY SEARCH */
 

@@ -3,331 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#172b4d">
+<meta name="theme-color" content="#070a18">
 <title>59 Mins Sales Store | Admin Dashboard</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
-  --navy:#172b4d;
-  --navy2:#263f68;
-  --orange:#ff7a1a;
-  --bg:#f4f6f9;
-  --white:#fff;
-  --ink:#1b2940;
-  --muted:#778294;
-  --line:#e5e9ef;
-  --green:#159b62;
-  --red:#d94c4c;
-}
+:root{--bg:#070a18;--card:#11172f;--field:#090d20;--ink:#f3f1ea;--muted:#98a1c2;--gold:#f2ae3d;--gold2:#ffe3a3;--line:#ffd37a2b;--orange:#f2ae3d;--green:#3ee89b;--red:#ff8585}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Arial,Helvetica,sans-serif;
-}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(700px 420px at 100% 0,#3a2f8a55,transparent),var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.hidden{display:none!important}
-.wrap{width:min(1200px,95%);margin:auto}
-.topbar{
-  background:var(--navy);
-  color:white;
-  padding:17px 0;
-}
-.top-inner{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.brand{font-size:23px;font-weight:950;letter-spacing:-1px}
-.brand span{color:var(--orange)}
-.tagline{
-  font-size:10px;
-  color:#cbd7e8;
-  letter-spacing:1px;
-  margin-top:4px;
-}
-.top-right{font-size:11px;color:#dbe5f3}
-main{padding:20px 0 50px}
-.login-card{
-  width:min(420px,100%);
-  margin:45px auto;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:22px;
-  box-shadow:0 8px 30px #172b4d0b;
-}
-.login-card h2{margin:0 0 7px;font-size:21px}
-.muted{font-size:12px;color:var(--muted);line-height:1.5}
-.field{margin:12px 0}
-.field label{
-  display:block;
-  font-size:11px;
-  font-weight:850;
-  margin-bottom:6px;
-}
-.field input,.field select,.field textarea{
-  width:100%;
-  padding:11px;
-  border:1px solid var(--line);
-  background:#fbfcfe;
-  border-radius:9px;
-  outline:none;
-  font-size:13px;
-}
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--orange);
-}
-.field textarea{min-height:75px;resize:vertical}
-.btn{
-  border:0;
-  border-radius:9px;
-  background:var(--navy);
-  color:#fff;
-  padding:10px 14px;
-  font-size:11px;
-  font-weight:900;
-}
-.btn.orange{background:var(--orange)}
-.btn.light{background:#edf1f7;color:var(--navy)}
-.btn.green{background:var(--green)}
-.btn.danger{background:#ffeded;color:#b52f2f}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.hidden,[hidden]{display:none!important}
+.wrap{width:min(1100px,100% - 20px);margin:auto}
+.topbar{padding:11px 0;border-bottom:1px solid var(--line)}
+.top-inner,.dashboard-head,.card-head,.dialog-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{font:800 19px Georgia,serif;color:var(--gold2)}
+.brand span{color:var(--gold)}
+.tagline{font-size:9px;letter-spacing:3px;color:var(--muted)}
+.top-right,.muted{font-size:11px;color:var(--muted)}
+main{padding:10px 0 40px}
+h1{font-size:18px;margin:0}
+p{margin:3px 0}
+.login-card,.card,.dialog{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}
+.login-card{width:min(380px,100%);margin:30px auto}
+.card{margin:9px 0}
+.card-head{margin-bottom:8px}
+.card-head h2,.dialog-head h2{font-size:15px;margin:0;color:var(--gold2)}
+.field{margin:8px 0;min-width:0}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font-size:16px;outline:none}
+.field textarea{min-height:66px}
+.btn{border:1px solid transparent;border-radius:9px;background:linear-gradient(160deg,#ffeab5,var(--gold) 55%,#cf8a1f);color:#2a1703;padding:8px 12px;font-size:11px;font-weight:800}
+.btn.light{background:#ffffff0d;color:var(--gold2);border-color:var(--line)}
+.btn.danger{background:#ff85851a;color:var(--red)}
+.btn:disabled{opacity:.5}
 .full{width:100%}
-.dashboard-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:17px;
-}
-.dashboard-head h1{font-size:23px;margin:0}
-.dashboard-head p{margin:5px 0 0}
-.nav-tabs{
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding:4px 0 13px;
-  margin-bottom:8px;
-}
-.nav-tab{
-  flex:none;
-  padding:11px 15px;
-  border:1px solid var(--line);
-  border-radius:25px;
-  background:#fff;
-  color:var(--navy);
-  font-size:11px;
-  font-weight:900;
-}
-.nav-tab.active{
-  background:var(--navy);
-  color:#fff;
-  border-color:var(--navy);
-}
+.nav-tabs{display:flex;gap:5px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:10}
+.nav-tab{flex:none;padding:8px 13px;border:1px solid var(--line);border-radius:30px;background:var(--card);color:var(--ink);font-size:11px;font-weight:800}
+.nav-tab.active{background:var(--gold);color:#2a1703}
 .panel{display:none}
 .panel.active{display:block}
-.card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:15px;
-  margin:12px 0;
-}
-.card-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:13px;
-}
-.card-head h2{font-size:17px;margin:0}
-.toolbar{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:12px 0;
-}
-.toolbar input,.toolbar select{
-  flex:1;
-  min-width:150px;
-  padding:11px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:#fff;
-  font-size:12px;
-}
-.offer-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-}
-.offer-card{
-  border:1px solid var(--line);
-  border-radius:12px;
-  overflow:hidden;
-  min-width:0;
-  background:#fff;
-}
-.offer-card img{
-  width:100%;
-  height:190px;
-  object-fit:contain;
-  background:#f1f3f6;
-  display:block;
-}
-.offer-info{padding:10px}
-.offer-info strong{
-  font-size:12px;
-  display:block;
-  overflow-wrap:anywhere;
-}
-.offer-info small{
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.6;
-  margin:5px 0 9px;
-}
-.actions{display:flex;gap:5px;flex-wrap:wrap}
-.actions .btn{flex:1;padding:9px 5px}
-.media-grid,.category-admin-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-}
-.media-card,.category-admin-card{
-  border:1px solid var(--line);
-  border-radius:13px;
-  overflow:hidden;
-  background:#fff;
-  min-width:0;
-}
-.media-card img,.category-admin-card img{
-  width:100%;
-  height:145px;
-  object-fit:cover;
-  display:block;
-  background:#edf0f4;
-}
-.media-info{padding:10px}
-.media-info strong{font-size:12px;display:block}
-.media-info small{
-  font-size:10px;
-  color:var(--muted);
-  display:block;
-  margin:5px 0 9px;
-}
-.media-actions{display:flex;gap:5px;flex-wrap:wrap}
-.media-actions .btn{flex:1;padding:8px 5px}
-.category-admin-info{padding:10px}
-.category-admin-info strong{font-size:12px;display:block}
-.category-admin-info small{font-size:10px;color:var(--muted)}
-.upload-box{
-  border:1px dashed #bdc8d8;
-  border-radius:12px;
-  padding:15px;
-  background:#f9fbfd;
-}
-.upload-box input[type=file]{font-size:11px;width:100%}
-.upload-preview{
-  width:100%;
-  max-height:180px;
-  object-fit:contain;
-  background:#edf0f4;
-  border-radius:9px;
-  margin-top:10px;
-}
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-.check-line{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:11px;
-  font-weight:800;
-  margin:10px 0;
-}
-.check-line input{width:auto}
-.status{
-  display:inline-block;
-  border-radius:20px;
-  padding:5px 8px;
-  font-size:9px;
-  font-weight:900;
-}
-.status.on{background:#e5f7ed;color:#13804e}
-.status.off{background:#fff0e8;color:#bd5a20}
-.empty{
-  text-align:center;
-  padding:28px;
-  color:var(--muted);
-  font-size:12px;
-  grid-column:1/-1;
-}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#101a2acc;
-  z-index:50;
-  align-items:center;
-  justify-content:center;
-  padding:12px;
-}
+.toolbar{display:flex;gap:6px;margin:8px 0}
+.offer-grid,.media-grid,.category-admin-grid,.seller-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.seller-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.offer-card,.media-card,.category-admin-card,.seller{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field);min-width:0}
+.offer-card img{display:block;width:100%;height:140px;object-fit:contain;background:#fff}
+.media-card img,.category-admin-card img{display:block;width:100%;height:100px;object-fit:cover}
+.offer-info,.media-info,.category-admin-info,.seller{padding:9px;overflow-wrap:anywhere}
+.offer-info strong,.media-info strong,.category-admin-info strong{display:block;font-size:12px}
+.offer-info small,.media-info small,.category-admin-info small{display:block;font-size:10px;color:var(--muted);margin:3px 0 7px}
+.seller p{font-size:12px;color:var(--muted)}
+.seller .btn{margin:6px 4px 0 0}
+.actions,.media-actions{display:flex;gap:5px;flex-wrap:wrap}
+.actions .btn,.media-actions .btn{flex:1;padding:7px 4px}
+.upload-box{border:1px dashed #ffd37a55;border-radius:11px;padding:10px}
+input[type=file]{width:100%;font-size:11px}
+.upload-preview{width:100%;max-height:150px;object-fit:contain;border-radius:9px;margin-top:7px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check-line{display:flex;align-items:center;gap:7px}
+.field .check-line input{width:auto}
+.status{display:inline-block;border-radius:20px;padding:3px 8px;font-size:9px;font-weight:800;background:#ffffff14}
+.status.on,.status.approved{background:#3ee89b1f;color:var(--green)}
+.status.off,.status.pending{background:#f2ae3d22;color:var(--gold)}
+.status.rejected,.status.blocked{background:#ff85851f;color:var(--red)}
+.empty{grid-column:1/-1;text-align:center;padding:20px;color:var(--muted);font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#02040ddd;z-index:50;align-items:center;justify-content:center;padding:10px}
 .modal.show{display:flex}
-.dialog{
-  width:min(650px,100%);
-  max-height:94vh;
-  overflow:auto;
-  background:#fff;
-  border-radius:16px;
-  padding:16px;
-}
-.dialog-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:12px;
-}
-.dialog-head h2{font-size:18px;margin:0}
-.toast{
-  position:fixed;
-  left:50%;
-  bottom:20px;
-  transform:translateX(-50%);
-  background:#172b4d;
-  color:#fff;
-  border-radius:10px;
-  padding:12px 16px;
-  z-index:100;
-  max-width:92%;
-  font-size:12px;
-  box-shadow:0 5px 20px #0002;
-}
-@media(max-width:700px){
-  .offer-grid,.media-grid,.category-admin-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .offer-card img{height:160px}
-  .media-card img,.category-admin-card img{height:120px}
-}
-@media(max-width:390px){
-  .offer-grid,.media-grid,.category-admin-grid{
-    grid-template-columns:1fr;
-  }
-}
+.dialog{width:min(620px,100%);max-height:94vh;overflow:auto}
+.dialog img.proof{display:block;width:100%;max-height:70vh;object-fit:contain;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--gold2);color:#2a1703;font-weight:800;border-radius:10px;padding:10px 14px;z-index:100;max-width:92%;font-size:12px}
 </style>
 </head>
 
@@ -385,6 +131,7 @@ main{padding:20px 0 50px}
 
   <nav class="nav-tabs">
     <button class="nav-tab active" data-panel="offersPanel">Offers</button>
+    <button class="nav-tab" data-panel="sellersPanel">Sellers <span id="pendingCount"></span></button>
     <button class="nav-tab" data-panel="categoriesPanel">Categories</button>
     <button class="nav-tab" data-panel="topBannersPanel">Top Banners</button>
     <button class="nav-tab" data-panel="hotDealsPanel">Hot Deals</button>
@@ -428,6 +175,28 @@ main{padding:20px 0 50px}
       <div id="offersGrid" class="offer-grid">
         <div class="empty">Loading offers...</div>
       </div>
+    </div>
+  </section>
+
+  <!-- SELLERS PANEL -->
+
+  <section id="sellersPanel" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div><h2>Seller Accounts</h2><div class="muted" id="sellerCount">Loading...</div></div>
+        <button class="btn light" id="refreshSellers">Refresh</button>
+      </div>
+      <div class="toolbar">
+        <input id="sellerSearch" placeholder="Search name, mobile, area...">
+        <select id="sellerFilter">
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="blocked">Blocked</option>
+          <option value="all">All</option>
+        </select>
+      </div>
+      <div id="sellerList" class="seller-grid"></div>
     </div>
   </section>
 
@@ -654,6 +423,13 @@ main{padding:20px 0 50px}
 
       <button class="btn orange" id="saveOfferBtn" type="submit">SAVE OFFER CHANGES</button>
     </form>
+  </div>
+</div>
+
+<div id="proofModal" class="modal">
+  <div class="dialog">
+    <div class="dialog-head"><h2 id="proofTitle">Proof</h2><button class="btn light" onclick="closeModal('proofModal')">Close</button></div>
+    <img id="proofImage" class="proof" alt="Seller proof">
   </div>
 </div>
 
@@ -2145,6 +1921,106 @@ async function setSale(minutes){
 }
 
 /* =========================================
+   SELLER ACCOUNTS
+========================================= */
+
+let sellers = [];
+
+async function loadSellers(){
+  const {data,error} = await db.from("posters")
+    .select("mobile,name,status,seller_type,business_name,category_id,address,area,pincode,whatsapp,id_type,id_proof_path,photo_path,is_food,fssai,gstin,reject_reason,consent_at,created_at")
+    .order("created_at",{ascending:false});
+  if(error){
+    $("sellerList").innerHTML = '<div class="empty">'+esc(error.message)+'</div>';
+    return;
+  }
+  sellers = data || [];
+  renderSellers();
+}
+
+function renderSellers(){
+  const query = $("sellerSearch").value.trim().toLowerCase();
+  const filter = $("sellerFilter").value;
+  const pending = sellers.filter(s=>s.status==="pending").length;
+  $("pendingCount").textContent = pending ? "("+pending+")" : "";
+  const list = sellers.filter(s=>
+    (filter==="all" || s.status===filter) &&
+    [s.name,s.business_name,s.mobile,s.area].join(" ").toLowerCase().includes(query));
+  $("sellerCount").textContent = list.length+" shown · "+sellers.length+" total";
+
+  const row = (label,value)=>value ? "<p><b>"+label+":</b> "+esc(value)+"</p>" : "";
+  const button = (s,action,text,style="")=>
+    `<button class="btn ${style}" data-mobile="${esc(s.mobile)}" data-action="${action}">${text}</button>`;
+
+  $("sellerList").innerHTML = list.map(s=>`
+    <article class="seller">
+      <span class="status ${esc(s.status)}">${esc(s.status.toUpperCase())}</span>
+      <strong> ${esc(s.business_name || s.name)}</strong>
+      ${row("Owner",s.name)}
+      ${row("Mobile",s.mobile)}
+      ${row("Type",s.seller_type==="home" ? "Home business" : s.seller_type==="shop" ? "Shop owner" : "")}
+      ${row("Category",categories.find(c=>c.id===s.category_id)?.name)}
+      ${row("Address",[s.address,s.area,s.pincode].filter(Boolean).join(", "))}
+      ${row("WhatsApp",s.whatsapp)}
+      ${row("FSSAI",s.fssai)}
+      ${row("GSTIN",s.gstin)}
+      ${row("Reason",s.reject_reason)}
+      ${s.id_proof_path ? button(s,"id","View "+esc(s.id_type),"light") : "<p>No proof uploaded</p>"}
+      ${s.photo_path ? button(s,"photo","View photo","light") : ""}
+      <br>
+      ${s.status!=="approved" ? button(s,"approved","Approve") : ""}
+      ${s.status==="pending" ? button(s,"rejected","Reject","light") : ""}
+      ${s.status!=="blocked" ? button(s,"blocked","Block","danger") : ""}
+      ${button(s,"pin","Set PIN","light")}
+    </article>`).join("") || '<div class="empty">No sellers found.</div>';
+}
+
+$("sellerList").addEventListener("click",async event=>{
+  const button = event.target.closest("button");
+  if(!button) return;
+  const seller = sellers.find(s=>s.mobile===button.dataset.mobile);
+  const action = button.dataset.action;
+  if(!seller) return;
+
+  if(action==="id" || action==="photo"){
+    const path = action==="id" ? seller.id_proof_path : seller.photo_path;
+    const {data,error} = await db.storage.from("seller-proofs").createSignedUrl(path,120);
+    if(error){ toast(error.message); return; }
+    $("proofTitle").textContent = (seller.business_name || seller.name)+" - "+(action==="id" ? seller.id_type : "Photo");
+    $("proofImage").src = data.signedUrl;
+    $("proofModal").classList.add("show");
+    return;
+  }
+
+  let call;
+  if(action==="pin"){
+    const pin = prompt("New 4 digit PIN for "+seller.mobile+" (tell the seller):");
+    if(pin===null) return;
+    call = {name:"admin_reset_pin", args:{p_mobile:seller.mobile,p_pin:pin.trim()}};
+  }else{
+    let reason = null;
+    if(action==="rejected"){
+      reason = prompt("Reason (the seller will see this):");
+      if(reason===null) return;
+    }
+    if(action==="blocked" && !confirm("Block this seller and hide all their offers?")) return;
+    call = {name:"admin_set_seller", args:{p_mobile:seller.mobile,p_status:action,p_reason:reason}};
+  }
+
+  button.disabled = true;
+  const {error} = await db.rpc(call.name,call.args);
+  button.disabled = false;
+  if(error){ toast(error.message); return; }
+  toast("Saved.");
+  await loadSellers();
+  if(action==="blocked") loadOffers();
+});
+
+$("sellerSearch").addEventListener("input",renderSellers);
+$("sellerFilter").addEventListener("change",renderSellers);
+$("refreshSellers").addEventListener("click",loadSellers);
+
+/* =========================================
    19. DASHBOARD INITIALIZATION
 ========================================= */
 
@@ -2152,7 +2028,7 @@ async function initializeDashboard(){
 
   await Promise.allSettled([
     loadOffers(),
-    loadCategories(),
+    loadCategories().then(loadSellers),
     loadHomepageMedia(),
     loadSale()
   ]);
@@ -2191,26 +2067,5 @@ startAdmin();
 
 </script>
 
-<section id="posterPanel" hidden style="max-width:700px;margin:20px auto;padding:16px">
-<h2>Offer poster accounts</h2><button id="posterRefresh">Refresh</button><div id="posterList"></div></section>
-<script>
-async function loadPosters(){
-  const {data,error}=await db.from("posters").select("name,mobile,approved,created_at").order("created_at",{ascending:false});
-  const list=document.getElementById("posterList");list.textContent=error?error.message:"";
-  (data||[]).forEach(p=>{
-    const row=document.createElement("p"),btn=document.createElement("button");
-    row.textContent=p.name+" - "+p.mobile+(p.approved?" (approved) ":" (pending) ");
-    const reset=document.createElement("button");
-    reset.textContent="Reset phone";
-    reset.style.marginLeft="6px";
-    reset.onclick=async()=>{if(!confirm("Reset phone for "+p.mobile+"? They sign in again and you approve."))return;const {error}=await db.from("posters").update({device_hash:null,approved:false}).eq("mobile",p.mobile);if(error)alert(error.message);loadPosters()};
-    btn.textContent=p.approved?"Block":"Approve";
-    btn.onclick=async()=>{const {error}=await db.from("posters").update({approved:!p.approved}).eq("mobile",p.mobile);if(error)alert(error.message);loadPosters()};
-    row.appendChild(btn);row.appendChild(reset);list.appendChild(row);
-  });
-}
-document.getElementById("posterRefresh").onclick=loadPosters;
-db.auth.onAuthStateChange((e,session)=>{document.getElementById("posterPanel").hidden=!session;if(session)setTimeout(loadPosters,0)});
-</script>
 </body>
 </html>
