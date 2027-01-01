@@ -3,95 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070a18">
+<meta name="theme-color" content="#0f1f3d">
 <title>Seller Account - 59 Mins Sales Store</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070a18;--card:#11172f;--field:#090d20;--ink:#f3f1ea;--mute:#98a1c2;--gold:#f2ae3d;--gold2:#ffe3a3;--line:#ffd37a2b;--green:#3ee89b;--red:#ff8585}
+:root{--bg:#f3f4f8;--card:#fff;--field:#f8f9fc;--ink:#111c33;--mute:#6b7488;--navy:#0f1f3d;--orange:#ff6b1a;--soft:#fff1e8;--line:#e4e7f0;--green:#0b8a53;--red:#c9342c;--grad:linear-gradient(135deg,#ff6b1a,#ff9a2e);--shadow:0 10px 30px #0f1f3d14}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html{color-scheme:dark}
-body{margin:0;min-height:100vh;font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(600px 360px at 100% 0,#3a2f8a66,transparent),radial-gradient(500px 360px at 0 40%,#7a4a1033,transparent),var(--bg)}
-.box{max-width:480px;margin:auto;padding:12px 12px 40px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-header a,header button{padding:7px 13px;border:1px solid var(--line);border-radius:30px;background:#ffffff08;color:var(--gold2);text-decoration:none;font:700 12px inherit;cursor:pointer}
-h1{margin:0;font:800 24px/1.2 "Playfair Display",serif;background:linear-gradient(100deg,#fff,var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{margin:0 0 12px;font:700 19px "Playfair Display",serif}
-.sub{margin:2px 0 12px;color:var(--mute);font-size:12px}
-section{position:relative;padding:16px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(170deg,#171f42,var(--card) 60%);box-shadow:0 20px 50px #0009,inset 0 1px 0 #ffffff14}
-section::before{content:"";position:absolute;top:-1px;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-label{display:block;margin-top:10px;font-size:11px;font-weight:700;color:var(--mute)}
-input,select,textarea{width:100%;margin-top:4px;padding:11px 12px;font:16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f2ae3d2e}
-textarea{min-height:66px;resize:vertical}
-button{font-family:inherit;cursor:pointer}
+html{color-scheme:light}
+body{margin:0;min-height:100vh;font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#0f1f3d,#2b4a86) top/100% 210px no-repeat,var(--bg)}
+.box{max-width:480px;margin:auto;padding:12px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+header a,header button{padding:8px 14px;border:1px solid #ffffff33;border-radius:30px;background:#ffffff14;color:#fff;text-decoration:none;font:700 12px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.8px;color:#fff}
+h2{margin:0 0 12px;font-size:18px;font-weight:800;letter-spacing:-.4px}
+.sub{margin:2px 0 14px;color:var(--mute);font-size:12px}
+.sub.intro{color:#c3d0ee}
+section{padding:18px;border-radius:24px;background:var(--card);box-shadow:var(--shadow)}
+label{display:block;margin-top:12px;font-size:11px;font-weight:800;color:var(--ink)}
+input,select,textarea{width:100%;margin-top:5px;padding:12px;font:16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px #ff6b1a22}
+textarea{min-height:76px;resize:vertical}
+button{font-family:inherit;color:inherit;cursor:pointer}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.5}
-.go{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:13px;color:#2a1703;font-weight:800;background:linear-gradient(160deg,#ffeab5,var(--gold) 55%,#cf8a1f);box-shadow:0 8px 22px #f2ae3d33}
-.go.alt{margin-top:8px;color:var(--gold2);background:transparent;border:1px solid var(--line);box-shadow:none}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.types button{padding:16px 6px;border:1px solid var(--line);border-radius:16px;background:var(--field);color:var(--ink);font-weight:800;font-size:13px}
-.types button span{display:block;font-size:28px}
-.types button.on{border-color:var(--gold);background:#f2ae3d1f;box-shadow:0 0 0 2px #f2ae3d55}
-.bar{display:flex;gap:5px;margin-bottom:12px}
-.bar i{flex:1;height:4px;border-radius:9px;background:#ffffff1a}
-.bar i.on{background:var(--gold)}
-.file{display:flex;align-items:center;gap:10px;margin-top:4px;padding:9px;border:1.5px dashed #ffd37a55;border-radius:14px;color:var(--gold2);font-size:13px;cursor:pointer}
-.file img{width:48px;height:48px;object-fit:cover;border-radius:9px;background:#ffffff14}
+button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.go{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;color:#fff;font-weight:800;background:var(--grad);box-shadow:0 8px 18px #ff6b1a40}
+.go.alt{margin-top:9px;color:var(--navy);background:#fff;border:1.5px solid var(--line);box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types button{padding:18px 6px;border:1.5px solid var(--line);border-radius:18px;background:var(--field);font-weight:800;font-size:13px}
+.types button span{display:block;font-size:30px}
+.types button.on{border-color:var(--orange);background:var(--soft);box-shadow:0 0 0 2px #ff6b1a55}
+.bar{display:flex;gap:6px;margin-bottom:14px}
+.bar i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.bar i.on{background:var(--grad)}
+.file{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:5px;padding:16px 10px;border:2px dashed #ffb98c;border-radius:16px;background:var(--soft);color:#b9500c;font-size:13px;font-weight:700;cursor:pointer}
+.file img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:#fff}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
-.check{display:flex;gap:9px;align-items:flex-start;color:var(--ink);font-size:12px}
-.check input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:var(--gold)}
-.note{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#f2ae3d12;color:var(--gold2);font-size:12px}
+.check{display:flex;gap:9px;align-items:flex-start;font-weight:600;font-size:12px}
+.check input{width:19px;height:19px;margin:0;flex-shrink:0;accent-color:var(--orange)}
+.note{margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--soft);color:#9a430b;font-size:12px;font-weight:600}
 .center{text-align:center}
-.big{font-size:42px}
+.big{font-size:46px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.verified{padding:3px 9px;border-radius:30px;background:#3ee89b1f;color:var(--green);font-size:10px;font-weight:800;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.stats div{padding:8px 2px;text-align:center;font-size:10px;color:var(--mute);border:1px solid var(--line);border-radius:12px;background:#ffffff08}
-.stats b{display:block;font:800 20px "Playfair Display",serif;color:var(--gold2)}
-.post{display:flex;gap:10px;margin-top:8px;padding:9px;background:var(--field);border:1px solid var(--line);border-radius:16px}
-.post>img{width:78px;height:78px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:11px}
+.top h2{margin:0;overflow-wrap:anywhere}
+.verified{padding:4px 10px;border-radius:30px;background:#0b8a5318;color:var(--green);font-size:10px;font-weight:800;white-space:nowrap}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 10px}
+.pills button{padding:8px 2px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);color:var(--mute);font-size:10px;font-weight:800}
+.pills b{display:block;font-size:19px;color:var(--ink)}
+.pills button.on{border-color:var(--navy);background:var(--navy);color:#c3d0ee}
+.pills button.on b{color:#fff}
+.alert{display:block;width:100%;margin-bottom:10px;padding:11px 13px;text-align:left;border:1.5px solid #ffb98c;border-radius:13px;background:var(--soft);color:#9a430b;font-weight:800;font-size:12px}
+#find{margin:0;padding:11px 13px}
+.post{display:flex;gap:11px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 14px #0f1f3d0a}
+.post>img{width:86px;height:86px;flex-shrink:0;object-fit:contain;background:#f5f6fa;border-radius:13px}
 .post>div{flex:1;min-width:0;overflow-wrap:anywhere}
 .post small{color:var(--mute);font-size:11px}
-.price{color:var(--gold2);font-weight:800;font-size:15px}
-.tag{float:right;padding:2px 7px;border-radius:30px;font-size:8px;font-weight:800;background:#ffffff14}
-.tag.live{color:var(--green);background:#3ee89b1f}
-.tag.expired{color:var(--red);background:#ff85851f}
-.acts{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
-.acts button,.tools button{padding:6px 10px;font-size:11px;color:var(--ink);background:#ffffff0d;border:1px solid var(--line);border-radius:9px}
-.tools{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-canvas,#oldPoster{display:block;max-width:100%;max-height:200px;margin:8px auto 0;border-radius:10px}
-dialog{width:min(420px,94vw);max-height:90vh;padding:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px}
-dialog::backdrop{background:#02040ddd}
-dialog img{width:100%;max-height:340px;object-fit:contain;background:#fff;border-radius:12px}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;width:max-content;max-width:92%;padding:11px 16px;border-radius:14px;background:var(--gold2);color:#2a1703;font-weight:800;font-size:13px;box-shadow:0 10px 30px #000a}
-/* compact dashboard */
-body.in{padding-bottom:70px}
-body.in h1,body.in .sub.intro{display:none}
-body.in #home,body.in #profile{padding:12px}
-.top h2{margin:0;font-size:18px;overflow-wrap:anywhere}
-.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 8px}
-.pills button{padding:5px 2px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--mute);font-size:10px;font-weight:700}
-.pills b{display:block;font-size:16px;color:var(--gold2)}
-.pills button.on{border-color:var(--gold);background:#f2ae3d24;color:var(--ink)}
-#find{margin:0;padding:9px 12px}
-.alert{display:block;width:100%;margin-bottom:8px;padding:9px 12px;text-align:left;border:1px solid var(--gold);border-radius:12px;background:#f2ae3d1f;color:var(--gold2);font-weight:800;font-size:12px}
-.off{margin-left:5px;padding:1px 6px;border-radius:9px;background:#3ee89b1f;color:var(--green);font-size:10px;font-weight:800}
+.price{font-weight:800;font-size:16px}
+.off{margin-left:5px;padding:1px 6px;border-radius:9px;background:#0b8a5318;color:var(--green);font-size:10px;font-weight:800}
+.tag{float:right;padding:3px 8px;border-radius:30px;font-size:8px;font-weight:800;background:#eef0f6;color:var(--mute)}
+.tag.live{color:var(--green);background:#0b8a5318}
+.tag.expired{color:var(--red);background:#c9342c16}
 .nums{font-size:11px;color:var(--mute)}
-.acts button.main{background:var(--gold);border-color:var(--gold);color:#2a1703;font-weight:800}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);background:#0d1229;border-top:1px solid var(--line)}
-nav button{padding:8px 0 10px;border:0;background:none;color:var(--mute);font-size:11px;font-weight:800}
-nav button span{display:block;font-size:19px}
-nav button.on{color:var(--gold2)}
-#sheet{margin-bottom:8px}
-#sheet button{display:block;width:100%;margin-top:6px;padding:12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#ffffff0a;color:var(--ink);font-weight:700}
-#sheet button.danger{color:var(--red)}
-.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+.acts,.tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tools{justify-content:center}
+.acts button,.tools button{padding:7px 12px;font-size:11px;font-weight:800;background:#fff;border:1.5px solid var(--line);border-radius:10px}
+.acts button.main{background:var(--navy);border-color:var(--navy);color:#fff}
+canvas,#oldPoster{display:block;max-width:100%;max-height:200px;margin:10px auto 0;border-radius:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
 .row span{color:var(--mute)}
 .row b{text-align:right;overflow-wrap:anywhere}
+dialog{width:min(420px,94vw);max-height:90vh;padding:16px;color:var(--ink);background:#fff;border:0;border-radius:22px;box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#0a1328b3}
+dialog img{width:100%;max-height:340px;object-fit:contain;background:#f5f6fa;border-radius:14px;margin-bottom:8px}
 .prev{max-width:240px;margin:auto}
-#toast{bottom:80px}
+#sheet{margin-bottom:8px}
+#sheet button{display:block;width:100%;margin-top:7px;padding:13px;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--field);font-weight:700}
+#sheet button.danger{color:var(--red)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9;width:max-content;max-width:92%;padding:12px 18px;border-radius:30px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;box-shadow:0 10px 30px #0004}
+body.in{padding-bottom:80px}
+body.in h1,body.in .sub.intro{display:none}
+body.in{background-size:100% 120px}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:repeat(3,1fr);max-width:480px;margin:auto;padding:6px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 14px 34px #0f1f3d26}
+nav button{padding:7px 0;border:0;border-radius:16px;background:none;color:var(--mute);font-size:11px;font-weight:800}
+nav button span{display:block;font-size:19px}
+nav button.on{background:var(--soft);color:var(--orange)}
 </style>
 </head>
 <body>
@@ -239,6 +236,10 @@ nav button.on{color:var(--gold2)}
       <button type="button" data-img="flipV">↕ Flip</button>
       <button type="button" data-img="reset">Reset</button>
     </div>
+    <label>Photo 2 (optional)</label>
+    <label class="file">🖼️ <span data-t="take">Take or choose photo</span><input id="posterFile2" type="file" accept="image/*"></label>
+    <img id="second" alt="" hidden style="display:block;max-width:100%;max-height:200px;margin:8px auto 0;border-radius:10px">
+    <button type="button" class="go alt" id="removeSecond" hidden>✕ Remove photo 2</button>
     <label class="check"><input id="o_is_active" type="checkbox" checked><span>Show in store</span></label>
     <button type="button" class="go alt" id="previewBtn">👁 Preview</button>
     <button class="go" id="saveBtn">Publish</button>
@@ -499,6 +500,8 @@ $("step3").onsubmit = async e => {
 };
 
 /* ---------- my posts ---------- */
+const secondOf = u => /-p2\.jpg$/.test(u || "") ? u.replace(/-p2\.jpg$/, "-p2b.jpg") : "";
+
 const addDays = (date, n) => { const d = new Date(date + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
 const stateOf = o => o.valid_until && o.valid_until.slice(0,10) < today() ? "expired" : o.is_active ? "live" : "hidden";
 const discount = o => { const p = Number(o.offer_price), m = Number(o.original_price); return p > 0 && m > p ? Math.round((m-p)/m*100) : 0; };
@@ -564,8 +567,8 @@ function payload(o){
   d.search_keywords = [o.shop_name, o.offer_title, o.area].filter(Boolean);
   return d;
 }
-function cardHtml(o, image){
-  return `<div class="prev"><img src="${esc(image)}" alt=""><h2>${esc(o.offer_title || "Offer title")}</h2>
+function cardHtml(o, image, image2 = secondOf(image)){
+  return `<div class="prev"><img src="${esc(image)}" alt="">${image2 ? `<img src="${esc(image2)}" alt="">` : ""}<h2>${esc(o.offer_title || "Offer title")}</h2>
     <p>${priceHtml(o)}</p><p>${esc(o.shop_name)} · ${esc(o.area)}</p><p class="sub">${esc(o.description || "")}</p>
     <p class="sub">Phone: ${esc(o.phone)} · Valid until: ${esc(o.valid_until || "-")}</p></div>`;
 }
@@ -668,6 +671,29 @@ document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => {
 $("viewClose").onclick = () => $("viewBox").close();
 
 /* ---------- post editor ---------- */
+let poster2 = null, second = "", changed2 = false;  /* second = what is shown as photo 2 */
+function setSecond(src){
+  second = src;
+  if (src) $("second").src = src; else $("second").removeAttribute("src");
+  $("second").hidden = $("removeSecond").hidden = !src;
+}
+$("posterFile2").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const canvas = document.createElement("canvas");
+    draw(canvas, await readImage(file));
+    poster2 = await toJpeg(canvas);
+    changed2 = true;
+    setSecond(canvas.toDataURL("image/jpeg", .7));
+  } catch (err) { toast(err.message); }
+};
+$("removeSecond").onclick = () => { poster2 = null; changed2 = true; $("posterFile2").value = ""; setSecond(""); };
+async function oldBlob(url){
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Old photo not found. Choose it again.");
+  return response.blob();
+}
 let poster = null, rot = 0, flipH = false, flipV = false;
 async function loadCategories(){
   const {data, error} = await db.from("ads_categories").select("id,name").eq("is_active", true).order("display_order");
@@ -710,6 +736,7 @@ async function openForm(o, source){
   editing = o || null; copyOf = source || null; poster = null;
   const old = editing || copyOf;
   $("offerForm").reset();
+  poster2 = null; changed2 = false; setSecond(secondOf(old?.poster_url));
   $("canvas").hidden = $("tools").hidden = true;
   $("oldPoster").hidden = !old;
   $("formTitle").textContent = o ? "Edit post" : copyOf ? "Copy post" : "New post";
@@ -726,7 +753,7 @@ $("previewBtn").onclick = () => {
   COLS.forEach(k => o[k] = $("o_"+k).value.trim());
   const image = poster ? $("canvas").toDataURL("image/jpeg", .7) : (editing || copyOf)?.poster_url;
   if (!image) return toast("Please choose a poster.");
-  openView(cardHtml(o, image));
+  openView(cardHtml(o, image, second));
 };
 
 $("offerForm").onsubmit = async e => {
@@ -740,13 +767,14 @@ $("offerForm").onsubmit = async e => {
     COLS.forEach(k => o[k] = $("o_"+k).value.trim());
     ["instagram","website_url"].forEach(k => { if (o[k] && !/^https?:\/\//i.test(o[k])) o[k] = "https://" + o[k]; });
     let blob = poster ? await toJpeg($("canvas")) : null;
-    if (!blob && copyOf) {
-      const response = await fetch(copyOf.poster_url);
-      if (!response.ok) throw new Error("Old poster not found. Choose a photo.");
-      blob = await response.blob();
-    }
-    if (blob) {
-      const path = await upload("areaone-posters", "offer-" + uid() + ".jpg", blob);
+    /* both photos are saved together, so re-upload when either one changes */
+    if (poster || changed2 || copyOf) {
+      const old = (editing || copyOf)?.poster_url;
+      if (!blob) blob = await oldBlob(old);
+      const blob2 = poster2 || (!changed2 && secondOf(old) ? await oldBlob(secondOf(old)) : null);
+      const id = "offer-" + uid();
+      if (blob2) await upload("areaone-posters", id + "-p2b.jpg", blob2);
+      const path = await upload("areaone-posters", id + (blob2 ? "-p2" : "") + ".jpg", blob);
       o.poster_url = db.storage.from("areaone-posters").getPublicUrl(path).data.publicUrl;
     }
     const data = await call("poster_save_offer", auth({p_id: editing ? editing.id : null, p_data: payload(o)}));
